@@ -783,6 +783,7 @@ input[type=range]{width:180px;accent-color:var(--gold)}
           <div class="rmField" id="rmNumWrap"><label>房间人数</label><div class="rmPills" id="rmNumBtns"></div></div>
           <div class="rmField"><label>武器规则</label><div class="rmPills" id="rmWeapBtns"></div></div>
           <div class="rmField"><label>人机难度</label><div class="rmPills" id="rmDiffBtns"></div></div>
+          <div class="rmField hide" id="rmMidWrap"><label>中途加入</label><div class="rmPills" id="rmMidBtns"><button data-rmmid="1">允许</button><button data-rmmid="0">禁止</button></div></div>
           <div class="rmRule" id="rmRuleInfo"></div>
           <button class="utilBtn rmGearFull" id="rmGearBtn">自定义武器配装</button>
         </div>
@@ -986,6 +987,7 @@ input[type=range]{width:180px;accent-color:var(--gold)}
       <div class="rmField"><label>联机方式</label><div class="rmPills" id="crNetBox"><button data-crnet="code" class="on">房间码联机</button><button data-crnet="ip">局域网 IP</button><button data-crnet="solo">本地单人</button></div></div>
       <div id="crNetOpt" style="display:flex;flex-direction:column;gap:6px">
         <label class="crChk"><input type="checkbox" id="crPub" checked> <span>公开房间（大厅房间列表可见，免输房间码）</span></label>
+        <label class="crChk" id="crMidRow"><input type="checkbox" id="crMidJoin" checked> <span>允许中途加入（开打后新玩家可顶替人机加入）</span></label>
         <div class="rmField"><label>房间密码（选填，留空则无需密码）</label><input id="crPwd" class="mpIn" maxlength="12" placeholder="留空表示免密直接加入"></div>
       </div>
       <label class="crChk"><input type="checkbox" id="crAutoFill" checked> <span>开房自动补满人机（真人进房时优先占空位，满员自动挤掉人机）</span></label>
@@ -1035,6 +1037,7 @@ input[type=range]{width:180px;accent-color:var(--gold)}
     <div class="row" id="mpSlotRow"><span style="width:70px">存档</span><select id="mpSlot" class="mpIn"></select></div>
     <div class="row"><span style="width:70px">难度</span><div class="tabs" id="mpDiffSel"></div></div>
     <div class="row" style="gap:10px"><label class="crChk" style="flex:1"><input type="checkbox" id="mpPub" checked> <span>公开房间（大厅列表可见，免输码）</span></label><input id="mpPwd" class="mpIn" style="max-width:170px" maxlength="12" placeholder="密码（留空免密）"></div>
+    <label class="crChk"><input type="checkbox" id="mpMidJoin" checked> <span>允许中途加入（开局入岛后，其他玩家仍可随时加入）</span></label>
     <div class="row"><button class="pri" id="mpHostCode">房间码建房（推荐）</button><button id="mpHostIp">局域网 IP 建房</button></div>
     <div class="sec">手动加入（房间码 / 局域网 IP）</div>
     <div class="row"><input id="mpIp" class="mpIn" placeholder="输入房间码（5 位），或者房主的 IP"><input id="mpJoinPwd" class="mpIn" style="max-width:140px" maxlength="12" placeholder="密码（如有）"><button class="pri" id="mpJoin">加入房间</button></div>
@@ -32770,7 +32773,7 @@ CH_PV.thea = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAY
 // 流程：选玩法（竞技 / 生化 / 乱斗）→「创建房间」三栏弹窗选模式/地图/人数/规则 → 进入「房间大厅」（左：地图与即时设置，右：红蓝两排人机座位表）→ 开始游戏
 let bwPickS = '';
 const ROOM = {
-  cat: 1, mode: 'team', id: 1, name: '', autoFill: true, netMode: 'code', pub: true, pwd: '', page: 0, roster: null, inRoom: false,
+  cat: 1, mode: 'team', id: 1, name: '', autoFill: true, netMode: 'code', pub: true, midJoin: true, pwd: '', page: 0, roster: null, inRoom: false,
   titles: {
     0: ['高能乱斗 · 突击行动', '战神降临 · 火力全开', '乱斗专场 · 技能对决'],
     1: ['经典竞技 · 枪王对决', '刚枪训练 · 爆头专场', '战术对抗 · 极速匹配'],
@@ -32921,6 +32924,7 @@ function crRender() {
     });
     if ($('crNetOpt')) $('crNetOpt').classList.toggle('hide', ROOM.netMode === 'solo');
     if ($('crPub')) { $('crPub').checked = !!ROOM.pub; $('crPub').closest('.crChk').classList.toggle('hide', ROOM.netMode !== 'code'); }
+    if ($('crMidJoin')) { $('crMidJoin').checked = !!ROOM.midJoin; if ($('crMidRow')) $('crMidRow').classList.toggle('hide', !!M.duel); }
     if ($('crPwd')) $('crPwd').value = ROOM.pwd || '';
   }
   $('crAutoFill').checked = ROOM.autoFill;
@@ -32939,6 +32943,7 @@ function crConfirm() {
   ROOM.name = $('crName').value.trim() || (ROOM.titles[ROOM.cat] || ROOM.titles[1])[0];
   ROOM.autoFill = $('crAutoFill').checked;
   ROOM.pub = $('crPub') ? $('crPub').checked : true;
+  ROOM.midJoin = $('crMidJoin') ? $('crMidJoin').checked : true;
   ROOM.pwd = $('crPwd') ? $('crPwd').value.trim().slice(0, 12) : '';
   ROOM.id = ROOM.id || 1;
   rmBuildRoster(false);
@@ -33000,6 +33005,11 @@ function rmRender() {
   const wn = bwOwnN(), kn = m === 'knife';
   $('rmWeapBtns').innerHTML = (kn ? BW_OWNK : BW_OWN).map(([k, a]) => `<button data-rmw="${k}" class="${k === wn ? 'on' : ''}">${a}</button>`).join('');
   $('rmDiffBtns').innerHTML = BW_DIFF.map((d, i) => `<button data-rmd="${i}" class="${i === BWO.diff ? 'on' : ''}">${d.n}</button>`).join('');
+  if ($('rmMidWrap')) {
+    $('rmMidWrap').classList.toggle('hide', !online || !!M.duel);
+    const mj = online ? !!NET.midJoin : !!ROOM.midJoin;
+    if ($('rmMidBtns')) $('rmMidBtns').querySelectorAll('[data-rmmid]').forEach(b => b.classList.toggle('on', (b.dataset.rmmid === '1') === mj));
+  }
   $('rmRuleInfo').innerHTML = `<b>${M.n}</b> · ${bwDesc(m)}<br><span>当前配装：${rmOwnLabel()}（可点击左下背包 1~5 或下方「自定义武器配装」随时调整）</span>`;
 
   // 右栏：两排座位表（团队模式为蓝队 vs 红队；混战/生化为左排 vs 右排）
@@ -33091,6 +33101,7 @@ function bwBind() {
   $('crAutoFill').onchange = () => { ROOM.autoFill = $('crAutoFill').checked; };
   if ($('crNetBox')) $('crNetBox').onclick = e => { const b = e.target.closest('[data-crnet]'); if (!b || b.disabled) return; ROOM.netMode = b.dataset.crnet; crRender(); };
   if ($('crPub')) $('crPub').onchange = () => { ROOM.pub = $('crPub').checked; };
+  if ($('crMidJoin')) $('crMidJoin').onchange = () => { ROOM.midJoin = $('crMidJoin').checked; };
   if ($('crPwd')) { $('crPwd').oninput = () => { ROOM.pwd = $('crPwd').value.trim().slice(0, 12); }; $('crPwd').addEventListener('keydown', e => e.stopPropagation()); }
 
   // 房间内事件
@@ -33119,6 +33130,7 @@ function bwBind() {
   $('rmNumBtns').onclick = e => { if (NET.client && NET.kind === 'pvp') return; const b = e.target.closest('[data-rmn]'); if (!b) return; rmSetNum(b.dataset.rmn.split(',').map(Number)); rmBuildRoster(true); syncRm(); };
   $('rmWeapBtns').onclick = e => { if (NET.client && NET.kind === 'pvp') return; const b = e.target.closest('[data-rmw]'); if (!b) return; bwOwnTo(+b.dataset.rmw); bwWeapDraw(); syncRm(); };
   $('rmDiffBtns').onclick = e => { if (NET.client && NET.kind === 'pvp') return; const b = e.target.closest('[data-rmd]'); if (!b) return; BWO.diff = +b.dataset.rmd; try { localStorage.setItem('gdl_bwd', BWO.diff); } catch (er) { } syncRm(); };
+  if ($('rmMidBtns')) $('rmMidBtns').onclick = e => { if (NET.client && NET.kind === 'pvp') return; const b = e.target.closest('[data-rmmid]'); if (!b) return; const v = b.dataset.rmmid === '1'; ROOM.midJoin = v; if (NET.host && NET.kind === 'pvp') NET.midJoin = v; syncRm(); };
   $('rmGearBtn').onclick = () => { bwPickS = ''; $('bwH').textContent = '自定义武器配装 · ' + BW_MODES[BWO.mode].n; $('bwScr').dataset.cat = ROOM.cat; $('bwScr').classList.remove('hide'); bwWeapDraw(); };
   $('rmPrev').onclick = () => { ROOM.page = Math.max(0, ROOM.page - 1); rmRender(); };
   $('rmNext').onclick = () => { ROOM.page++; rmRender(); };
@@ -36803,7 +36815,7 @@ function renderSlots() {
 }
 // ---------- 联机（支持游戏外大厅开房等待 + 中途加入；房间码点对点 / 电脑版局域网 IP） ----------
 const NET_PORT = 38117, NET_VER = 13, NET_MAX = 4;
-const NET = { on: false, host: false, client: false, ready: false, lobby: false, kind: 'island', pub: true, pwd: '', pubSecret: '', joinPwd: '', lReady: false, lSave: null, lSlot: 0, lDiff: 0, lSaveDesc: '', lMembers: [], lChat: [], id: -1, hostId: -1, ws: null, peers: new Map(), eidc: 0, sendT: 0, roomT: 0, psave: 60, redirect: null, ips: [], hostName: '', connecting: false };
+const NET = { on: false, host: false, client: false, ready: false, lobby: false, kind: 'island', pub: true, midJoin: true, pwd: '', pubSecret: '', joinPwd: '', lReady: false, lSave: null, lSlot: 0, lDiff: 0, lSaveDesc: '', lMembers: [], lChat: [], id: -1, hostId: -1, ws: null, peers: new Map(), eidc: 0, sendT: 0, roomT: 0, psave: 60, redirect: null, ips: [], hostName: '', connecting: false };
 const _swPos = new V3(), _swVel = new V3();
 function netSend(o) { if (NET.tx) { NET.tx(o); return; } if (NET.ws && NET.ws.readyState === 1) NET.ws.send(JSON.stringify(o)); }
 function netEv(t, d) { if (NET.on && NET.ready) netSend(Object.assign({ t }, d || {})); }
@@ -37065,6 +37077,7 @@ function netHostMsg(m) {
       if (m.v !== NET_VER) { netSend({ t: 'deny', to: from, why: '游戏版本不一样，请两边都换成最新的文件' }); return; }
       if (NET.pwd && String(m.pwd || '') !== NET.pwd) { netSend({ t: 'deny', to: from, why: '房间密码不正确' }); return; }
       if (NET.peers.size >= NET_MAX - 1) { netSend({ t: 'deny', to: from, why: '房间满了（最多 ' + NET_MAX + ' 人）' }); return; }
+      if (!NET.lobby && !NET.midJoin) { netSend({ t: 'deny', to: from, why: '房主已关闭中途加入，请等本局结束或加入其他房间' }); return; }
       if (G.arena) { netSend({ t: 'deny', to: from, why: '房主正在海上打巨龙，打完再加入' }); return; }
       if (G.over) { netSend({ t: 'deny', to: from, why: '这一局刚结束，等他们进了无尽模式再加入' }); return; }
       const p = ensurePeer(from, String(m.name || '玩家').slice(0, 10));
@@ -37284,7 +37297,7 @@ function mpMsg(t) { if ($('mpMsg')) $('mpMsg').textContent = t || ''; if ($('rlM
 function netReset() {
   for (const id of [...NET.peers.keys()]) removePeer(id);
   const wasPvp = NET.kind === 'pvp';
-  Object.assign(NET, { on: false, host: false, client: false, ready: false, lobby: false, kind: 'island', pub: true, pwd: '', pubSecret: '', joinPwd: '', lReady: false, lStarting: false, lTip: '', lSave: null, lSlot: 0, lMembers: [], lChat: [], id: -1, hostId: -1, redirect: null, connecting: false, onId: null, tx: null, conn: null, conns: null, code: '' });
+  Object.assign(NET, { on: false, host: false, client: false, ready: false, lobby: false, kind: 'island', pub: true, midJoin: true, pwd: '', pubSecret: '', joinPwd: '', lReady: false, lStarting: false, lTip: '', lSave: null, lSlot: 0, lMembers: [], lChat: [], id: -1, hostId: -1, redirect: null, connecting: false, onId: null, tx: null, conn: null, conns: null, code: '' });
   $('netHud').classList.add('hide'); $('netRoom').classList.add('hide'); G.voteSt = null;
   mpRoomRender();
   if (wasPvp && typeof rmRender === 'function' && ROOM && ROOM.inRoom) rmRender();
@@ -37344,7 +37357,7 @@ function hostGame(sd, opts) {
   const o = opts || {};
   if (o.kind !== 'pvp') G.nextBig = !sd;
   if (!window.NETAPI) { mpMsg('局域网 IP 建房只能在电脑版里用，网页版请用「房间码联机」'); return; }
-  AU.init(); NET.connecting = true; NET.kind = o.kind || 'island'; NET.pub = false; NET.pwd = String(o.pwd || '').trim().slice(0, 12);
+  AU.init(); NET.connecting = true; NET.kind = o.kind || 'island'; NET.pub = false; NET.midJoin = o.midJoin !== undefined ? !!o.midJoin : true; NET.pwd = String(o.pwd || '').trim().slice(0, 12);
   netFw().then(() => { mpMsg('正在建房…'); return NETAPI.host(NET_PORT); }).then(r => {
     if (!r || !r.ok) NET.connecting = false; if (!r || !r.ok) { mpMsg('建房失败：' + ((r && r.err) || '未知错误') + '。可能是端口被占用，关掉其他开着的游戏窗口再试'); return; }
     NET.ips = r.ips || []; NET.nets = r.nets || [];
@@ -37382,7 +37395,7 @@ function hostRoom(sd, opts) {
   if (o.kind !== 'pvp') G.nextBig = !sd;
   if (typeof Peer === 'undefined') { mpMsg('房间码联机加载失败'); return; }
   mpMsg('正在创建房间…'); AU.init(); NET.connecting = true;
-  NET.kind = o.kind || 'island'; NET.pub = o.pub !== undefined ? !!o.pub : true; NET.pwd = String(o.pwd || '').trim().slice(0, 12);
+  NET.kind = o.kind || 'island'; NET.pub = o.pub !== undefined ? !!o.pub : true; NET.midJoin = o.midJoin !== undefined ? !!o.midJoin : true; NET.pwd = String(o.pwd || '').trim().slice(0, 12);
   const code = genCode(); const peer = new Peer(ROOM_PREFIX + code, peerOpts()); NET.peerObj = peer;
   const conns = new Map(); let next = 1; NET.conns = conns;
   const sendRaw = (c, s) => { try { if (c.open) c.send(s); } catch (e) { } };
@@ -37506,6 +37519,7 @@ function pubMeta() {
       p_max_players: cap,
       p_in_game: !NET.lobby,
       p_has_pwd: !!NET.pwd,
+      p_allow_mid_join: M.duel ? false : !!NET.midJoin,
       p_ver: NET_VER,
     };
   }
@@ -37522,6 +37536,7 @@ function pubMeta() {
     p_max_players: NET_MAX,
     p_in_game: !NET.lobby,
     p_has_pwd: !!NET.pwd,
+    p_allow_mid_join: !!NET.midJoin,
     p_ver: NET_VER,
   };
 }
@@ -37582,15 +37597,19 @@ function rmListRender() {
   const kindCls = k => k === 'island' ? 'island' : k === 'brawl' ? 'brawl' : k === 'bio' ? 'bio' : 'sport';
   box.innerHTML = list.map(r => {
     const full = r.players >= r.max_players;
+    const noMid = !!(r.in_game && r.allow_mid_join === false);
+    const dis = full || noMid;
     const lock = r.has_pwd ? '🔒 ' : '';
     const verWarn = r.ver && r.ver !== NET_VER ? ' <small style="color:#ff9a8a">(版本不同)</small>' : '';
+    const stTxt = !r.in_game ? '等待中' : noMid ? '游戏中·禁中途' : '游戏中';
+    const btnTxt = full ? '已满' : noMid ? '禁止中途' : r.has_pwd ? '输密加入' : (r.in_game ? '中途加入' : '一键加入');
     return `<div class="rlRow">
       <span class="rlBadge ${kindCls(r.kind)}">${esc(r.mode_label || r.kind)}</span>
       <div class="rlTit"><b>${lock}${esc(r.title || '联机房间')}${verWarn}</b><small>房主：${esc(r.host_name || '玩家')} · 房间码 ${esc(r.code)}</small></div>
       <div class="rlMap">${esc(r.map_name || '')}</div>
       <div class="rlNum">${r.players} / ${r.max_players}</div>
-      <span class="rlSt ${r.in_game ? 'play' : 'wait'}">${r.in_game ? '游戏中' : '等待中'}</span>
-      <button class="pri" data-rljoin="${esc(r.code)}" data-rlpwd="${r.has_pwd ? '1' : '0'}"${full ? ' disabled' : ''}>${full ? '已满' : r.has_pwd ? '输密加入' : '一键加入'}</button>
+      <span class="rlSt ${r.in_game ? 'play' : 'wait'}">${stTxt}</span>
+      <button class="pri" data-rljoin="${esc(r.code)}" data-rlpwd="${r.has_pwd ? '1' : '0'}"${dis ? ' disabled' : ''}>${btnTxt}</button>
     </div>`;
   }).join('');
 }
@@ -37771,6 +37790,7 @@ function pvpOpenOnline(useCode) {
   const opts = {
     kind: 'pvp',
     pub: !!ROOM.pub,
+    midJoin: !!ROOM.midJoin,
     pwd: ROOM.pwd || '',
     onOpen: pvpRoomEnterHost,
     onFail: why => { notify('联机创建失败：' + why + '（已切回本地单人房间）', '#ffd27a'); rmRender(); },
@@ -37785,6 +37805,7 @@ function pvpRoomBroadcast() {
     hostName: myName(),
     code: NET.code || '',
     pub: !!NET.pub,
+    midJoin: !!NET.midJoin,
     hasPwd: !!NET.pwd,
     name: ROOM.name,
     mode: BWO.mode,
@@ -37872,19 +37893,23 @@ function pvpStartFromRoom() {
   $('bwScr').classList.add('hide'); $('crScr').classList.add('hide'); $('bwEnd').classList.add('hide'); $('bwEnd').classList.remove('b2');
   G.running = false; G.slot = 0; G.nextBig = false; G.afterStart = setupBrawlS; G.startRun(null);
 }
-function pvpHostAfterSetup() {
-  NET.ready = true; PVP.starting = false; PVP.sendT = 0;
-  // 广播初始阵型、出生点、战神、单挑/生化首回合状态
+function pvpSendInit(toPid) {
   const init = {
     t: 'pvpInit',
     score: BW.score.slice(),
     time: BW.time,
     limit: BW.limit,
-    f: BW.F.map(F => [F.i, F.team, r2(F.P.pos.x), r2(F.P.pos.y), r2(F.P.pos.z), r2(F.P.yaw), Math.round(F.P.hp), Math.round(F.S.maxHp), F.god ? 1 : 0]),
+    f: BW.F.map(F => [F.i, F.team, r2(F.P.pos.x), r2(F.P.pos.y), r2(F.P.pos.z), r2(F.P.yaw), Math.round(F.P.hp), Math.round(F.S.maxHp), F.god ? 1 : 0, F.alive ? 1 : 0, F.zk ? Math.max(0, PVP_ZK.indexOf(F.zk)) : 0, F.hro | 0, F.out ? 1 : 0]),
     bio: BW.bio ? { r: BW.bio.r, ph: BW.bio.ph, wins: BW.bio.wins.slice() } : null,
     du: BW.duel ? { r: BW.duel.r, ph: BW.duel.ph, until: r2(BW.duel.until - G.t) } : null,
   };
+  if (toPid !== undefined) init.to = toPid;
   netSend(init);
+}
+function pvpHostAfterSetup() {
+  NET.ready = true; PVP.starting = false; PVP.sendT = 0;
+  // 广播初始阵型、出生点、战神、单挑/生化首回合状态
+  pvpSendInit();
   pubSync();
   netHud();
 }
@@ -37917,17 +37942,32 @@ function pvpClientApplyInit(m) {
   if (m.time !== undefined) BW.time = m.time;
   if (m.limit !== undefined) BW.limit = m.limit;
   for (const row of m.f || []) {
-    const [fi, tm, x, y, z, yaw, hp, max, god] = row;
+    const [fi, tm, x, y, z, yaw, hp, max, god, alive, zkI, hro, out] = row;
     const F = BW.F[fi]; if (!F) continue;
-    F.team = tm; F.P.pos.set(x, y, z); F.P.yaw = yaw; F.P.hp = hp; F.S.maxHp = max; F.ent.hp = hp; F.ent.max = max;
-    if (F.me) { P.pos.set(x, y, z); P.yaw = yaw; P.vel.set(0, 0, 0); P.hp = hp; P.dead = false; F.alive = F.ent.alive = true; hideDeath(); }
-    else { F.netTgt = { x, y, z, yaw, pitch: 0, cr: 0 }; F.ent.mesh.position.set(x, y, z); F.ent.mesh.rotation.set(0, yaw + Math.PI, 0); }
+    const isAlive = alive === undefined ? true : !!alive;
+    const zk = zkI ? (PVP_ZK[zkI] || null) : null;
+    F.team = tm; F.P.pos.set(x, y, z); F.P.yaw = yaw; F.P.hp = hp; F.S.maxHp = max; F.ent.hp = hp; F.ent.max = max; F.out = !!out;
+    if (BW.bio) {
+      if (zk && F.zk !== zk) bzTurn(F, zk, F.zk ? 2 : 0);
+      else if (!zk && F.zk) bzHuman(F);
+      if (hro === 2 && F.hro !== 2 && !F.zk && isAlive) heroTurn(F, 0);
+      else if (hro === 1 && F.hro === 0 && !F.zk) F.hro = F.P.hro = 1;
+    }
+    if (F.me) {
+      P.pos.set(x, y, z); P.yaw = yaw; P.vel.set(0, 0, 0); P.hp = hp;
+      P.dead = !isAlive; F.alive = F.ent.alive = isAlive;
+      if (isAlive) hideDeath();
+    } else {
+      F.alive = F.ent.alive = isAlive; F.P.dead = !isAlive;
+      F.netTgt = { x, y, z, yaw, pitch: 0, cr: 0 }; F.ent.mesh.position.set(x, y, z); F.ent.mesh.rotation.set(0, yaw + Math.PI, 0);
+    }
     if (god && !F.god) bwSetGod(F, true);
   }
   bwFoes(); G.enemies = BW.me.foes;
   if (BW.bio && m.bio) {
     BW.bio.r = m.bio.r; BW.bio.ph = m.bio.ph; BW.bio.wins = m.bio.wins || [0, 0];
-    bioSay('第 ' + BW.bio.r + ' 回合', BIO.prep + ' 秒后有人变异，先找个地方守');
+    if (m.bio.ph === 'play') bioSay('第 ' + BW.bio.r + ' 回合', '中途加入战局，已接管当前席位');
+    else bioSay('第 ' + BW.bio.r + ' 回合', BIO.prep + ' 秒后有人变异，先找个地方守');
   }
   if (BW.duel && m.du) {
     BW.duel.r = m.du.r; BW.duel.ph = m.du.ph; BW.duel.until = G.t + (m.du.until || 3);
@@ -37944,16 +37984,22 @@ function pvpHostMsg(m) {
       if (NET.pwd && String(m.pwd || '') !== NET.pwd) { netSend({ t: 'deny', to: from, why: '房间密码不正确' }); return; }
       const nm = String(m.name || '玩家').slice(0, 10), ch = m.char && CHAR_BUILD[m.char] ? m.char : 'soldier', csk = m.csk || '', lv = m.lv || 1;
       if (!NET.lobby) {
-        // 对局中支持中途顶替人机加入（1v1 单挑除外）
+        // 对局中：检查房主是否允许中途加入（1v1 单挑与结算中始终禁止）
+        if (!NET.midJoin) { netSend({ t: 'deny', to: from, why: '房主已关闭中途加入，请等本局结束后再加入' }); return; }
         if (!G.brawl || !BW || BW.end || BW.duel) { netSend({ t: 'deny', to: from, why: '对局正在进行中，请等本局结束后再加入' }); return; }
-        const bot = BW.F.find(f => !f.me && !f.remote && !f.zk) || BW.F.find(f => !f.me && !f.remote);
+        const bot = BW.F.find(f => !f.me && !f.remote && f.alive && !f.zk) || BW.F.find(f => !f.me && !f.remote && f.alive) || BW.F.find(f => !f.me && !f.remote);
         if (!bot) { netSend({ t: 'deny', to: from, why: '房间真人已满' }); return; }
         const p = ensurePeer(from, nm); p.char = ch; p.csk = csk; p.lv = lv;
         bot.remote = true; bot.netId = from; bot.name = nm; bot.ent.D.n = nm; bot.char = ch; bot.netCsk = csk;
         if (ROOM.roster && ROOM.roster[bot.i]) ROOM.roster[bot.i] = rmMakeHuman(bot.team, from, 0, nm, ch, csk, lv, 1);
-        const rosterSnap = BW.F.map(f => ({ team: f.team, kind: f.netId !== null ? 'human' : 'bot', pid: f.netId !== null ? f.netId : -1, host: f.me ? 1 : 0, name: f.me ? myName() : f.name, char: f.char, csk: f.netCsk || '', lv: 1 }));
+        const rosterSnap = BW.F.map(f => ({ team: f.team, kind: (f.me || f.netId !== null) ? 'human' : 'bot', pid: f.me ? 0 : (f.netId !== null ? f.netId : -1), host: f.me ? 1 : 0, name: f.me ? myName() : f.name, char: f.char, csk: f.netCsk || '', lv: 1 }));
         netSend({ t: 'pvpGo', to: from, mode: BWO.mode, mapId: PVP.mapId, diff: BWO.diff, own: Object.assign({}, BWO.own), ownK: Object.assign({}, BWO.ownK), num: bwNum(BWO.mode), roster: rosterSnap, duelItems: PVP.duelItems });
-        setTimeout(() => { if (pvpIsHost()) { bwSpawn(bot, false); pvpHostAfterSetup(); } }, 600);
+        setTimeout(() => {
+          if (!pvpIsHost() || !NET.peers.has(from)) return;
+          // 生化进行中直接接管该席位原状态，不原地满血复活；其余模式安全重生该席位
+          if (!(BW.bio && BW.bio.ph === 'play')) bwSpawn(bot, false);
+          pvpSendInit(from);
+        }, 600);
         notify(nm + ' 中途加入了战局（顶替人机）', '#9fe09f');
         pubSync();
         return;
@@ -38059,7 +38105,7 @@ function pvpClientMsg(m) {
       const first = !NET.lobby || NET.kind !== 'pvp';
       NET.on = true; NET.lobby = true; NET.kind = 'pvp'; NET.connecting = false;
       NET.hostName = m.hostName || '房主'; if (m.code) NET.code = m.code;
-      NET.pub = !!m.pub; NET.pwd = m.hasPwd ? '***' : '';
+      NET.pub = !!m.pub; NET.midJoin = m.midJoin !== undefined ? !!m.midJoin : true; NET.pwd = m.hasPwd ? '***' : '';
       ROOM.name = m.name || '联机房间';
       BWO.mode = m.mode; BWO.map[m.mode] = m.map || ''; BWO.diff = m.diff | 0;
       if (m.num) BWO.num[m.mode] = m.num;
@@ -39362,7 +39408,7 @@ function boot() {
     const i = +$('mpSlot').value, sv = i ? readSlot(i) : null;
     if (!i) { mpMsg('5 个存档位都被单人存档占了：先在「开始游戏」里删掉一个'); return; }
     if (sv && !sv.big) { mpMsg('单人存档不能拿来联机，换一个联机存档或空位'); return; }
-    const opts = { kind: 'island', pub: $('mpPub') ? $('mpPub').checked : true, pwd: $('mpPwd') ? $('mpPwd').value.trim().slice(0, 12) : '' };
+    const opts = { kind: 'island', pub: $('mpPub') ? $('mpPub').checked : true, midJoin: $('mpMidJoin') ? $('mpMidJoin').checked : true, pwd: $('mpPwd') ? $('mpPwd').value.trim().slice(0, 12) : '' };
     G.slot = i; useCode ? hostRoom(sv, opts) : hostGame(sv, opts);
   };
   $('mpHostCode').onclick = () => mpHost(true);
