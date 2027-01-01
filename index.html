@@ -450,6 +450,7 @@ input[type=range]{width:180px;accent-color:var(--gold)}
 .slotRow>b{width:56px;flex:none}.slotRow .si{flex:1;color:#c8d0dc;font-size:14px}.slotRow .si .k{display:inline-block;padding:1px 7px;border-radius:4px;margin-right:6px;font-size:12px}
 .slotRow .dim{color:#8d97a6;font-size:12px}
 #netHud{position:fixed;left:14px;top:118px;font-size:12px;color:#cfe6ff;background:rgba(10,20,35,.55);padding:4px 9px;border-radius:6px;pointer-events:none;z-index:5}
+#netHud.pvp{left:auto;right:14px;top:52px}
 #netRoom{font-size:13px;color:#cfd6e0;line-height:1.7;background:rgba(255,255,255,.05);padding:8px 10px;border-radius:8px}
 .icard{background:rgba(255,255,255,.04);border:1px solid;border-radius:10px;padding:9px 11px}
 #noLockTip{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(60,30,0,.8);border:1px solid #ffb052;color:#ffe2b0;padding:8px 14px;border-radius:8px;font-size:13px;pointer-events:none;max-width:calc(90*var(--vw));text-align:center}
@@ -562,6 +563,42 @@ input[type=range]{width:180px;accent-color:var(--gold)}
 .modeCard.sub .mPills{position:absolute;right:18px;top:12px}
 @media(max-width:1340px){.modeCard.sub .mSubTag{display:none}}
 @media(max-height:690px){.modeCard.sub .mPills{display:none}}
+
+/* ---------- 公开房间列表 & 对战房间联机条 / 聊天 ---------- */
+.rlPanel{width:min(880px,100%);max-height:88vh;display:flex;flex-direction:column}
+.rlBody{display:flex;flex-direction:column;gap:10px;min-height:420px;max-height:74vh}
+.rlTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rlMsg{font-size:13px;color:#ffd27a;min-height:0}
+.rlMsg:empty{display:none}
+.rlPwdBar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;background:rgba(255,204,51,.1);border:1px solid rgba(255,204,51,.4);font-size:13px}
+.rlTable{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;min-height:240px;padding:4px 2px}
+.rlEmpty{margin:auto;text-align:center;color:#9eb2cc;font-size:14px;line-height:1.9;padding:30px 16px}
+.rlRow{display:grid;grid-template-columns:86px minmax(0,1.4fr) minmax(90px,.8fr) 76px 76px 96px;gap:10px;align-items:center;padding:10px 12px;border-radius:7px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);font-size:13px}
+.rlRow:hover{border-color:rgba(255,204,51,.5);background:rgba(255,204,51,.07)}
+.rlBadge{font-size:11px;font-weight:800;text-align:center;padding:3px 6px;border-radius:4px;white-space:nowrap}
+.rlBadge.island{background:rgba(255,196,54,.18);color:#ffd76a;border:1px solid rgba(255,196,54,.4)}
+.rlBadge.sport{background:rgba(72,184,255,.18);color:#7fd0ff;border:1px solid rgba(72,184,255,.4)}
+.rlBadge.brawl{background:rgba(190,120,255,.2);color:#d7a6ff;border:1px solid rgba(190,120,255,.42)}
+.rlBadge.bio{background:rgba(110,240,90,.18);color:#98f285;border:1px solid rgba(110,240,90,.4)}
+.rlTit{display:flex;flex-direction:column;gap:2px;min-width:0}.rlTit b{color:#fff;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rlTit small{color:#9eb2cc;font-size:11px}
+.rlMap{color:#cfd8e6;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlNum{font-variant-numeric:tabular-nums;font-weight:700;color:#ffe28a;text-align:center}
+.rlSt{font-size:11px;text-align:center;padding:2px 6px;border-radius:3px;font-weight:700}
+.rlSt.wait{background:rgba(90,220,120,.16);color:#8ff29a;border:1px solid rgba(90,220,120,.35)}
+.rlSt.play{background:rgba(255,160,60,.16);color:#ffbe78;border:1px solid rgba(255,160,60,.35)}
+.rlFoot{display:flex;gap:8px;align-items:center;padding-top:8px;border-top:1px solid var(--line)}
+.rmNetBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 12px;border-radius:5px;background:rgba(255,204,51,.1);border:1px solid rgba(255,204,51,.36);font-size:12px;color:#e8f0fc}
+.rmNetBar .mpCode{font-size:15px;font-weight:800;letter-spacing:3px;color:#9fe09f;font-family:monospace;user-select:text;padding:1px 7px;background:rgba(0,0,0,.45);border-radius:4px;border:1px solid rgba(159,224,159,.35)}
+.rmNetBar button{min-height:24px;padding:2px 9px;font-size:11px}
+.rmSlot.human{border-color:rgba(110,210,255,.55);box-shadow:inset 0 0 14px rgba(80,190,255,.14)}
+.rmHum{font-style:normal;font-size:11px;font-weight:800;padding:1px 6px;border-radius:2px;flex:none;background:#3aa8ff;color:#06182c}
+.rmRdy.no{color:#9aa8bc;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+.rmChatWrap{display:flex;flex-direction:column;gap:5px;border-top:1px solid rgba(255,255,255,.1);padding-top:6px}
+.rmChatLog{height:68px;overflow:auto;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:4px 8px;font-size:12px;line-height:1.45;display:flex;flex-direction:column;gap:2px}
+.rmChatLog .sys{color:#9fd6ff;font-style:italic}.rmChatLog b{color:var(--gold);margin-right:4px}
+.rmChatBar{display:flex;gap:6px}.rmChatBar input{padding:4px 8px;font-size:12px;min-height:28px}.rmChatBar button{min-height:28px;padding:2px 12px;font-size:12px;flex:none}
+.rmLeft.locked select,.rmLeft.locked .rmPills button{pointer-events:none;opacity:.7}.rmLeft.locked .rmPills button.on{opacity:1}
+@media(max-width:760px){.rlRow{grid-template-columns:72px 1fr 70px 80px}.rlMap,.rlSt{display:none}}
 </style></head><body>
 <div id="game"></div>
 <div id="hud" class="hide">
@@ -622,7 +659,7 @@ input[type=range]{width:180px;accent-color:var(--gold)}
   </div>
   <div id="lbMain">
     <section class="lbPage" data-lp="battle">
-      <div class="lbHead lbTopBar"><div class="lbTitle"><em class="lbCode">COMBAT HUB</em><b class="disp">作战大厅</b></div><span>选择你的战场 · 拯救行动 / 竞技模式 / 生化模式</span></div>
+      <div class="lbHead lbTopBar"><div class="lbTitle"><em class="lbCode">COMBAT HUB</em><b class="disp">作战大厅</b></div><div style="display:flex;align-items:center;gap:10px;margin-left:auto"><span style="font-size:12px">拯救行动 / 竞技模式 / 生化模式</span><button class="tacBtn gold" id="rmListBtn" style="min-height:36px;padding:6px 14px;font-size:13px">联机房间列表 <i>▸</i></button></div></div>
       <div id="modeGrid" class="triGrid">
         <div class="modeCard hero rescue" id="cardRescue">
           <div class="art" id="artRescue"></div>
@@ -646,8 +683,9 @@ input[type=range]{width:180px;accent-color:var(--gold)}
             <div class="mPills"><span class="mTag blue">硬核枪战</span><span class="mSubTag">100 血 · 真实后坐力</span></div>
             <h3 class="disp">竞技模式</h3>
             <p class="mDesc">团队竞技、狙击战、刀战。无技能无道具，CF/生死狙击风格枪感，拼速点爆头、压枪与战术走位。</p>
-            <div class="mFoot">
-              <button class="tacBtn blue" id="sportBtn">进入竞技 <i>▸</i></button>
+            <div class="mFoot" style="gap:8px">
+              <button class="tacBtn blue" id="sportBtn">创建房间 <i>▸</i></button>
+              <button class="utilBtn" data-rmlist="sport">加入房间</button>
             </div>
           </div>
         </div>
@@ -659,8 +697,9 @@ input[type=range]{width:180px;accent-color:var(--gold)}
             <div class="mPills"><span class="mTag green">生化终结</span><span class="mSubTag">人类守点 · 英雄觉醒</span><span class="mSubTag">高稳定弹道</span></div>
             <h3 class="disp">生化模式</h3>
             <p class="mDesc">乱斗生化、竞技生化、变异体试验场。抵御母体感染狂潮，末位觉醒变身英雄终结僵尸。</p>
-            <div class="mFoot">
-              <button class="tacBtn green" id="bioBtn">进入生化 <i>▸</i></button>
+            <div class="mFoot" style="gap:8px">
+              <button class="tacBtn green" id="bioBtn">创建房间 <i>▸</i></button>
+              <button class="utilBtn" data-rmlist="bio">加入房间</button>
             </div>
           </div>
         </div>
@@ -733,8 +772,9 @@ input[type=range]{width:180px;accent-color:var(--gold)}
     <section class="lbPage hide" data-lp="room" id="lpRoom">
       <div class="rmTop">
         <div class="rmMeta"><span class="rmChan" id="rmChan"></span><b class="disp" id="rmTitle"></b><em class="rmCnt" id="rmCount"></em></div>
-        <div class="rmTopActs"><button class="utilBtn hide" id="rmLabBtn">变异体试验场</button><button class="rsBack" id="rmLeave">‹ 离开房间</button></div>
+        <div class="rmTopActs"><button class="utilBtn" id="rmOnlineBtn">开启联机</button><button class="utilBtn hide" id="rmLabBtn">变异体试验场</button><button class="rsBack" id="rmLeave">‹ 离开房间</button></div>
       </div>
+      <div class="rmNetBar hide" id="rmNetBar"></div>
       <div class="rmMain">
         <div class="rmLeft">
           <div class="rmMapBox"><div class="rmMapPv" id="rmMapPv"></div><span id="rmMapTag"></span></div>
@@ -751,11 +791,16 @@ input[type=range]{width:180px;accent-color:var(--gold)}
             <div class="rmSide"><div class="rmHead" id="rmHeadA"></div><div class="rmList" id="rmColA"></div></div>
             <div class="rmSide"><div class="rmHead" id="rmHeadB"></div><div class="rmList" id="rmColB"></div></div>
           </div>
+          <div class="rmChatWrap hide" id="rmChatWrap">
+            <div class="rmChatLog" id="rmChatLog"></div>
+            <div class="rmChatBar"><input id="rmChatIn" class="mpIn" maxlength="80" placeholder="房间聊天，回车发送…"><button id="rmChatSend">发送</button></div>
+          </div>
           <div class="rmFoot">
             <div class="rmPager" id="rmPager"><button id="rmPrev">◀</button><span id="rmPageTxt">1 / 1</span><button id="rmNext">▶</button></div>
             <button class="utilBtn" id="rmSwapBtn">切换阵营</button>
             <button class="utilBtn" id="rmShuffleBtn">换批人机</button>
             <button class="utilBtn" id="rmFillBtn">一键补满</button>
+            <button class="tacBtn blue hide" id="rmReadyBtn">点击准备</button>
             <button class="tacBtn gold rmGo" id="rmStartBtn">开始游戏 <i>▸</i></button>
           </div>
         </div>
@@ -938,10 +983,15 @@ input[type=range]{width:180px;accent-color:var(--gold)}
       <div class="rmField"><label>房间人数</label><div class="rmPills" id="crNumBox"></div></div>
       <div class="rmField"><label>武器规则</label><div class="rmPills" id="crWeapBox"></div></div>
       <div class="rmField"><label>人机难度</label><div class="rmPills" id="crDiffBox"></div></div>
-      <label class="crChk"><input type="checkbox" id="crAutoFill" checked> <span>开房自动补满人机（取消可预留联机空位）</span></label>
+      <div class="rmField"><label>联机方式</label><div class="rmPills" id="crNetBox"><button data-crnet="code" class="on">房间码联机</button><button data-crnet="ip">局域网 IP</button><button data-crnet="solo">本地单人</button></div></div>
+      <div id="crNetOpt" style="display:flex;flex-direction:column;gap:6px">
+        <label class="crChk"><input type="checkbox" id="crPub" checked> <span>公开房间（大厅房间列表可见，免输房间码）</span></label>
+        <div class="rmField"><label>房间密码（选填，留空则无需密码）</label><input id="crPwd" class="mpIn" maxlength="12" placeholder="留空表示免密直接加入"></div>
+      </div>
+      <label class="crChk"><input type="checkbox" id="crAutoFill" checked> <span>开房自动补满人机（真人进房时优先占空位，满员自动挤掉人机）</span></label>
     </div></div>
   </div>
-  <div class="crFoot"><button class="tacBtn gold" id="crOk">确定创建 <i>▸</i></button><button class="tacBtn ghost" id="crCancel">取消</button></div>
+  <div class="crFoot"><button class="utilBtn" id="crBrowseBtn" style="margin-right:auto">查看公开房间列表</button><button class="tacBtn gold" id="crOk">确定创建 <i>▸</i></button><button class="tacBtn ghost" id="crCancel">取消</button></div>
 </div></div>
 <div id="bwScr" class="ov hide"><div class="panel" style="width:min(840px,100%)">
   <div class="ph"><h2 class="disp" id="bwH">自定义武器配装</h2><button id="bwClose">关闭</button></div>
@@ -977,18 +1027,45 @@ input[type=range]{width:180px;accent-color:var(--gold)}
   <div style="font-size:12px;color:#9fb0c0;line-height:1.7">文件和存档码里是同样的东西：金币、等级、皮肤、岛上的存档、图鉴、纪录和设置。换电脑、换浏览器前先存一份。导入不会盖掉已有的存档，只放进空的存档位；金币和纪录留高的那份。</div>
   <div id="slotBak" style="font-size:12px;color:#8fd0a0;line-height:1.7;margin-top:4px;word-break:break-all"></div></div>
 </div></div>
-<div id="mpScr" class="ov hide"><div class="panel" style="width:min(620px,100%)">
-  <div class="ph"><h2 class="disp">联机开房 / 加入</h2><button id="mpClose">返回</button></div>
+<div id="mpScr" class="ov hide"><div class="panel" style="width:min(660px,100%)">
+  <div class="ph"><h2 class="disp">神秘岛 · 联机开房 / 加入</h2><button class="utilBtn" data-rmlist="island" style="margin-left:auto">公开房间列表</button><button id="mpClose">返回</button></div>
   <div class="pb" style="display:flex;flex-direction:column;gap:12px">
     <div class="row"><span style="width:70px">你的名字</span><input id="mpName" class="mpIn" maxlength="10" value="玩家"></div>
     <div class="sec">当房主（开房后在「队伍信息」等待队友）</div>
     <div class="row" id="mpSlotRow"><span style="width:70px">存档</span><select id="mpSlot" class="mpIn"></select></div>
     <div class="row"><span style="width:70px">难度</span><div class="tabs" id="mpDiffSel"></div></div>
+    <div class="row" style="gap:10px"><label class="crChk" style="flex:1"><input type="checkbox" id="mpPub" checked> <span>公开房间（大厅列表可见，免输码）</span></label><input id="mpPwd" class="mpIn" style="max-width:170px" maxlength="12" placeholder="密码（留空免密）"></div>
     <div class="row"><button class="pri" id="mpHostCode">房间码建房（推荐）</button><button id="mpHostIp">局域网 IP 建房</button></div>
-    <div class="sec">加入朋友的房间</div>
-    <div class="row"><input id="mpIp" class="mpIn" placeholder="输入房间码（5 位），或者房主的 IP"><button class="pri" id="mpJoin">加入房间</button></div>
+    <div class="sec">手动加入（房间码 / 局域网 IP）</div>
+    <div class="row"><input id="mpIp" class="mpIn" placeholder="输入房间码（5 位），或者房主的 IP"><input id="mpJoinPwd" class="mpIn" style="max-width:140px" maxlength="12" placeholder="密码（如有）"><button class="pri" id="mpJoin">加入房间</button></div>
     <div id="mpMsg" style="color:#ffd27a;font-size:13px;min-height:18px"></div>
-    <div id="mpNote" style="font-size:12px;color:#9fb0c0;line-height:1.7">最多 4 人，支持网页版与电脑版互通。建房或加入后切到「队伍信息」面板等待，全员准备好后由房主点「开始游戏」一起进岛（开局后也支持中途加入）。<br><b>近距离（最稳推荐）</b>：房主在电脑上打开「移动热点」让朋友连上，之后用<b>房间码</b>或<b>局域网 IP</b> 都能秒连低延迟。<br><b>远距离 / 异地</b>：普通家用宽带可直接用<b>房间码</b>；若校园网、宿舍 WiFi 或手机热点打不通，双方一起装 <b>Radmin VPN / ZeroTier</b> 等组网软件加入同一网络后，<b>房间码</b>（电脑/网页通用）和<b>局域网 IP</b>（电脑版最稳，填软件里的虚拟 IP）都可以直接连。</div>
+    <div id="mpNote" style="font-size:12px;color:#9fb0c0;line-height:1.7">最多 4 人，支持网页版与电脑版互通。勾选「公开房间」后所有人都能在「公开房间列表」直接点进去，无需手动传码。<br><b>近距离（最稳推荐）</b>：房主在电脑上打开「移动热点」让朋友连上，之后用<b>公开列表 / 房间码 / 局域网 IP</b> 都能秒连低延迟。<br><b>远距离 / 异地</b>：普通家用宽带可直接连；若校园网、宿舍 WiFi 或手机热点打不通，双方一起装 <b>Radmin VPN / ZeroTier</b> 组网后，<b>公开列表 / 房间码</b>（电脑/网页通用）和<b>局域网 IP</b>（电脑版最稳）都能用。</div>
+  </div>
+</div></div>
+<div id="rmListScr" class="ov hide"><div class="panel rlPanel">
+  <div class="ph"><h2 class="disp">联机大厅 · 公开房间列表</h2><span id="rlStat" class="dim" style="font-size:12px;margin-left:8px"></span><button class="utilBtn" id="rlRef" style="margin-left:auto">刷新列表</button><button id="rlClose">关闭</button></div>
+  <div class="pb rlBody">
+    <div class="rlTop">
+      <div class="tabs" id="rlTabs">
+        <button data-rlk="" class="on">全部房间</button>
+        <button data-rlk="island">神秘岛</button>
+        <button data-rlk="sport">竞技模式</button>
+        <button data-rlk="brawl">乱斗模式</button>
+        <button data-rlk="bio">生化模式</button>
+      </div>
+      <div class="row" style="gap:6px"><span class="dim" style="font-size:12px">昵称</span><input id="rlName" class="mpIn" style="width:120px;padding:4px 8px;font-size:13px" maxlength="10" value="玩家"></div>
+    </div>
+    <div id="rlMsg" class="rlMsg"></div>
+    <div id="rlPwdBar" class="rlPwdBar hide">
+      <span id="rlPwdTip">该房间需要密码：</span>
+      <input id="rlPwdIn" class="mpIn" maxlength="12" placeholder="输入房间密码">
+      <button class="pri" id="rlPwdGo">确认加入</button>
+      <button id="rlPwdNo">取消</button>
+    </div>
+    <div class="rlTable" id="rlTable"></div>
+    <div class="rlFoot">
+      <input id="rlCode" class="mpIn" placeholder="也可手动输入 5 位房间码，或局域网 IP（电脑版）直连"><input id="rlCodePwd" class="mpIn" style="max-width:130px" maxlength="12" placeholder="密码（选填）"><button class="pri" id="rlCodeGo">直连加入</button>
+    </div>
   </div>
 </div></div>
 <div id="netHud" class="hide"></div>
@@ -12299,6 +12376,7 @@ function hurtPlayer(dmg, o = {}) {
   if (!o.tick) { P.lastHurt = G.t; if (!isBot() && d > 0) hfHurt(fr, dmg / (S.maxHp * .12), o.zc ? 2 : o.melee ? 1 : 0); flashHurt(P.zk ? Math.min(0, dmg / (S.maxHp * .1) - .42) : Math.min(1, dmg / (G.brawl ? S.maxHp * .12 : 30))); if (!G.brawl || G.t > (BW.grT || 0)) { if (G.brawl) BW.grT = G.t + (P.zk ? 1.6 : .45); AU.play('hurt', Math.min(1, d / (S.maxHp * .2))); } if (o.src && o.melee && S.thorns && o.src.alive) damageEnemy(o.src, dmg * S.thorns, { noProc: 1 }); }
   else if (d > 0) P.lastHurt = G.t;
   if (P.hp <= 0) {
+    if (typeof pvpIsClient === 'function' && pvpIsClient()) { P.hp = 1; return; }
     if (P.hro === 1) { P.hp = 0; heroTurn(BW.me, 1); return; } // 被选中的英雄没按变身：没血的时候自动变
     if (cnt('totem') > 0) { P.items.totem--; P.hp = S.maxHp * .5; P.invuln = G.t + 2; resetCds(P); clearHitDir(); banner('不死图腾', '你从死亡边缘归来'); spawnBurst(P.pos.x, P.pos.y + 1, P.pos.z, '#ffd24a', 40, 8); return; }
     playerDie();
@@ -12955,6 +13033,7 @@ function fireRay(w) {
   else if (star) { tracer(_mz, _end, gunGlow(w) || '#ffd064', .026, .1); tracer(_mz, _end, '#fff6d8', .01, .07); for (const h of hits.slice(0, 3)) { _v4.copy(_org).addScaledVector(_dir, h.t); spawnBurst(_v4.x, _v4.y, _v4.z, gunGlow(w) || '#ffd064', 3, 3.4, .25, 2, 1.2); } }
   else if (S.laser || tlBeam) beam(_mz, _end, gunGlow(w) || '#7fe0ff', .08, .085);
   else tracer(_mz, _end, w.tier >= 3 ? (gunGlow(w) || '#ffe9a0') : '#ffe9a0', w.scope ? .045 : undefined, w.scope ? .16 : undefined);
+  if (!isBot() && typeof pvpBroadcastShot === 'function') pvpBroadcastShot(_mz.x, _mz.y, _mz.z, _end.x, _end.y, _end.z, w.tier >= 3 ? (gunGlow(w) || '#ffe9a0') : '#ffe9a0', w.cat);
   if (!hits.length && tT < range) spawnBurst(_end.x, _end.y, _end.z, G.arena ? '#bfe6ff' : tCol || '#b8a888', tCol ? 4 : 3, 2.5, .25);
 }
 // 霰弹枪：一枪很多粒，每粒单独算打没打中和距离；同一个敌人中的几粒合成一次伤害（暴击、爆炸、闪电也只判一次），不然一枪跳十个数字还卡
@@ -13036,6 +13115,7 @@ function trySwing(heavy) { // 按住左键、右键都会每帧来问一次，�
     const fresh = now > P.nextSwing0 + .6 || !P.nextSwing0, nextSide = q => heavy || fresh ? 1 : -q; P.nextSwing0 = now + dur; let side = 1; // 轻击一下往左、一下往右；停手一会儿或者重击，都从往左开始
     const sd = H ? H.sd[hi] : Math.min(.45, dur * .95); if (!isBot()) { VM.swing = VM.swingDur = sd; VM.swN = (VM.swN || 0) + 1; VM.heavy = heavy; VM.side = nextSide(VM.side); side = VM.side; } else { const F = BW.cur; F.swT = now; F.swD = sd; F.swH = hi; side = F.swS = nextSide(F.swS || 1); }
     AU.play('blade', { m: w.model, hv: heavy, sd, side });
+    if (!isBot() && typeof pvpBroadcastShot === 'function') pvpBroadcastShot(0, 0, 0, 0, 0, 0, '', 'melee', 1, side, heavy ? 1 : 0);
     P.pending = { t: now + sd * (H ? H.hit[hi] : .46), kind: 'melee', w, heavy, k, side };
   } else {
     const kind = isTool ? s : null; const tier = kind ? P.tools[kind] : 0;
@@ -23011,7 +23091,7 @@ const wskOf = w => CHS.wsk[w.id] ? skNow(w.id) : skNow(wSlot(w)); // 这把武�
 function botLook(w) { if (!BW || w.hero) return ['']; const M = BW.wsk || (BW.wsk = {}); if (M[w.id]) return M[w.id]; const pick = L => L.splice(Math.random() * L.length | 0, 1)[0], own = Object.keys(SK_W).filter(k => SK_W[k].w === w.id), all = ['', ...Object.keys(SK_W).filter(k => !SK_W[k].w)], L = own.length ? [pick(own)] : []; if (own.length && Math.random() < .5) L.push(pick(own)); while (L.length < 3) L.push(pick(all)); return M[w.id] = L; }
 const botWsk = (F, w) => { const L = botLook(w); return L[(F.ws === undefined ? F.ws = Math.random() * 6 | 0 : F.ws) % L.length]; };
 const botCsk = id => { const L = ['', ...Object.keys(SK_C).filter(k => (SK_C[k].ch || id) === id)]; return L[Math.random() * L.length | 0]; };
-function armSkin(F, R, w) { WSK = botWsk(F, w); try { rigArm(R, w); } finally { WSK = ''; } }
+function armSkin(F, R, w) { const sk = F.netId !== null && F.netId !== undefined ? (F.netWsk && SK_W[F.netWsk] ? F.netWsk : '') : botWsk(F, w); WSK = sk; if (F._armWsk !== sk) { R.w = null; F._armWsk = sk; } try { rigArm(R, w); } finally { WSK = ''; } }
 const gunGlow = w => { const s = G.pure ? '' : isBot() ? BW.cur.zk || w.hero ? '' : botWsk(BW.cur, w) : CHS.wsk[w.id] && skNow(w.id); return (s && SK_W[s] && (SK_W[s].w || !isBot()) ? SK_W[s] : SKINS[w.skin]).glow; }; // 弹道、枪口火光、剑气的颜色：自己拿的、穿了专属皮肤就跟着皮肤
 const skKey = id => { const s = W[id] && wskOf(W[id]); return s ? id + '@' + s : id; };
 function wrapFree() { // 贴图占显存：没穿、也没在看的皮肤用完就放掉，下次再画
@@ -24395,7 +24475,7 @@ function kbDown(a, rep) { // 按下某个动作（键盘、鼠标都走这里）
   else if (a === 'aim') { G.mouse.r = true; if (thHand()) ; else if (S.dash) tryDash(); else if (S.clone && clnGun(curWeapon())) castClone(); else if (S.hawk && isGunSlot() && isHawk(curWeapon())) hawkMark(); else { const w = curWeapon(); if (w && w.cat === 'melee' && curSlotName() === 'melee') { G.mouse.hv = 1; trySwing(true); } else if (w && w.scope && !KB.scope && !P.dead) P.adT = !P.adT; } }
   else if (a[0] === 'w' && a.length === 2) { selectSlot(+a[1]); }
   else if (a === 'reload') startReload();
-  else if (a === 'use') { if (P.hro === 1) { if (!P.dead) heroTurn(BW.me, 0); } else doInteract(); }
+  else if (a === 'use') { if (P.hro === 1) { if (!P.dead) { if (typeof pvpIsClient === 'function' && pvpIsClient()) netSend({ t: 'bioAct', to: NET.hostId, k: 'hero' }); else heroTurn(BW.me, 0); } } else doInteract(); }
   else if (a === 'sk1') useSkill('primary');
   else if (a === 'sk2') useSkill('secondary');
   else if (a === 'sk3') useSkill('melee');
@@ -25868,10 +25948,10 @@ function eyeP() { return isBot() ? BW.cur.eye : G.camera.position; }
 function aimQ() { if (!isBot()) return G.camera.quaternion; const F = BW.cur; return _bq.setFromEuler(_be.set(F.P.pitch, F.P.yaw, 0, 'YXZ')); }
 const BWM = {};
 function bwModel(id) { return id === 'wargod' ? BWM.wargod || (BWM.wargod = CHAR_BUILD.wargod(true)) : lobbyModel(id); } // 战神在乱斗里拿枪，不拿刀
-function bwFighter(i, team, me, name, char) {
-  const F = { i, team, me, name, char, k: 0, d: 0, a: 0, dmg: 0, alive: true, foes: [], hits: new Map(), mem: new Map(), P: me ? P : blankP(), S: me ? S : {}, eye: new V3(), ex: 0, ey: 0, exT: 0, eyT: 0, errT: 0, fireAt: 0, think: Math.random() * .2, path: null, pi: 0, mode: 'roam', lane: i % 3, stuckT: 0, god: false, gk: 0, gd: 0, godT: 0, by: new Map(), sz: 1, lastP: new V3(), wish: new V3(), walk: 0, modeT: 0, strT: 0, hurtT: -99 };
+function bwFighter(i, team, me, name, char, forceCsk) {
+  const F = { i, team, me, name, char, netId: null, remote: false, netCsk: forceCsk || '', k: 0, d: 0, a: 0, dmg: 0, alive: true, foes: [], hits: new Map(), mem: new Map(), P: me ? P : blankP(), S: me ? S : {}, eye: new V3(), ex: 0, ey: 0, exT: 0, eyT: 0, errT: 0, fireAt: 0, think: Math.random() * .2, path: null, pi: 0, mode: 'roam', lane: i % 3, stuckT: 0, god: false, gk: 0, gd: 0, godT: 0, by: new Map(), sz: 1, lastP: new V3(), wish: new V3(), walk: 0, modeT: 0, strT: 0, hurtT: -99 };
   const e = F.ent = { F, type: 'bot', pos: F.P.pos, alive: true, r: .4, h: 1.85, hp: 1, max: 1, D: { n: name, gold: 0 }, elite: false, boss: false, flash: 0, slowUntil: 0, slowAmt: 0, kb: new V3(), rotY: 0, mats: [], hb: [{ r: .36 }, { r: .4 }, { r: .27 }], hbw: [{ p: new V3(), r: .36 }, { p: new V3(), r: .4 }, { p: new V3(), r: .27, head: 1, hy: .14 }] };
-  if (!me) { const R = F.rig = rigMake(char, botCsk(char)), m = e.mesh = R.m; e.mats = [R.mat]; m.rotation.order = 'YXZ'; G.scene.add(m); F.cr = 0; F.mzW = new V3(); }
+  if (!me) { const R = F.rig = rigMake(char, forceCsk !== undefined ? forceCsk : botCsk(char)), m = e.mesh = R.m; e.mats = [R.mat]; m.rotation.order = 'YXZ'; G.scene.add(m); F.cr = 0; F.mzW = new V3(); }
   F.P.autoSk = { on: true }; F.P.ammo = 99999;
   const pick = () => { const rar = weighted(DROP_RAR), L = ITEMS.filter(t => t.r === rar && !(BW.bio ? BIO_NOITEM : BW_NOITEM).includes(t.id) && !(t.id === 'reson' && F.P.items && F.P.items.reson >= 3)); return L[Math.random() * L.length | 0].id; };
   F.P.items = {}; for (let k = 0; k < (G.sport || BWO.mode === 'zlab' || BW.duel ? 0 : 20); k++) { const id = pick(); F.P.items[id] = (F.P.items[id] || 0) + 1; }
@@ -25917,6 +25997,7 @@ function bwSpawn(F, first) {
   asF(F, () => { calcStats(); calcStats(); for (const w of P.weapons) w.mag = magCap(W[w.id]); }); q.hp = F.S.maxHp; q.stam = F.S.stamMax; q.invuln = G.t + 2; bwSync(F);
   if (F.me) { kfReset(); P.crOn = false; P.cr = 0; clearHitDir(); hideDeath(); selectSlot(G.sport === 2 ? 3 : 1, true); refreshVM(true); updateHotbar(); }
   else { const m = F.ent.mesh; bwTint(F); m.visible = true; m.rotation.set(0, q.yaw + Math.PI, 0); m.position.copy(q.pos); F.cr = 0; F.kT = F.swpT = -9; F.swT = undefined; F.lvx = F.lvz = 0; F.armK = .75; bwAnim(F, .016); }
+  if (typeof pvpHostBroadcastSpawn === 'function') pvpHostBroadcastSpawn(F, first);
   if (BW.owe && !first && !F.god) { BW.owe--; bwSetGod(F, true); bwSay(F); } // 上一个战神倒下时场上没人能接
 }
 function bwSync(F) { const p = F.P.pos, e = F.ent, z = F.sz, k = F.cr = F.me ? P.cr || 0 : F.cr || 0; e.hp = F.P.hp; e.max = F.S.maxHp; if (F.zk) { zHit(F); F.eye.set(p.x, p.y + (1.55 - .47 * k) * z, p.z); return; } if (e.hbw.length > 3) e.hbw.length = 3; e.hbw[0].p.set(p.x, p.y + (.5 - .16 * k) * z, p.z); e.hbw[1].p.set(p.x, p.y + (1.12 - .4 * k) * z, p.z); e.hbw[2].p.set(p.x, p.y + (1.62 - .47 * k) * z, p.z); for (let i = 0; i < 3; i++) e.hbw[i].r = e.hb[i].r * z; F.eye.set(p.x, p.y + (1.55 - .47 * k) * z, p.z); }
@@ -25940,6 +26021,7 @@ function bwSetGod(F, on) {
     else if (F.aura) { F.aura.traverse(o => { if (o.isMesh) o.material.dispose(); }); m.remove(F.aura); F.aura = null; }
   }
   bwSync(F); for (const o of BW.F) if (!o.me) bwTint(o);
+  if (typeof pvpHostBroadcastGod === 'function') pvpHostBroadcastGod(F, on);
   $('hud').classList.toggle('god', !!BW.me.god);
 }
 function bwPass(V, A) { // 战神被打倒：交给打倒他的人；那个人已经倒了就给伤害最高的，再不行给随便一个活着的
@@ -25987,12 +26069,15 @@ function bwHunt(F) { // 没看到对手时去哪：战神找最近的人，其�
 
 // ---------- 伤害、击倒、复活 ----------
 function bwDamage(e, dmg, o) { // damageEnemy 打到参战的人时走这里；出手的人是 BW.cur（没有就是玩家）
-  const A = BW.cur || BW.me, V = e.F; if (V.cl) { if (!BW.end && A.team !== V.team && !(BW.bio && BW.bio.ph !== 'play')) clnHurt(V.cl, dmg * (1 - (V.cl.own ? V.cl.own.S.dr : 0)), A, o); return; } if (!V.alive || BW.end || BW.duel && BW.duel.ph !== 'play' || (A.team === V.team && A !== V)) return; if (G.t < V.P.invuln) return; if (A.god) dmg *= BW_GOD.dmg; dmg *= thAmp(e); if (BW.bio) { if (BW.bio.ph !== 'play') return; if (!A.zk) { dmg *= bioMor(); if (!o.dot) bzPush(V, A, dmg); } } if (BW.snipe && !o.dot && A !== V && dmg > (spFps() ? 50 : 1500)) { const dx = V.P.pos.x - A.P.pos.x, dz = V.P.pos.z - A.P.pos.z, d = Math.hypot(dx, dz) || 1; const br = Math.abs(V.P.pos.z - BM.z) < 17.5 * BM.k && bGround(V.P.pos.x, V.P.pos.z, V.P.pos.y) > BM.y + BM.ry - 1 && Math.abs(V.P.pos.x - BM.x) > 14 * BM.k ? (Math.random() < .5 ? -1 : 1) * rand(3.5, 8) : 0, kx = dx / d * 5 + br, kz = dz / d * 5; if (V.me) { P.vel.x += kx; P.vel.z += kz; } else { e.kb.x += kx; e.kb.z += kz; } }
+  const A = BW.cur || BW.me, V = e.F; if (V.cl) { if (!BW.end && A.team !== V.team && !(BW.bio && BW.bio.ph !== 'play')) clnHurt(V.cl, dmg * (1 - (V.cl.own ? V.cl.own.S.dr : 0)), A, o); return; } if (!V.alive || BW.end || BW.duel && BW.duel.ph !== 'play' || (A.team === V.team && A !== V)) return;
+  if (typeof pvpIsClient === 'function' && pvpIsClient()) { if (A.me && V !== A) pvpClientHit(V, dmg, o); return; }
+  if (G.t < V.P.invuln) return; if (A.god) dmg *= BW_GOD.dmg; dmg *= thAmp(e); if (BW.bio) { if (BW.bio.ph !== 'play') return; if (!A.zk) { dmg *= bioMor(); if (!o.dot) bzPush(V, A, dmg); } } if (BW.snipe && !o.dot && A !== V && dmg > (spFps() ? 50 : 1500)) { const dx = V.P.pos.x - A.P.pos.x, dz = V.P.pos.z - A.P.pos.z, d = Math.hypot(dx, dz) || 1; const br = Math.abs(V.P.pos.z - BM.z) < 17.5 * BM.k && bGround(V.P.pos.x, V.P.pos.z, V.P.pos.y) > BM.y + BM.ry - 1 && Math.abs(V.P.pos.x - BM.x) > 14 * BM.k ? (Math.random() < .5 ? -1 : 1) * rand(3.5, 8) : 0, kx = dx / d * 5 + br, kz = dz / d * 5; if (V.me) { P.vel.x += kx; P.vel.z += kz; } else { e.kb.x += kx; e.kb.z += kz; } }
   const cl = o.cl ? o.cl.F : null, AT = cl || A; if (V.zk && !A.zk && !o.dot && BW.bio) thZHit(V, A, dmg * (1 - V.S.dr)); if (V.zk && !o.dot && o.point && bzGho(V) && o.point.distanceToSquared(P.pos) < 2500) spawnBurst(o.point.x, o.point.y, o.point.z, '#8af0ff', 4, 3.2, .35, 0, 1.6); V.lastBy = A; V.lastCl = cl; V.lastM = CUTE === e; V.lastW = o.wn || (asF(A, curWeapon) || { name: '拳头' }).name; V.hits.set(A, G.t); V.hurtT = G.t; if (!o.dot && A !== V) { V.flK = Math.min(1.75, (V.flK || 0) * .55 + clamp(.5 + dmg / (V.S.maxHp * .13), .5, 1.6)); if (V.zk) V.hsV = Math.min(1, bzSlowK(V) + dmg / (V.S.maxHp * .1)); V.hsT = G.t + (V.zk ? .35 : .4); const a = V.P.yaw + Math.PI; V.fr = (AT.P.pos.x - V.P.pos.x) * Math.cos(a) - (AT.P.pos.z - V.P.pos.z) * Math.sin(a) > 0 ? 1 : -1; } if (AT.alive) V.mem.set(AT, { x: AT.P.pos.x, y: AT.P.pos.y, z: AT.P.pos.z, t: G.t });
   V.lastH = o.head && !o.dot ? 1 : 0; if (A !== V) { const x = Math.min(dmg * (1 - V.S.dr), Math.max(0, V.P.hp) + (V.P.shield || 0)); A.dmg += x * (A.zk ? BIO.dk : 1); if (BW.bio) bioPt(A, A.zk ? x / V.S.maxHp * BIO_PT.dmg * (V.hro === 2 ? 4 : 1) : x / bioZ() * (A.hro === 2 ? HERO_PT.dmg : BIO_PT.dmg * (CUTE === e ? BIO_PT.ml : 1))); if (A.me) kfDmg(V, x); } if (V.god) { const k = Math.min(dmg * (1 - V.S.dr), V.P.hp) / V.S.maxHp; A.gd += k; V.by.set(A, (V.by.get(A) || 0) + k); }
   if (V.me) { if (BW.lab && BW_LAB.god) dmg = Math.min(dmg, Math.max(0, P.hp + (P.shield || 0) - 1) / (1 - S.dr)); asF(V, () => hurtPlayer(dmg, { from: AT.P.pos, bot: 1, melee: CUTE === e, zc: o.wn === '利爪', tick: o.fog })); return; }
   if (A.me) { dmgNum(o.point || _v1.set(e.pos.x, e.pos.y + e.h, e.pos.z), dmg * (1 - V.S.dr), o.crit ? critKind(o.crit) : o.dot ? 'dot' : '', o.head); e.flash = .1; }
   const q = V.P; let d = dmg * (1 - V.S.dr); if (q.shield > 0) { const a = Math.min(q.shield, d); q.shield -= a; d -= a; } q.hp -= d; q.lastHurt = G.t; e.hp = q.hp;
+  if (V.remote && typeof pvpHostBroadcastHurt === 'function') pvpHostBroadcastHurt(V, d, AT.P.pos, { melee: CUTE === e, zc: o.wn === '利爪' });
   if (q.hp <= 0) { if (V.hro === 1) { q.hp = 0; heroTurn(V, 1); return; } if (q.items.totem > 0) { q.items.totem--; q.hp = V.S.maxHp * .5; q.invuln = G.t + 1; resetCds(q); spawnBurst(q.pos.x, q.pos.y + 1, q.pos.z, '#ffd24a', 30, 8); return; } q.hp = 0; q.dead = true; bwKill(V); }
 }
 function bwKill(V) {
@@ -26006,6 +26091,7 @@ function bwKill(V) {
   if (V.me) kfReset(); if (A.me && A !== V) kfKill({ who: `${V.god ? '战神 ' : ''}<b style="color:${bwCol(V)};display:inline;font-size:inherit;letter-spacing:0">${V.name}</b>`, head: V.lastH, mel: V.lastM, th: V.lastW });
   if (A.me && A !== V) { const s = $('bwKo'); s.innerHTML = kfOn() ? '' : `${V.god ? '打倒战神' : '击倒'} <b style="color:${bwCol(V)}">${V.name}</b>`; s.style.opacity = 1; clearTimeout(BW.koT); BW.koT = setTimeout(() => s.style.opacity = 0, 1600); hfPunch(0, 0, 0, 0, 0, -.9); if (performance.now() - _hmT > 60) hitMarker(false, 0, 2); }
   if (V.me) { if (BW.snipe) $('deathScr').querySelector('h1').textContent = V.fell ? '你掉下去了' : '你倒下了'; $('deathTxt').innerHTML = `${A === V ? '你掉下楼了，对面加一分' : V.fell ? '被 ' + nm(A) + ' 打下楼了' : `被 ${nm(A)} 用「${V.lastW}」击倒`}<br>${BW.duel ? '比分 ' + BW.score[0] + ' : ' + BW.score[1] + (BW.score[1] < BW.limit ? '，马上开始下一局' : '') : `${V.god ? '战神被他接走了，' : ''}3 秒后复活${G.sport === 2 ? bwOwnN() ? '' : '，会换一把刀' : bwOwnN() === 3 ? '' : bwOwnN() ? '，除了主武器都会换' : '，会换一套随机武器'}`}`; $('deathScr').classList.remove('hide'); }
+  if (typeof pvpHostBroadcastKill === 'function') pvpHostBroadcastKill(V, A);
   if (V.god) bwPass(V, A); else if (BW.duel) duOver(duFoe(V)); else if (!BW.god && Math.max(...BW.score) >= BW.limit) bwEnd();
 }
 
@@ -26047,15 +26133,17 @@ function duRound() { // 新一局
   const D = BW.duel, L = duPair(), t = D.until = G.t + DUEL.prep; D.r++; D.ph = 'prep'; D.known = D.tip = 0; D.tr = {}; BW.time = DUEL.time; kfRound(); $('bwFeed').innerHTML = '';
   for (const F of BW.F) bzClean(F);
   for (const F of BW.F) { const o = L[1 - F.i]; F.duP = L[F.i]; F.duE = { x: BM.x + o[0], y: BM.y + o[2], z: BM.z + o[1], t: 0 }; F.dm0 = F.dmg; bwSpawn(F, true); resetCds(F.P); F.P.stunU = t; F.P.invuln = t + .3; F.seenBy = []; }
+  if (typeof pvpHostDuel === 'function') pvpHostDuel('round', { r: D.r, time: BW.time, prep: DUEL.prep });
 }
 function duOver(W, late) { // 这一局打完了，W 赢
   const D = BW.duel, V = duFoe(W); if (D.ph !== 'play') return; if (late) BW.score[W.team]++; const fin = BW.score[W.team] >= DUEL.win; D.ph = 'over'; D.until = G.t + (fin ? 2.4 : DUEL.gap); D.log.push({ w: W, t: DUEL.time - BW.time, hp: clamp(W.P.hp / W.S.maxHp, 0, 1), late });
   for (const F of BW.F) { F.P.status.burn = F.P.status.poison = 0; F.P.invuln = D.until + 1; }
+  if (typeof pvpHostDuel === 'function') pvpHostDuel('over', { wi: W.i, score: BW.score.slice(), late: late ? 1 : 0, gap: fin ? 2.4 : DUEL.gap, t: DUEL.time - BW.time, hp: clamp(W.P.hp / W.S.maxHp, 0, 1) });
   if (late || W.me) banner(W.me ? '第 ' + D.r + ' 局赢了' : '第 ' + D.r + ' 局输了', (late ? '时间到，' + (W.me ? '你' : V.me ? '对手' : W.name) + '剩的血多 · ' : '') + '比分 ' + BW.score[0] + ' : ' + BW.score[1]);
 }
 function duUpdate(dt) { // 每帧
   const D = BW.duel, now = G.t, [A, B] = BW.F;
-  if (D.ph === 'prep') { if (now >= D.until) { D.ph = 'play'; D.seen = D.go = now; } }
+  if (D.ph === 'prep') { if (now >= D.until) { D.ph = 'play'; D.seen = D.go = now; if (typeof pvpHostDuel === 'function') pvpHostDuel('play'); } }
   else if (D.ph === 'play') {
     BW.time -= dt; kfCount(BW.time, 10, true); for (const F of BW.F) if (F.alive && F.see && F.tgt) { const p = F.tgt.P.pos, e = F.duE; e.x = p.x; e.y = p.y; e.z = p.z; e.t = now; D.seen = now; }
     if (now - D.seen > DUEL.hint) { D.known = now; for (const F of BW.F) F.seenBy[1 - F.team] = now; if (!D.tip) { D.tip = 1; notify('太久没碰面，小地图上标出了对手的位置', '#ffe08a'); } }
@@ -26366,6 +26454,7 @@ function heroTurn(F, how) { // how：0 自己变的，1 没血了自动变
   for (const e of F.foes) if (e.alive && e.F && e.F.zk) { const dx = e.pos.x - q.pos.x, dz = e.pos.z - q.pos.z, d = Math.hypot(dx, dz) || 1; if (d > 5.5 || Math.abs(e.pos.y - q.pos.y) > 2) continue; const v = 14 * (1 - d / 9); if (e.F.me) { P.vel.x += dx / d * v; P.vel.z += dz / d * v; } else { e.kb.x += dx / d * v * 2; e.kb.z += dz / d * v * 2; } bzStun(e.F, .5); } // 变身的冲击：贴着的僵尸被推开、晕半秒
   asF(F, () => AU.zs('hero')); if (BW.bio.ph === 'play' && !BW.lab) { const d = document.createElement('div'); d.innerHTML = `<b style="color:${F.me ? '#ffe27a' : '#7ac0ff'}">${F.me ? '你' : F.name}</b><span>变身成英雄「${HERO.n}」</span>`; if (F.me) d.className = 'mine'; const box = $('bwFeed'); box.appendChild(d); while (box.children.length > 5) box.removeChild(box.firstChild); setTimeout(() => d.remove(), 6000); }
   if (F.me) { P.dead = false; clearHitDir(); VM.swing = 0; refreshVM(true); updateHotbar(); autoHud(); bioSay(HERO.n, (how ? '没血的时候自动变身了 · ' : '') + '左键左右劈 · 右键往前捅'); }
+  if (typeof pvpHostBio === 'function') pvpHostBio('hero', { fi: F.i, how: how ? 1 : 0 });
 }
 function heroHotbar() { // 英雄只有一格武器，右边写两种打法
   $('hotbar').innerHTML = `<div class="hs on"><span class="n">3</span><span class="t" style="background:${HERO.c}"></span><img src="${thumb('hero_halberd')}" alt=""><span class="l">长戟</span></div>`;
@@ -26574,6 +26663,7 @@ function bzTurn(F, k, how) { // how：0 人变僵尸，从地上爬起来；1 �
   spawnBurst(q.pos.x, q.pos.y + 1, q.pos.z, '#8fe04a', how === 2 ? 14 : 22, 5, .7, 8, 1.6); if (how !== 2) spawnRing(q.pos, '#7fd83a'); if (how === 1) spawnBurst(q.pos.x, q.pos.y + .1, q.pos.z, '#7a6650', 18, 4, .8);
   if (how === 0 && !BW.lab) bhFright(F); asF(F, () => AU.zs(how === 2 ? 'growl' : k === 'mom' ? 'roar' : 'turn'));
   if (F.me) { P.dead = false; P.cr = 0; clearHitDir(); hideDeath(); VM.swing = 0; refreshVM(true); updateHotbar(); autoHud(); $('hud').classList.toggle('zom', true); if (how === 0) { notify('左键抓人 · 右键「' + K.sk + '」' + (k === 'mom' ? '' : ' · 数字 1~4 换形态'), '#b8f08a'); } }
+  if (typeof pvpHostBio === 'function') pvpHostBio('turn', { fi: F.i, zk: k, how, p: [r2(q.pos.x), r2(q.pos.y), r2(q.pos.z)], yaw: r2(q.yaw) });
 }
 function bzHuman(F) { // 新一回合：变回人
   if (F.hro) heroOff(F);
@@ -26591,6 +26681,7 @@ function bzPickKind(F) { // 人机这条命用哪种：看还剩什么样的人�
 const bzPickT = () => BW.bio && BW.me.alive && P.zk && P.zk !== 'mom' ? Math.max(0, P.zRise + .75 + BIO.pick - G.t) : 0; // 还能换几秒
 function bzPick(n) { // 玩家按 1~4 换形态：爬起来 3 秒内马上换（血按百分比带过去），过了就等下一条命
   const k = ZKS[n - 1], F = BW.me; if (!k || P.zk === 'mom') return; F.nk = k; try { localStorage.setItem('gdl_zk', k); } catch (e) { }
+  if (typeof pvpIsClient === 'function' && pvpIsClient()) { netSend({ t: 'bioAct', to: NET.hostId, k: 'pick', zk: k }); notify(P.zk === k ? '现在就是' + ZK[k].n : '已选择形态：' + ZK[k].n, '#b8f08a'); updateHotbar(); return; }
   if (P.zk !== k && BW.lab) { labMe(k); return; } if (P.zk !== k && bzPickT() > 0) { bzTurn(F, k, 2); return; } notify(P.zk === k ? '现在就是' + ZK[k].n : '下次爬出来变成 ' + ZK[k].n, '#b8f08a'); updateHotbar();
 }
 // ---------- 倒下 ----------
@@ -26604,6 +26695,7 @@ function bzKill(V, A) { // bwKill 里转过来的：V 倒了，A 是出手的人
   if (V.me) kfReset(); if (A.me && A !== V) kfKill({ who: `<b style="color:${hum ? '#7ac0ff' : '#8fe04a'};display:inline;font-size:inherit;letter-spacing:0">${hum ? '' : ZK[V.zk].n + ' '}${V.name}</b>`, head: V.lastH, mel: V.lastM, th: V.lastW, inf: hum, cut: mel, fin: cut });
   if (A.me && V !== A) { const s = $('bwKo'); s.innerHTML = kfOn() ? '' : `${hum ? '感染' : cut ? '终结' : mel ? '刀倒' : '打倒'} <b style="color:${hum ? '#7ac0ff' : '#8fe04a'}">${hum ? '' : ZK[V.zk].n + ' '}${V.name}</b>${cut ? '，这回合回不来了' : ''}`; s.style.opacity = 1; clearTimeout(BW.koT); BW.koT = setTimeout(() => s.style.opacity = 0, 1600); hfPunch(0, 0, 0, 0, 0, -.9); if (performance.now() - _hmT > 60) hitMarker(false, 0, 2); }
   if (V.me) { $('deathTxt').innerHTML = hum ? `被 ${nm(A)} 感染了<br>马上变成${ZK[bzPickKind(V)].n}，按 1~4 选别的形态` : cut ? `被 ${nm(A)} 用「${V.lastW}」砍倒<br>这一回合不能复活，下一回合再来` : `被 ${nm(A)} 用「${V.lastW}」打倒<br>${V.zk === 'mom' ? BIO.momBack : BIO.back} 秒后爬出来 · 按 1~4 选形态${mel ? '<br>再被刀倒一次，这一回合就不能复活了' : ''}`; $('deathScr').querySelector('h1').textContent = hum ? '你被感染了' : cut ? '你被终结了' : '你倒下了'; $('deathScr').classList.remove('hide'); }
+  if (typeof pvpHostBroadcastKill === 'function') pvpHostBroadcastKill(V, A, { hum: hum ? 1 : 0, cut: cut ? 1 : 0, hro: hro ? 1 : 0 });
   if (BW.lab) { V.respawn = now + (V.me ? 2 : 3); if (V.me) { $('deathTxt').innerHTML = `被 ${nm(A)} 用「${V.lastW}」打倒<br>2 秒后回到原位`; $('deathScr').querySelector('h1').textContent = '你倒下了'; } return; }
   if (hum) { const n = bioHum(), h = heroLast(), mo = '士气 +' + Math.round((bioMor() - 1) * 100) + '%'; if (n === 1) kfSay('last'); if (BW.me.hro === 1) $('banner').classList.remove('show'); // 自己能变身的时候只留「按 E」那行大字，不跟横幅挤在一起
     else if (n === 1) { const L = BW.F.find(F => F.alive && !F.zk); bioSay(L.me ? '你是最后一个人类！' : '最后一个人类：' + L.name, mo + (L.hro === 1 ? ' · 可以变身英雄了' : '')); } else if (h) bioSay('人类只剩 ' + n + ' 个了！', mo + ' · 他们可以变身英雄了'); }
@@ -26620,18 +26712,23 @@ function bioSay(a, b) { banner(a, b); }
 function bioRound() { // 新一回合：全部变回人，重新发武器
   kfRound(); clnClear(); const B = BW.bio; B.r++; B.ph = 'prep'; BW.time = BIO.prep; B.cl = []; B.pl = null; B.sp.forEach(s => G.scene.remove(s.m)); B.sp.length = 0; for (const c of B.cloud) c.until = 0; B.out = 0;
   for (const F of BW.F) bzHuman(F); bwFoes(); for (const F of BW.F) { bwSpawn(F, true); F.rp = 0; F.hold = null; F.post = null; F.zgN = 0; } bhPlan();
+  if (typeof pvpHostBio === 'function') pvpHostBio('round', { r: B.r, time: BW.time });
   bioSay('第 ' + B.r + ' 回合', BIO.prep + ' 秒后有人变异，先找个地方守'); $('bwFeed').innerHTML = '';
 }
 function bioOut() { // 变异爆发：挑一个母体、BIO.start 个普通僵尸；当过母体的往后排
   const B = BW.bio; B.ph = 'play'; BW.time = BIO.time; B.evo = 0; B.infT = G.t; const L = BW.F.filter(F => F.alive).sort((a, b) => (B.moms.has(a) ? 1 : 0) - (B.moms.has(b) ? 1 : 0) || Math.random() - .5), M = B.force || L[0]; B.moms.add(M); B.force = null;
   const Z = [M]; for (const F of L.filter(F => F !== M).sort((a, b) => (a.zst || 0) - (b.zst || 0) || Math.random() - .5)) { if (Z.length > bioSt(BW.n)) break; Z.push(F); F.zst = (F.zst || 0) + 1; }
   for (const F of Z) bzTurn(F, F === M ? 'mom' : bzPickKind(F), 0); AU.zs('alarm'); kfSay('out');
+  if (typeof pvpHostBio === 'function') pvpHostBio('out', { time: BW.time, mom: M.i, z: Z.map(f => [f.i, f.zk]) });
   if (M.me) bioSay('你是生化母体！', '左键抓人 · 右键开护盾冲上去'); else if (BW.me.zk) bioSay('你变异了！', '跟着母体 ' + M.name + ' 把人都抓光'); else bioSay('变异爆发！', '母体是 ' + M.name + ' · 撑过 ' + BIO.time + ' 秒');
 }
 function bioOver(z) { // 这回合结束：z 1 僵尸赢
   const B = BW.bio; B.ph = 'over'; B.wins[z]++; B.log.push(z); BW.time = BIO.rest; $('deathScr').classList.add('hide'); const left = BW.F.filter(F => F.alive && !F.zk).length; for (const F of BW.F) if (F.alive && !F.zk) { F.sv = (F.sv || 0) + 1; const p = BIO_PT.sv + (left === 1 ? BIO_PT.solo : 0); bioPt(F, p); if (F.me) kfPt(p, left === 1 ? '最后一个人撑到了最后' : '守到了最后', 1); } const mv = [...BW.F].sort((a, b) => (b.rp || 0) - (a.rp || 0))[0], mvT = mv && mv.rp >= 1 ? ' · 这回合最高分：' + (mv.me ? '你' : mv.name) + '（' + fmt(Math.round(mv.rp)) + '）' : '';
   if (!z) for (const F of BW.F) if (F.alive && F.zk && !F.me) { F.alive = F.ent.alive = false; F.deadT = 0; F.dx = 0; F.dz = -1; F.respawn = 1e9; spawnBurst(F.P.pos.x, F.P.pos.y + 1, F.P.pos.z, '#8fe04a', 10, 4); }
-  if (z) for (const F of BW.F) if (F.alive) F.P.zRo = G.t; AU.zs(z ? 'roar' : 'win'); kfSay(z ? 'lose' : 'win'); bioSay(z ? '僵尸赢了这一回合' : '人类守住了！', (z ? '所有人都被感染了' : bioLeft() ? '还剩 ' + left + ' 个人' : '僵尸全被终结了，还剩 ' + left + ' 个人') + mvT);
+  if (z) for (const F of BW.F) if (F.alive) F.P.zRo = G.t; AU.zs(z ? 'roar' : 'win'); kfSay(z ? 'lose' : 'win');
+  const sub = (z ? '所有人都被感染了' : bioLeft() ? '还剩 ' + left + ' 个人' : '僵尸全被终结了，还剩 ' + left + ' 个人') + mvT;
+  if (typeof pvpHostBio === 'function') pvpHostBio('over', { z, wins: B.wins.slice(), time: BW.time, sub });
+  bioSay(z ? '僵尸赢了这一回合' : '人类守住了！', sub);
 }
 function bioUpdate(dt) {
   const B = BW.bio, now = G.t; if (B.ph === 'play' || BW.lab) bzFlow(1800); if (BW.lab) { labUpdate(); for (const F of BW.F) if (F.zk && F.alive) asF(F, () => bzTick(F, dt)); bzSpores(dt); bzClouds(dt); bzFxUpdate(dt); B.hudT -= dt; if (B.hudT <= 0) { B.hudT = .1; bioHud(); } return; }
@@ -26651,7 +26748,9 @@ function bzPush(V, A, dmg) { // 子弹把僵尸往后顶一点，霰弹枪、狙
 const bzGho = F => F.P.zk === 'veil' && G.t < F.P.zU; // 正在虚化
 function bzSwing(F) {
   const q = F.P, K = ZK[q.zk], now = G.t; if (q.dead || now < q.nextSwing || now < (q.stunU || 0) || q.zL || now < q.zCa + .55 || now < q.zSl + .25 || BW.bio.ph !== 'play') return false;
-  q.zs = -q.zs; q.zAt = now; const rt = K.rate / (1 + zbOf(q).rate); q.zAd = rt * (q.zk === 'mom' ? .92 : .95); q.nextSwing = now + rt; q.zHit = now + q.zAd * .43; q.zUse = 1; AU.zs('claw', q.zk === 'mom' ? 1 : 0); return true;
+  q.zs = -q.zs; q.zAt = now; const rt = K.rate / (1 + zbOf(q).rate); q.zAd = rt * (q.zk === 'mom' ? .92 : .95); q.nextSwing = now + rt; q.zHit = now + q.zAd * .43; q.zUse = 1; AU.zs('claw', q.zk === 'mom' ? 1 : 0);
+  if (F.me && typeof pvpIsClient === 'function' && pvpIsClient()) netSend({ t: 'bioAct', to: NET.hostId, k: 'claw' });
+  return true;
 }
 function bzHitClaw(F) { // 爪子到最前面那一下算打没打到
   const q = F.P, K = ZK[q.zk], fx = -Math.sin(q.yaw), fz = -Math.cos(q.yaw); let n = 0, amb = 1; if (bzGho(F)) { amb = BIO.ambK[G.sport ? 1 : 0]; q.zU = 0; q.zcd = Math.max(q.zcd, G.t + K.cd * .6); }
@@ -26675,7 +26774,9 @@ function bzSkill(F, to) { // to：人机指定的落点或者目标，玩家不�
     let dx = tx - q.pos.x, dz = tz - q.pos.z, d = Math.hypot(dx, dz) || .01; const D = clamp(d, 3.5, 14); dx *= D / d; dz *= D / d; const dy = clamp(ty - q.pos.y, -7, 4.6) + (ty - q.pos.y > .9 ? .9 : 0), T = .42 + D * .031;
     q.zL = { t0: now, w: .3, x: dx / T, z: dz / T, y: bzLeapVy(q.pos, dx, dz, dy / T + 12 * T), T, to: new V3(q.pos.x + dx, ty, q.pos.z + dz), id: Math.random() }; if (to) q.yaw = Math.atan2(-dx, -dz); q.crOn = false; AU.zs('growl');
   } else if (q.zk === 'spore') { q.zCa = now; q.zRl = now + .36; q.zTo = to ? to.clone() : null; AU.zs('gurgle'); }
-  q.zcd = now + K.cd * (1 - zbOf(q).cd) + (q.zk === 'run' || q.zk === 'veil' || q.zk === 'mom' ? K.dur : 0); q.zUse = 1; return true;
+  q.zcd = now + K.cd * (1 - zbOf(q).cd) + (q.zk === 'run' || q.zk === 'veil' || q.zk === 'mom' ? K.dur : 0); q.zUse = 1;
+  if (F.me && typeof pvpIsClient === 'function' && pvpIsClient()) netSend({ t: 'bioAct', to: NET.hostId, k: 'skill', yaw: r2(q.yaw), pitch: r2(q.pitch) });
+  return true;
 }
 function bzStun(V, t) { // 眩晕：同一个人 2.4 秒内不会再晕第二次
   const e = V.ent, now = G.t; if (now < (e.stunN || 0) || now < V.P.invuln) return false; if (V.hro === 2) t *= HERO.stun; e.stunN = now + t + 1.6; e.stunS = V.P.stunS = now; e.stunU = V.P.stunU = now + t; if (V.P.pending) V.P.pending = null; return true;
@@ -26698,9 +26799,11 @@ function bzTick(F, dt) { // 每帧：爪子、飞扑、喷射、回血、护盾�
 // ---------- 孢子炮 ----------
 const bzSpK = () => BIO.skK[G.sport ? 1 : 0] * (1 + BW.bio.evo * BIO.evoSk); // 炮弹和毒雾的伤害倍数。僵尸一直抓不到人就跟着进化涨，专治一群人缩在攻不进去的地方
 function bzShoot(F) {
+  if (F.me && typeof pvpIsClient === 'function' && pvpIsClient()) return; // 孢子炮由房主发射并广播同步
   const q = F.P, B = BW.bio, fx = -Math.sin(q.yaw), fz = -Math.cos(q.yaw), v = new V3(), p = new V3(F.eye.x + fx * .7 + fz * .3, F.eye.y - .15, F.eye.z + fz * .7 - fx * .3);
-  if (q.zTo) { const dx = q.zTo.x - p.x, dy = q.zTo.y - p.y, dz = q.zTo.z - p.z, d = Math.hypot(dx, dz) || 1, T = d / 30; v.set(dx / T, dy / T + 4.5 * T, dz / T); } else { camDir(_zd); v.copy(_zd).multiplyScalar(33); v.y += 1.2; }
+  if (q.zTo) { const dx = q.zTo.x - p.x, dy = q.zTo.y - p.y, dz = q.zTo.z - p.z, d = Math.hypot(dx, dz) || 1, T = d / 30; v.set(dx / T, dy / T + 4.5 * T, dz / T); } else if (F.remote) { const cp = Math.cos(q.pitch || 0); v.set(-Math.sin(q.yaw) * cp * 33, Math.sin(q.pitch || 0) * 33 + 1.2, -Math.cos(q.yaw) * cp * 33); } else { camDir(_zd); v.copy(_zd).multiplyScalar(33); v.y += 1.2; }
   const m = new THREE.Group(), a = new THREE.Mesh(GEO.oct, hdrMat('#a8ff3a', 1.7)), b = new THREE.Mesh(BZG.ico, BZG.goo); a.scale.setScalar(.2); b.scale.setScalar(.34); m.add(a, b); m.position.copy(p); G.scene.add(m); B.sp.push({ m, p, v, own: F, t: 0 }); AU.zs('spit'); spawnBurst(p.x, p.y, p.z, '#a8f04a', 8, 3, .4, 4, 1.8);
+  if (typeof pvpHostBio === 'function') pvpHostBio('spore', { fi: F.i, p: [r2(p.x), r2(p.y), r2(p.z)], v: [r2(v.x), r2(v.y), r2(v.z)] });
 }
 function bzSpores(dt) {
   const L = BW.bio.sp; for (let i = L.length - 1; i >= 0; i--) {
@@ -26719,7 +26822,7 @@ function bzKnock(s, pos, hit) { // 孢子炮炸开的冲击：3 米内的人被�
 function bzBurst(s, hit) { // 砸开：中间的人晕一下，留一团毒雾（屋子里散得慢）
   const C = BIO.cloud, g = bGround(s.p.x, s.p.z, s.p.y + .3), pos = new V3(s.p.x, Math.max(g, s.p.y - 2.5), s.p.z); AU.k = s.own.me ? 1 : Math.pow(clamp(1 - pos.distanceTo(P.pos) / 62, 0, 1), 1.5) * .7; AU.zs('splat'); AU.k = 1;
   spawnBurst(s.p.x, s.p.y, s.p.z, '#a8f04a', 20, 5.5, .6, 9, 1.8); const m = bzCloudMesh(); m.position.set(pos.x, pos.y + .7, pos.z); G.scene.add(m); BW.bio.cloud.push({ pos, r: C.r, t0: G.t, until: G.t + C.T, own: s.own, m, tk: 0 }); if (s.own.me && hit) hitMarker(false, 0);
-  _zo.set(pos.x, pos.y + 1, pos.z); bzKnock(s, pos, hit); asF(s.own, () => { for (const F of BW.F) if (F.alive && !F.zk && BW.bio.ph === 'play') { const d = Math.hypot(F.P.pos.x - pos.x, F.P.pos.z - pos.z); if ((F === hit || d < 1.9 && Math.abs(F.P.pos.y - pos.y) < 1.8 && bLOS(_zo, F.ent.hbw[1].p)) && bzStun(F, .8)) bwDamage(F.ent, heroMx(F) * BIO.shell * bzSpK() / (1 - F.S.dr), { wn: '孢子炮' }); } });
+  _zo.set(pos.x, pos.y + 1, pos.z); bzKnock(s, pos, hit); if (!(typeof pvpIsClient === 'function' && pvpIsClient())) asF(s.own, () => { for (const F of BW.F) if (F.alive && !F.zk && BW.bio.ph === 'play') { const d = Math.hypot(F.P.pos.x - pos.x, F.P.pos.z - pos.z); if ((F === hit || d < 1.9 && Math.abs(F.P.pos.y - pos.y) < 1.8 && bLOS(_zo, F.ent.hbw[1].p)) && bzStun(F, .8)) bwDamage(F.ent, heroMx(F) * BIO.shell * bzSpK() / (1 - F.S.dr), { wn: '孢子炮' }); } });
 }
 const bzInCloud = (p, m = 0) => { if (BW && BW.bio) for (const c of BW.bio.cloud) if (G.t < c.until - .2 && Math.abs(p.y - c.pos.y) < 2.2 && Math.hypot(p.x - c.pos.x, p.z - c.pos.z) < c.r + m) return c; return null; };
 function bzClouds(dt) {
@@ -26729,7 +26832,7 @@ function bzClouds(dt) {
     if (Math.random() < dt * 12) { const r = c.r * Math.sqrt(Math.random()), t = Math.random() * TAU; spawnBurst(c.pos.x + Math.cos(t) * r, c.pos.y + rand(.1, 1.2), c.pos.z + Math.sin(t) * r, '#b4ea5a', 1, .5, .9, -1.2, 1.3); }
     if (now > c.tk) { c.tk = now + .25; if (BW.bio.ph === 'play') for (const F of BW.F) if (F.alive && !F.zk && Math.abs(F.P.pos.y - c.pos.y) < 2.2 && Math.hypot(F.P.pos.x - c.pos.x, F.P.pos.z - c.pos.z) < c.r) {
         F.ent.slowUntil = now + .45; F.ent.slowAmt = BIO.cloud.slow; if (F.me) P.status.slow = now + .45;
-        if (now > (F.fogT || 0)) { F.fogT = now + .48; asF(c.own, () => bwDamage(F.ent, heroMx(F) * BIO.cloud.dot * .5 * bzSpK() / (1 - F.S.dr), { wn: '孢子毒雾', dot: 1, fog: 1 })); if (F.me) flashHurt(.2); } // 几团叠在一起也只算一份
+        if (now > (F.fogT || 0)) { F.fogT = now + .48; if (!(typeof pvpIsClient === 'function' && pvpIsClient())) asF(c.own, () => bwDamage(F.ent, heroMx(F) * BIO.cloud.dot * .5 * bzSpK() / (1 - F.S.dr), { wn: '孢子毒雾', dot: 1, fog: 1 })); if (F.me) flashHurt(.2); } // 几团叠在一起也只算一份
       }
     }
   }
@@ -28281,7 +28384,7 @@ function bwAnim(F, dt) { // 每帧给骨架算姿势：走跑、蹲、瞄准、�
   if (e.flash > 0) { e.flash -= dt; if (!F.lit) { F.lit = 1; for (const c of e.mats) c.emissive.set('#aaaaaa'); } if (e.flash <= 0) bwTint(F); }
   else { const sl = now < e.slowUntil; if (sl !== !!F.cold) { F.cold = sl; bwTint(F); } }
 }
-function curWeaponOf(F) { if (F.th) return TH_W[F.th.w]; const q = F.P, i = q.slots[['primary', 'secondary', 'melee'][q.cur - 1]]; return W[q.weapons[i].id]; }
+function curWeaponOf(F) { if (F.th) return TH_W[F.th.w]; if (F.netWp && W[F.netWp]) return W[F.netWp]; const q = F.P, i = q.slots[['primary', 'secondary', 'melee'][q.cur - 1]]; return (i >= 0 && q.weapons[i] && W[q.weapons[i].id]) || W.deagle || W.sword; }
 function bwTint(F) { F.lit = 0; for (const c of F.ent.mats) c.emissive.set(F.cold ? '#1a4a8a' : bwEm(F)); }
 // ---------- 每帧 ----------
 function bwOwned(get, set, fn, dt) { // 法阵、浮游炮、剑气、陨石各归各主人算
@@ -28289,13 +28392,15 @@ function bwOwned(get, set, fn, dt) { // 法阵、浮游炮、剑气、陨石各�
   const rest = []; for (const [F, L] of M) { set(L); asF(F, () => fn(dt)); rest.push(...get()); } set(rest);
 }
 function brawlUpdate(dt) {
+  if (typeof pvpIsClient === 'function' && pvpIsClient()) { pvpClientUpdate(dt); return; }
   BN.budget = 4; const me = BW.me; bwSync(me); if (G.t < me.ent.slowUntil) P.status.slow = me.ent.slowUntil; me.P.ammo = 99999;
   if (me.alive && G.t > me.think) { me.think = G.t + .15; me.fxT = 0; let b = null, bd = 60; for (const e of me.foes) if (e.alive) { const d = e.pos.distanceTo(P.pos); const v = (bLOS(G.camera.position, e.hbw[1].p) || bLOS(G.camera.position, e.hbw[2].p)); e.F.visMe = v; if (v) { e.F.seenBy = e.F.seenBy || []; if (d < (BW.snipe ? 118 : 70)) e.F.seenBy[me.team] = G.t; if (d < bd) { bd = d; b = e.F; } } } me.tgt = b; me.see = !!b; me.mode = ''; }
-  if (G.t > (BW.buT || 0)) { BW.buT = G.t + .5; for (const F of BW.F) if (F.alive && F.P.pos.y > BM.y - 1 && bBuried(F.P.pos)) { if (!F.bu) { F.bu = 1; continue; } F.bu = 0; const k = bnSnap(F.P.pos); if (k >= 0) { F.P.pos.set(bnX(k), BN.H[k], bnZ(k)); F.P.vel.set(0, 0, 0); F.path = null; BW.dug = (BW.dug || 0) + 1; } } else F.bu = 0; } // 连着两次都陷在墙里：挪到最近能站的地方
+  if (G.t > (BW.buT || 0)) { BW.buT = G.t + .5; for (const F of BW.F) if (F.alive && !F.remote && F.P.pos.y > BM.y - 1 && bBuried(F.P.pos)) { if (!F.bu) { F.bu = 1; continue; } F.bu = 0; const k = bnSnap(F.P.pos); if (k >= 0) { F.P.pos.set(bnX(k), BN.H[k], bnZ(k)); F.P.vel.set(0, 0, 0); F.path = null; BW.dug = (BW.dug || 0) + 1; } } else F.bu = 0; } // 连着两次都陷在墙里：挪到最近能站的地方
   for (const F of BW.F) {
     if (F.god && F.alive) F.godT += dt;
-    if (!F.alive) { if (G.t > F.respawn) { if (BW.bio) bzRevive(F); else bwSpawn(F); } else if (!F.me) bwAnim(F, dt); continue; }
-    if (BM.void && F.P.pos.y < BM.y + BM.ry - (F.me ? 22 : 16)) { bwFall(F); continue; }
+    if (!F.alive) { if (G.t > F.respawn) { if (BW.bio) bzRevive(F); else bwSpawn(F); } else if (!F.me) { if (F.zk) bzAnim(F, dt); else bwAnim(F, dt); } continue; }
+    if (BM.void && !F.remote && F.P.pos.y < BM.y + BM.ry - (F.me ? 22 : 16)) { bwFall(F); continue; }
+    if (F.remote) { pvpHostRemoteStep(F, dt); continue; }
     if (!F.me) { asF(F, () => F.zk ? bzUpdate(F, dt) : F.hro === 2 ? hrUpdate(F, dt) : bwBotUpdate(F, dt)); bwAnim(F, dt); }
     else for (const o of BW.F) if (o !== F && o.alive) { const dx = P.pos.x - o.P.pos.x, dz = P.pos.z - o.P.pos.z, d = Math.hypot(dx, dz); if (d < .9 && d > 1e-3 && Math.abs(P.pos.y - o.P.pos.y) < 1.6) { P.pos.x += dx * (.9 - d) / d; P.pos.z += dz * (.9 - d) / d; BH = pTall(); bCollide(P.pos, .45); BH = BH0; } }
   }
@@ -28353,13 +28458,32 @@ const BW_ITEMD = { fruit: '最大生命 +' + 20 * BWK, heart: '最大生命 +' +
 function itemDesc(t) { return G.brawl && BW_ITEMD[t.id] || t.d; }
 function bwDrop() { BM.x = 4200; BM.z = 0; BM.plr = BM.fly = 0; BM.rsp = null; if (BW) { for (const F of BW.F) if (F.rig) { F.rig.sk.dispose(); F.rig.mat.dispose(); } if (BW.bio) for (const R of BW.bio.rigs) { R.sk.dispose(); R.mat.dispose(); } } }
 function* setupBrawlS() { // 分步做，加载页面用
-  if (NET.on) return; bwDrop(); rigFree();
+  const pvpNet = !!(NET.on && NET.kind === 'pvp');
+  if (NET.on && !pvpNet) return; bwDrop(); rigFree();
   for (const e of G.enemies) G.scene.remove(e.mesh); G.enemies = []; for (const o of [G.terrain, G.grass, G.shipMesh]) if (o) o.visible = false;
-  kfReset(1); G.brawl = G.box = true; G.night = false; BM.sol = []; BM.ix = BM.dec = null; BM.fil = []; BM.fl2 = BM.void = BM.ry = BM.low = 0; BM.nl = 2; BM.net = BM.jl = null; BM.gk = 1; BM.tsp = null; const god = BWO.mode === 'god', M0 = BW_MODES[BWO.mode]; G.sport = M0.lab ? BW_LAB.sport : M0.sp || 0; if (G.sport) { delete P.inv.bandage; delete P.inv.medkit; } yield [0, '搭地图']; bwMapPick().b(G.scene); bwGrow(); G.tod = BM.tod; ldMap(); yield [.4, '人机认路']; bwBuildNav(); if (G.sport === 1) bnNests(); if (M0.snipe) snPosts();
-  BW = { F: [], me: null, cur: null, god, score: [0, 0], n: bwTot(BWO.mode), limit: bwLim(BWO.mode), time: god ? BW_GOD.time : M0.time || 360, hudT: 0, end: false, lab: !!M0.lab, snipe: !!M0.snipe, bio: M0.bio ? { r: 0, ph: 'prep', wins: [0, 0], log: [], moms: new Set(), pool: { run: [], leap: [], veil: [], spore: [], mom: [] }, rigs: [], cl: [], sp: [], cloud: [], fx: [], dirT: 0, hudT: 0 } : null, duel: M0.duel ? { r: 0, ph: '', items: duItems(), log: [], tr: {}, nr: {} } : null };
+  kfReset(1); G.brawl = G.box = true; G.night = false; BM.sol = []; BM.ix = BM.dec = null; BM.fil = []; BM.fl2 = BM.void = BM.ry = BM.low = 0; BM.nl = 2; BM.net = BM.jl = null; BM.gk = 1; BM.tsp = null; const god = BWO.mode === 'god', M0 = BW_MODES[BWO.mode]; G.sport = M0.lab ? BW_LAB.sport : M0.sp || 0; if (G.sport) { delete P.inv.bandage; delete P.inv.medkit; } yield [0, '搭地图'];
+  const pickedM = pvpNet && PVP.mapId && BW_MAPS[BWO.mode].find(x => x.id === PVP.mapId) || bwMapPick();
+  pickedM.b(G.scene); bwGrow(); G.tod = BM.tod; ldMap(); yield [.4, '人机认路']; bwBuildNav(); if (G.sport === 1) bnNests(); if (M0.snipe) snPosts();
+  BW = { F: [], me: null, cur: null, god, score: [0, 0], n: bwTot(BWO.mode), limit: bwLim(BWO.mode), time: god ? BW_GOD.time : M0.time || 360, hudT: 0, end: false, lab: !!M0.lab, snipe: !!M0.snipe, bio: M0.bio ? { r: 0, ph: 'prep', wins: [0, 0], log: [], moms: new Set(), pool: { run: [], leap: [], veil: [], spore: [], mom: [] }, rigs: [], cl: [], sp: [], cloud: [], fx: [], dirT: 0, hudT: 0 } : null, duel: M0.duel ? { r: 0, ph: '', items: pvpNet && PVP.duelItems ? PVP.duelItems : duItems(), log: [], tr: {}, nr: {} } : null };
   yield [.55, '人物进场'];
-  const useRm = typeof ROOM !== 'undefined' && ROOM.roster && ROOM.mode === BWO.mode && !BW.lab;
-  if (useRm) {
+  const usePvp = pvpNet && PVP.activeRoster && PVP.activeRoster.length >= 2 && !BW.lab;
+  const useRm = !usePvp && typeof ROOM !== 'undefined' && ROOM.roster && ROOM.mode === BWO.mode && !BW.lab;
+  if (usePvp) {
+    const ordered = PVP.activeRoster;
+    BW.n = ordered.length;
+    if (BW.bio) for (const h of BM.holds) h.cap = Math.max(1, Math.round(h.cap * BW.n / 20));
+    BW.ghp = BW_GOD.hp * clamp((BW.n - bwGodN(BW.n)) / bwGodN(BW.n) / 6.5, .35, 1.6);
+    for (let i = 0; i < ordered.length; i++) {
+      const s = ordered[i], isHum = s.kind === 'human', me = isHum && s.pid === NET.id;
+      const F = bwFighter(i, bwTm(BWO.mode) ? s.team : 0, me, me ? '你' : s.name, me ? curChar() : s.char, isHum ? (s.csk || '') : undefined);
+      F.netId = isHum ? s.pid : null;
+      F.remote = !!(NET.host && isHum && !me);
+      F.netCsk = s.csk || '';
+      BW.F.push(F);
+      if (me) BW.me = F;
+    }
+    if (!BW.me) { BW.me = BW.F[0]; BW.me.me = true; }
+  } else if (useRm) {
     const list = ROOM.roster.filter(s => s && !s.empty);
     const meSlot = list.find(s => s.me) || { team: 0, me: true, name: '你', char: curChar() };
     const ordered = [meSlot, ...list.filter(s => !s.me)];
@@ -28380,14 +28504,29 @@ function* setupBrawlS() { // 分步做，加载页面用
   yield [.65, '准备武器'];
   wrapFree(); for (const w of W_LIST) if (G.sport === 2 ? w.cat === 'melee' : G.sport || w.tier >= 4) for (const k of botLook(w)) { WSK = k; let t; try { t = tpWeapon(w); } finally { WSK = ''; } if (t.mat) { G.renderer.initTexture(t.mat.map); if (t.mat.emissiveMap) G.renderer.initTexture(t.mat.emissiveMap); } } // 进场时先把会用到的武器都合好，打的时候不卡
   yield [.85, '站好位置'];
-  if (BW.bio) { BW.me.nk = ZKS.includes(localStorage.getItem('gdl_zk')) ? localStorage.getItem('gdl_zk') : 'run'; bhInit(); for (const k in ZK) rigTpl(ZK[k].rig); if (BW.lab || heroN(BW.n)) { rigTpl('hero'); tpWeapon(W.hero_halberd); } } else if (BW.duel) duRound(); else for (const F of BW.F) bwSpawn(F, true);
-  if (god) for (const F of BW.F.slice().sort(() => Math.random() - .5).slice(0, bwGodN(BW.n))) bwSetGod(F, true);
+  if (BW.bio) { BW.me.nk = ZKS.includes(localStorage.getItem('gdl_zk')) ? localStorage.getItem('gdl_zk') : 'run'; bhInit(); for (const k in ZK) rigTpl(ZK[k].rig); if (BW.lab || heroN(BW.n)) { rigTpl('hero'); tpWeapon(W.hero_halberd); } }
+  if (pvpNet && NET.client) {
+    // 客户端等待房主 pvpInit 同步位置与状态，先把本地武器装备就绪
+    bwArm(BW.me); asF(BW.me, () => { calcStats(); calcStats(); for (const w of P.weapons) w.mag = magCap(W[w.id]); }); P.hp = BW.me.S.maxHp; P.stam = BW.me.S.stamMax;
+    selectSlot(G.sport === 2 ? 3 : 1, true); refreshVM(true); updateHotbar();
+    for (const F of BW.F) if (!F.me) { bwArm(F); bwAnim(F, .016); }
+  } else {
+    if (BW.duel) duRound(); else if (!BW.bio) for (const F of BW.F) bwSpawn(F, true);
+    if (god) for (const F of BW.F.slice().sort(() => Math.random() - .5).slice(0, bwGodN(BW.n))) bwSetGod(F, true);
+  }
   autoHud(); $('hud').classList.add('brawl'); $('bwFeed').innerHTML = ''; $('quest').querySelector('h4').textContent = BW_MODES[BWO.mode].n; $('bwGods').innerHTML = ''; G.cmpW = 0; _lastHUD = {}; updateHotbar(); $('hud').classList.toggle('bio', !!BW.bio);
-  if (BW.lab) { labInit(); bioHud(); } else if (BW.bio) { bioRound(); bioHud(); } else if (god) bwGodIntro(); else if (BW.duel) { $('hud').classList.add('duel'); duHud(); banner(BM.n, '三局两胜 · 你和 ' + duFoe(BW.me).name + ' 的 100 个道具一模一样，按 ' + kn('bag') + ' 看'); } else banner(BM.n, '你在' + BW_TEAM[BW.me.team].n + ' · 先拿到 ' + BW.limit + ' 个击倒，或者 ' + BW.time / 60 + ' 分钟后分高的赢');
+  if (BW.lab) { labInit(); bioHud(); } else if (BW.bio) { if (!(pvpNet && NET.client)) bioRound(); bioHud(); } else if (god) bwGodIntro(); else if (BW.duel) { $('hud').classList.add('duel'); duHud(); banner(BM.n, '三局两胜 · 你和 ' + duFoe(BW.me).name + ' 的 100 个道具一模一样，按 ' + kn('bag') + ' 看'); } else banner(BM.n, '你在' + BW_TEAM[BW.me.team].n + ' · 先拿到 ' + BW.limit + ' 个击倒，或者 ' + BW.time / 60 + ' 分钟后分高的赢');
+  if (pvpNet && NET.host && typeof pvpHostAfterSetup === 'function') pvpHostAfterSetup();
+  if (pvpNet && NET.client && typeof pvpClientAfterSetup === 'function') pvpClientAfterSetup();
 }
 function bwLeave() { PKH.k = ''; PKH.until = 0; $('pkHud').classList.add('hide'); if (labOn() && BW_LAB.back) { [BWO.mode, BWO.diff] = BW_LAB.back; $('hud').classList.remove('lab'); } clnClear(); G.brawl = G.box = false; BM.wy = 0; G.sport = 0; bwDrop(); BW = null; SKR = {}; wrapFree(); rigFree(); $('hud').classList.remove('brawl', 'god', 'gmode', 'bio', 'zom', 'duel'); $('duCd').textContent = ''; $('duCd').classList.remove('on'); $('deathScr').querySelector('h1').textContent = '你倒下了'; for (const el of [...HBS, ...MKS.splice(0)]) el.remove(); HBS.length = 0; $('bwEnd').classList.add('hide'); $('deathScr').classList.add('hide'); if (document.pointerLockElement) document.exitPointerLock(); if (typeof ROOM !== 'undefined' && ROOM.stay && ROOM.roster) { ROOM.inRoom = true; lobbyTab('room'); } }
 function bwEnd() {
-  if (BW.end) return; BW.end = true; G.over = true; closeMenus(true); packHud(); $('bwEndX').innerHTML = acHtml(acPvp()); if (BW.bio) { bioEnd(); return; } if (BW.god) { bwGodEnd(); return; } if (BW.duel) { if (document.pointerLockElement) document.exitPointerLock(); $('deathScr').classList.add('hide'); duEnd(); return; } const [a, b] = BW.score, myT = BW.me.team, win = BW.score[myT] > BW.score[1 - myT]; if (document.pointerLockElement) document.exitPointerLock(); $('deathScr').classList.add('hide');
+  if (BW.end) return; BW.end = true; G.over = true; closeMenus(true); packHud(); $('bwEndX').innerHTML = acHtml(acPvp());
+  if (typeof pvpHostBroadcastEnd === 'function') pvpHostBroadcastEnd();
+  const pvp = typeof pvpOn === 'function' && pvpOn();
+  if ($('bwAgain')) $('bwAgain').classList.toggle('hide', pvp && NET.client);
+  if ($('bwBack')) $('bwBack').textContent = pvp ? '返回联机房间' : '返回大厅';
+  if (BW.bio) { bioEnd(); return; } if (BW.god) { bwGodEnd(); return; } if (BW.duel) { if (document.pointerLockElement) document.exitPointerLock(); $('deathScr').classList.add('hide'); duEnd(); return; } const [a, b] = BW.score, myT = BW.me.team, win = BW.score[myT] > BW.score[1 - myT]; if (document.pointerLockElement) document.exitPointerLock(); $('deathScr').classList.add('hide');
   $('bwEndT').textContent = a === b ? '平局' : win ? '胜利' : '失败'; $('bwEndT').style.color = a === b ? '#fff' : win ? '#8fd0ff' : '#ff9a8a'; const top = bwRank()[0];
   $('bwEndS').innerHTML = `<b style="color:${BW_TEAM[0].c}">蓝队 ${a}</b> : <b style="color:${BW_TEAM[1].c}">${b} 红队</b> · 伤害最高：${top.me ? '你' : top.name}（${bwDmgN(top)}）`;
   $('bwEndB').innerHTML = bwTable(1); $('bwEnd').classList.add('b2'); $('bwEnd').classList.remove('hide');
@@ -28903,14 +29042,18 @@ function thWarm(tmp) { // 加载页面里先建好、画一遍
   thLineMk().d.count = 1; TH.line.d.setMatrixAt(0, _thm);
 }
 const thTpl = k => TH_TPL[k] || (TH_TPL[k] = thModel(k, { lit: 1 }));
-function thSpawn(F, k, o, v) { // F：谁扔的（挑战里是 null）
+function thSpawn(F, k, o, v, fromNet) { // F：谁扔的（挑战里是 null）
   const w = F ? F.thW : thMine(k), m = thTpl(w).clone(); m.userData = {}; m.scale.setScalar(1.5); m.position.copy(o); if (w === 'fire') m.userData.fl = m.children.find(c => c.isGroup); G.scene.add(m); TH.L.push({ k, w, imp: thImp(w), own: F, m, p: m.position, v, t: k === 'nade' ? G.chal ? TH.chFuse : TH.fuse : 5, b: 0, id: ++TH.id, T: 0 });
+  if (!fromNet && F && typeof pvpOn === 'function' && pvpOn() && (NET.host || F.me)) {
+    const msg = { t: 'pvpTh', fi: F.i, k, w, p: [r2(o.x), r2(o.y), r2(o.z)], v: [r2(v.x), r2(v.y), r2(v.z)] };
+    if (NET.client) { msg.to = NET.hostId; netSend(msg); } else netSend(msg);
+  }
 }
 function thSnd(p, k) { if (!G.brawl) { AU.play(k); return; } const q = AU.k; AU.k = Math.pow(clamp(1 - G.camera.position.distanceTo(p) / 70, 0, 1), 1.4); AU.play(k); AU.k = q; }
 
 // ---------- 炸和烧 ----------
 const thFoes = F => { const L = F.foes.slice(); if (thMode().self) L.push(F.ent); return L; };
-function thHurt(F, e, D, o) { if (e.F === F) D *= thMode().self; else if (e.F && !e.F.cl && e.F.team === F.team) return; asF(F, () => bwDamage(e, D, o)); }
+function thHurt(F, e, D, o) { if (typeof pvpIsClient === 'function' && pvpIsClient()) return; if (e.F === F) D *= thMode().self; else if (e.F && !e.F.cl && e.F.team === F.team) return; asF(F, () => bwDamage(e, D, o)); }
 const thOpen = (p, e) => bLOS(p, e.hbw[1].p) || bLOS(p, e.hbw[2].p) || bLOS(p, e.hbw[0].p); // 中间没有墙挡着
 const TH_FN = 26; // 一片火最多几朵火苗
 function thZone(own, w, x, y, z, M) { // 地上的一片
@@ -32627,7 +32770,7 @@ CH_PV.thea = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAY
 // 流程：选玩法（竞技 / 生化 / 乱斗）→「创建房间」三栏弹窗选模式/地图/人数/规则 → 进入「房间大厅」（左：地图与即时设置，右：红蓝两排人机座位表）→ 开始游戏
 let bwPickS = '';
 const ROOM = {
-  cat: 1, mode: 'team', id: 1, name: '', autoFill: true, page: 0, roster: null, inRoom: false,
+  cat: 1, mode: 'team', id: 1, name: '', autoFill: true, netMode: 'code', pub: true, pwd: '', page: 0, roster: null, inRoom: false,
   titles: {
     0: ['高能乱斗 · 突击行动', '战神降临 · 火力全开', '乱斗专场 · 技能对决'],
     1: ['经典竞技 · 枪王对决', '刚枪训练 · 爆头专场', '战术对抗 · 极速匹配'],
@@ -32656,7 +32799,7 @@ function bwWeapBind() {
   $('bwSl').onclick = e => { const u = e.target.closest('[data-bwu]'), s = e.target.closest('[data-bws]'); if (u) { if (u.dataset.bwu === 'thr') thSet(''); else loadSet(u.dataset.bwu, ''); bwPickS = ''; bwWeapDraw(); return; } if (!s) return; bwPickS = bwPickS === s.dataset.bws ? '' : s.dataset.bws; WF.bw = wfNew(); bwWeapDraw(); };
   $('bwPick').onclick = e => { if (wfClick(WF.bw, e)) { bwWeapDraw(); return; } const b = e.target.closest('[data-bwq]'); if (!b) return; WF.bw = wfNew(); if (BWO.mode === 'snipe' && W[b.dataset.bwq].cat === 'sniper' && LOAD.primary && !(W[LOAD.primary] && W[LOAD.primary].cat === 'sniper')) { BWO.snp = b.dataset.bwq; packSave(); } else loadSet(wSlot(W[b.dataset.bwq]), b.dataset.bwq); bwPickS = ''; bwWeapDraw(); if (LOBBY.scene) { if (LOBBY.tab === 'store') renderStore(); else lobbyShow(curChar()); } };
 }
-function bwStart() { if (NET.on) return; $('bwScr').classList.add('hide'); $('crScr').classList.add('hide'); $('bwEnd').classList.add('hide'); $('bwEnd').classList.remove('b2'); G.running = false; G.slot = 0; G.nextBig = false; G.afterStart = setupBrawlS; G.startRun(null); }
+function bwStart() { if (NET.on && NET.kind !== 'pvp') return; if (NET.host && NET.kind === 'pvp') { pvpStartFromRoom(); return; } $('bwScr').classList.add('hide'); $('crScr').classList.add('hide'); $('bwEnd').classList.add('hide'); $('bwEnd').classList.remove('b2'); G.running = false; G.slot = 0; G.nextBig = false; G.afterStart = setupBrawlS; G.startRun(null); }
 
 // ---------- 房间人机阵容生成与管理（为后续联机占位铺路） ----------
 const RM_RP = { 2: [[1, 1], [4, 4], [8, 8], [12, 12], [15, 15]], god: [[8], [15], [22], [30]], bio: [[10], [20], [25], [30]] };
@@ -32677,48 +32820,57 @@ function rmPickName(used) {
 }
 function rmPickChar() { return CHARS[Math.random() * CHARS.length | 0].id; }
 function rmBuildRoster(preserve) {
-  const m = BWO.mode, N = bwNum(m), isTm = bwTm(m), old = preserve && ROOM.roster && ROOM.mode === m ? ROOM.roster : null;
+  const m = BWO.mode, N = bwNum(m), isTm = bwTm(m);
+  const old = ROOM.roster ? ROOM.roster.slice() : null;
+  const oldHums = old ? old.filter(s => s && (s.kind === 'human' || s.me) && !s.me && !(s.host && s.pid === 0)) : [];
   const used = new Set(), meOld = old && old.find(s => s && s.me), myT = isTm ? (meOld ? meOld.team : 0) : 0;
-  const myName = (localStorage.getItem('gdl_name') || '玩家');
-  const myLv = acLv(CHS.xp).l;
+  const nm0 = typeof myName === 'function' ? myName() : (localStorage.getItem('gdl_name') || '玩家');
+  const csk0 = typeof myCharSkin === 'function' ? myCharSkin() : '';
+  const myLv = acLv(CHS.xp).l, myPid = NET.on ? NET.id : 0;
   const out = [];
+  const keepBots = preserve && old && ROOM.mode === m;
   if (isTm) {
     for (let t = 0; t < 2; t++) {
-      const cap = N[t], oldT = old ? old.filter(s => s && s.team === t && !s.me) : [];
+      const cap = N[t], oldT = keepBots ? old.filter(s => s && s.team === t && s.kind === 'bot') : [];
       let oi = 0;
       for (let i = 0; i < cap; i++) {
         if (t === myT && i === 0) {
-          out.push({ team: t, me: true, name: myName, char: curChar(), lv: myLv, ready: 1, empty: false });
+          out.push({ team: t, kind: 'human', pid: myPid, host: 1, me: true, name: nm0, char: curChar(), csk: csk0, lv: myLv, ready: 1, empty: false });
         } else if (oi < oldT.length) {
-          const s = oldT[oi++];
-          if (!s.empty) used.add(s.name);
-          out.push(Object.assign({}, s, { team: t }));
-        } else if (ROOM.autoFill || !preserve) {
+          const s = oldT[oi++]; used.add(s.name);
+          out.push(Object.assign({}, s, { team: t, kind: 'bot', pid: -1, host: 0, me: false, empty: false }));
+        } else if (ROOM.autoFill) {
           const nm = rmPickName(used); used.add(nm);
-          out.push({ team: t, me: false, name: nm, char: rmPickChar(), lv: randi(4, 38), ready: 1, empty: false });
+          out.push({ team: t, kind: 'bot', pid: -1, host: 0, me: false, name: nm, char: rmPickChar(), csk: '', lv: randi(4, 38), ready: 1, empty: false });
         } else {
-          out.push({ team: t, me: false, empty: true });
+          out.push({ team: t, kind: 'empty', pid: -1, host: 0, me: false, name: '', char: 'soldier', csk: '', lv: 1, ready: 0, empty: true });
         }
       }
     }
   } else {
-    const cap = N[0], oldB = old ? old.filter(s => s && !s.me) : [];
+    const cap = N[0], oldB = keepBots ? old.filter(s => s && s.kind === 'bot') : [];
     let oi = 0;
     for (let i = 0; i < cap; i++) {
-      if (i === 0) out.push({ team: 0, me: true, name: myName, char: curChar(), lv: myLv, ready: 1, empty: false });
+      if (i === 0) out.push({ team: 0, kind: 'human', pid: myPid, host: 1, me: true, name: nm0, char: curChar(), csk: csk0, lv: myLv, ready: 1, empty: false });
       else if (oi < oldB.length) {
-        const s = oldB[oi++];
-        if (!s.empty) used.add(s.name);
-        out.push(Object.assign({}, s, { team: 0 }));
-      } else if (ROOM.autoFill || !preserve) {
+        const s = oldB[oi++]; used.add(s.name);
+        out.push(Object.assign({}, s, { team: 0, kind: 'bot', pid: -1, host: 0, me: false, empty: false }));
+      } else if (ROOM.autoFill) {
         const nm = rmPickName(used); used.add(nm);
-        out.push({ team: 0, me: false, name: nm, char: rmPickChar(), lv: randi(4, 38), ready: 1, empty: false });
+        out.push({ team: 0, kind: 'bot', pid: -1, host: 0, me: false, name: nm, char: rmPickChar(), csk: '', lv: randi(4, 38), ready: 1, empty: false });
       } else {
-        out.push({ team: 0, me: false, empty: true });
+        out.push({ team: 0, kind: 'empty', pid: -1, host: 0, me: false, name: '', char: 'soldier', csk: '', lv: 1, ready: 0, empty: true });
       }
     }
   }
   ROOM.mode = m; ROOM.cat = BW_MODES[m].c; ROOM.roster = out; ROOM.page = 0;
+  // 联机房间切模式/人数时，保留已经加入的真人玩家（自动进空位或挤掉人机）
+  if (NET.host && NET.kind === 'pvp' && oldHums.length && typeof rmAssignHuman === 'function') {
+    for (const h of oldHums) {
+      const seat = rmAssignHuman(h.pid, h.name, h.char, h.csk || '', h.lv || 1, isTm ? h.team : 0);
+      if (seat) seat.ready = h.ready ? 1 : 0;
+    }
+  }
 }
 function rmCharName(id) { return (CHARS.find(c => c.id === id) || CHARS[0]).n; }
 function rmMapMeta(m) {
@@ -32762,12 +32914,23 @@ function crRender() {
   const wn = bwOwnN(), kn = m === 'knife';
   $('crWeapBox').innerHTML = (kn ? BW_OWNK : BW_OWN).map(([k, a]) => `<button data-crw="${k}" class="${k === wn ? 'on' : ''}">${a}</button>`).join('');
   $('crDiffBox').innerHTML = BW_DIFF.map((d, i) => `<button data-crd="${i}" class="${i === BWO.diff ? 'on' : ''}">${d.n}</button>`).join('');
+  if ($('crNetBox')) {
+    $('crNetBox').querySelectorAll('[data-crnet]').forEach(b => {
+      b.classList.toggle('on', b.dataset.crnet === ROOM.netMode);
+      if (b.dataset.crnet === 'ip') b.disabled = !window.NETAPI;
+    });
+    if ($('crNetOpt')) $('crNetOpt').classList.toggle('hide', ROOM.netMode === 'solo');
+    if ($('crPub')) { $('crPub').checked = !!ROOM.pub; $('crPub').closest('.crChk').classList.toggle('hide', ROOM.netMode !== 'code'); }
+    if ($('crPwd')) $('crPwd').value = ROOM.pwd || '';
+  }
   $('crAutoFill').checked = ROOM.autoFill;
 }
 function crOpen(c, mode) {
+  if (NET.on && NET.kind === 'pvp' && NET.lobby) { ROOM.inRoom = true; lobbyTab('room'); return; }
   ROOM.cat = c;
   BWO.mode = mode && BW_MODES[mode] && BW_MODES[mode].c === c ? mode : BWO.last[c];
   rmSaveMode();
+  if (!window.NETAPI && ROOM.netMode === 'ip') ROOM.netMode = 'code';
   $('crName').dataset.auto = '1';
   crRender();
   $('crScr').classList.remove('hide');
@@ -32775,24 +32938,54 @@ function crOpen(c, mode) {
 function crConfirm() {
   ROOM.name = $('crName').value.trim() || (ROOM.titles[ROOM.cat] || ROOM.titles[1])[0];
   ROOM.autoFill = $('crAutoFill').checked;
+  ROOM.pub = $('crPub') ? $('crPub').checked : true;
+  ROOM.pwd = $('crPwd') ? $('crPwd').value.trim().slice(0, 12) : '';
   ROOM.id = ROOM.id || 1;
   rmBuildRoster(false);
   ROOM.inRoom = true;
   $('crScr').classList.add('hide');
   lobbyTab('room');
+  if (ROOM.netMode !== 'solo' && !NET.on && typeof pvpOpenOnline === 'function') {
+    pvpOpenOnline(ROOM.netMode === 'code');
+  }
 }
 
-// ---------- 2. 经典 FPS 房间内大厅（左：地图与即时设置，右：两排人机座位表） ----------
+// ---------- 2. 经典 FPS 房间内大厅（左：地图与即时设置，右：两排座位表，支持联机真人 / 人机 / 空位） ----------
 function rmRender() {
   if (!ROOM.roster || ROOM.mode !== BWO.mode) rmBuildRoster(true);
+  if (typeof rmNormalizeSlots === 'function') rmNormalizeSlots();
   const c = BW_MODES[BWO.mode].c, m = BWO.mode, M = BW_MODES[m], isTm = bwTm(m);
+  const online = !!(NET.on && NET.kind === 'pvp'), isHost = !online || NET.host, isClient = online && NET.client;
   ROOM.cat = c;
   $('lpRoom').dataset.cat = c;
-  const active = ROOM.roster.filter(s => !s.empty).length, cap = ROOM.roster.length;
-  $('rmChan').textContent = (ROOM.chan[c] || ROOM.chan[1]) + ` · 房间号(${String(ROOM.id).padStart(2, '0')})`;
+  const active = ROOM.roster.filter(s => s && !s.empty).length, cap = ROOM.roster.length;
+  const humN = ROOM.roster.filter(s => s && s.kind === 'human').length;
+  $('rmChan').textContent = (ROOM.chan[c] || ROOM.chan[1]) + (online ? (NET.code ? ` · 房间码 ${NET.code}` : ' · 局域网联机') : ` · 本地房间(${String(ROOM.id).padStart(2, '0')})`);
   $('rmTitle').textContent = ROOM.name || (ROOM.titles[c] || ROOM.titles[1])[0];
-  $('rmCount').textContent = `${active} / ${cap} 人`;
-  $('rmLabBtn').classList.toggle('hide', c !== 2);
+  $('rmCount').textContent = online ? `真人 ${humN} · 总计 ${active}/${cap}` : `${active} / ${cap} 人`;
+  $('rmLabBtn').classList.toggle('hide', c !== 2 || online);
+  if ($('rmOnlineBtn')) { $('rmOnlineBtn').classList.toggle('hide', online); $('rmOnlineBtn').textContent = NET.connecting ? '正在开启联机…' : '开启联机（公开房）'; }
+  if ($('rmLeave')) $('rmLeave').textContent = online ? (isHost ? '‹ 解散房间' : '‹ 离开房间') : '‹ 离开房间';
+
+  // 顶部联机信息条
+  const bar = $('rmNetBar');
+  if (bar) {
+    bar.classList.toggle('hide', !online);
+    if (online) {
+      if (isHost && NET.code) {
+        const tag = NET.pub ? (NET.pwd ? '公开加密房（列表可见）' : '公开房（免密可见）') : '私密房间（仅房间码加入）';
+        bar.innerHTML = `<div><b>房主</b> · 邀请码 <span class="mpCode">${esc(NET.code)}</span> <button data-rmcopy="${esc(NET.code)}" class="pri">复制</button> <span class="dim">${tag}</span></div><span>真人 ${humN} / ${cap} · 真人加入优先占空位，满员自动挤人机</span>`;
+      } else if (isHost) {
+        const ips = NET.nets && NET.nets.length ? NET.nets.map(n => n.ip) : NET.ips || [];
+        const ipH = ips.length ? ips.map(ip => `<span class="mpCode" style="font-size:13px;letter-spacing:1px">${esc(ip)}</span>`).join(' ') : '<span style="color:#ffb0b0">未检测到 IP</span>';
+        bar.innerHTML = `<div><b>房主 · 局域网 IP</b> ${ipH} ${ips[0] ? `<button data-rmcopy="${esc(ips[0])}" class="pri">复制</button>` : ''}</div><span>真人 ${humN} / ${cap}</span>`;
+      } else {
+        bar.innerHTML = `<div>已加入 <b>${esc(NET.hostName || '房主')}</b> 的联机房间${NET.code ? ` · 房间码 <span class="mpCode" style="font-size:13px">${esc(NET.code)}</span>` : ''}</div><span>点「切换阵营」或对面席位可自由当队友 / 对手</span>`;
+      }
+    }
+  }
+  const leftEl = document.querySelector('#lpRoom .rmLeft');
+  if (leftEl) leftEl.classList.toggle('locked', isClient);
 
   // 左栏：地图大图 + 模式/地图/人数/武器/难度即时修改
   const mm = rmMapMeta(m);
@@ -32827,12 +33020,21 @@ function rmRender() {
   const perCol = 8, maxLen = Math.max(colA.length, colB.length), pages = Math.max(1, Math.ceil(maxLen / perCol));
   ROOM.page = clamp(ROOM.page, 0, pages - 1);
   const start = ROOM.page * perCol;
+  const mySeat = ROOM.roster.find(s => s && s.me);
   const drawSlot = (entry, sideCls) => {
     if (!entry) return `<div class="rmSlot pad ${sideCls}"></div>`;
     const { s, idx } = entry;
-    if (s.empty) return `<button class="rmSlot empty ${sideCls}" data-rmadd="${idx}"><span>+ 补入人机 / 联机空位</span></button>`;
-    if (s.me) return `<div class="rmSlot me ${sideCls}"><em class="rmHost">房主</em><i class="rmLv">Lv.${s.lv}</i><b>${esc(s.name)}</b><small>${rmCharName(s.char)}</small><u class="rmRdy">准备</u></div>`;
-    return `<div class="rmSlot bot ${sideCls}"><em class="rmAi">AI</em><i class="rmLv">Lv.${s.lv}</i><b>${esc(s.name)}</b><small>${rmCharName(s.char)}</small><u class="rmRdy">就绪</u><button class="rmKick" data-rmkick="${idx}" title="移出此人机">×</button></div>`;
+    const canJump = isTm && mySeat && s.team !== mySeat.team && s.kind !== 'human';
+    if (s.empty) return `<button class="rmSlot empty ${sideCls}" data-rmadd="${idx}" data-rmteam="${s.team}"><span>${canJump ? '⇄ 点此换到该阵营' : (isHost ? '+ 补入人机 / 联机空位' : '联机空位')}</span></button>`;
+    if (s.kind === 'human') {
+      const badge = s.host ? '<em class="rmHost">房主</em>' : '<em class="rmHum">真人</em>';
+      const rdy = s.host ? '<u class="rmRdy">房主</u>' : `<u class="rmRdy${s.ready ? '' : ' no'}">${s.ready ? '✓ 准备' : '未准备'}</u>`;
+      const kick = isHost && !s.me ? `<button class="rmKick" data-rmkick="${idx}" title="踢出该玩家">×</button>` : '';
+      return `<div class="rmSlot ${s.me ? 'me' : 'human'} ${sideCls}">${badge}<i class="rmLv">Lv.${s.lv || 1}</i><b>${esc(s.name)}${s.me ? ' (你)' : ''}</b><small>${rmCharName(s.char)}</small>${rdy}${kick}</div>`;
+    }
+    const jumpAttr = canJump ? ` data-rmjump="${idx}" title="点击挤掉该人机并换到此阵营" style="cursor:pointer"` : '';
+    const kick = isHost ? `<button class="rmKick" data-rmkick="${idx}" title="移出此人机">×</button>` : '';
+    return `<div class="rmSlot bot ${sideCls}"${jumpAttr}><em class="rmAi">AI</em><i class="rmLv">Lv.${s.lv}</i><b>${esc(s.name)}</b><small>${rmCharName(s.char)}</small><u class="rmRdy">就绪</u>${kick}</div>`;
   };
   let htmlA = '', htmlB = '';
   for (let i = 0; i < perCol; i++) {
@@ -32844,7 +33046,23 @@ function rmRender() {
   $('rmPageTxt').textContent = `${ROOM.page + 1} / ${pages}`;
   $('rmPrev').disabled = ROOM.page <= 0; $('rmNext').disabled = ROOM.page >= pages - 1;
   $('rmPager').classList.toggle('hide', pages <= 1);
-  $('rmSwapBtn').classList.toggle('hide', !isTm || !!M.duel);
+  $('rmSwapBtn').classList.toggle('hide', !isTm);
+  if ($('rmShuffleBtn')) $('rmShuffleBtn').classList.toggle('hide', isClient);
+  if ($('rmFillBtn')) $('rmFillBtn').classList.toggle('hide', isClient);
+  if ($('rmChatWrap')) $('rmChatWrap').classList.toggle('hide', !online);
+  if ($('rmStartBtn')) {
+    $('rmStartBtn').classList.toggle('hide', isClient);
+    if (online && isHost) {
+      const guests = ROOM.roster.filter(s => s && s.kind === 'human' && !s.host);
+      const rdy = guests.filter(s => s.ready).length;
+      $('rmStartBtn').innerHTML = (guests.length ? `开始游戏 (${rdy}/${guests.length} 准备)` : '开始游戏') + ' <i>▸</i>';
+    } else $('rmStartBtn').innerHTML = '开始游戏 <i>▸</i>';
+  }
+  if ($('rmReadyBtn')) {
+    const on = typeof PVP !== 'undefined' && PVP.myReady;
+    $('rmReadyBtn').textContent = on ? '取消准备' : '点击准备';
+    $('rmReadyBtn').className = (on ? 'tacBtn gold' : 'tacBtn blue') + (isClient ? '' : ' hide');
+  }
 }
 
 function bwBind() {
@@ -32871,50 +33089,105 @@ function bwBind() {
   $('crWeapBox').onclick = e => { const b = e.target.closest('[data-crw]'); if (!b) return; bwOwnTo(+b.dataset.crw); crRender(); };
   $('crDiffBox').onclick = e => { const b = e.target.closest('[data-crd]'); if (!b) return; BWO.diff = +b.dataset.crd; try { localStorage.setItem('gdl_bwd', BWO.diff); } catch (er) { } crRender(); };
   $('crAutoFill').onchange = () => { ROOM.autoFill = $('crAutoFill').checked; };
+  if ($('crNetBox')) $('crNetBox').onclick = e => { const b = e.target.closest('[data-crnet]'); if (!b || b.disabled) return; ROOM.netMode = b.dataset.crnet; crRender(); };
+  if ($('crPub')) $('crPub').onchange = () => { ROOM.pub = $('crPub').checked; };
+  if ($('crPwd')) { $('crPwd').oninput = () => { ROOM.pwd = $('crPwd').value.trim().slice(0, 12); }; $('crPwd').addEventListener('keydown', e => e.stopPropagation()); }
 
   // 房间内事件
-  $('rmLeave').onclick = () => { ROOM.inRoom = ROOM.stay = false; lobbyTab(ROOM.cat === 0 ? 'rescue' : 'battle'); };
+  const syncRm = () => { if (NET.host && NET.kind === 'pvp' && typeof pvpRoomBroadcast === 'function') pvpRoomBroadcast(); else rmRender(); };
+  $('rmLeave').onclick = () => {
+    if (NET.on && NET.kind === 'pvp') netClose();
+    ROOM.inRoom = ROOM.stay = false; lobbyTab(ROOM.cat === 0 ? 'rescue' : 'battle');
+  };
+  if ($('rmOnlineBtn')) $('rmOnlineBtn').onclick = () => { if (!NET.on && !NET.connecting && typeof pvpOpenOnline === 'function') { ROOM.pub = true; ROOM.pwd = ''; pvpOpenOnline(true); rmRender(); } };
+  if ($('rmNetBar')) $('rmNetBar').onclick = e => {
+    const c = e.target.closest('[data-rmcopy]'); if (!c) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(c.dataset.rmcopy).catch(() => { });
+    const o = c.textContent; c.textContent = '已复制'; setTimeout(() => { c.textContent = o; }, 1200);
+  };
+  if ($('rmChatSend')) $('rmChatSend').onclick = () => { if (typeof pvpChatSend === 'function') pvpChatSend(); };
+  if ($('rmChatIn')) $('rmChatIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' && typeof pvpChatSend === 'function') pvpChatSend(); });
+  if ($('rmReadyBtn')) $('rmReadyBtn').onclick = () => {
+    if (!NET.client || NET.kind !== 'pvp' || !NET.lobby) return;
+    PVP.myReady = !PVP.myReady;
+    netSend({ t: 'rmReady', to: NET.hostId, r: PVP.myReady ? 1 : 0 });
+    rmRender();
+  };
   $('rmLabBtn').onclick = () => labGo();
-  $('rmModeSel').onchange = () => { BWO.mode = $('rmModeSel').value; rmSaveMode(); rmBuildRoster(false); rmRender(); };
-  $('rmMapSel').onchange = () => { BWO.map[BWO.mode] = $('rmMapSel').value; try { localStorage.setItem('gdl_bwmap', JSON.stringify(BWO.map)); } catch (er) { } rmRender(); };
-  $('rmNumBtns').onclick = e => { const b = e.target.closest('[data-rmn]'); if (!b) return; rmSetNum(b.dataset.rmn.split(',').map(Number)); rmBuildRoster(true); rmRender(); };
-  $('rmWeapBtns').onclick = e => { const b = e.target.closest('[data-rmw]'); if (!b) return; bwOwnTo(+b.dataset.rmw); bwWeapDraw(); rmRender(); };
-  $('rmDiffBtns').onclick = e => { const b = e.target.closest('[data-rmd]'); if (!b) return; BWO.diff = +b.dataset.rmd; try { localStorage.setItem('gdl_bwd', BWO.diff); } catch (er) { } rmRender(); };
+  $('rmModeSel').onchange = () => { if (NET.client && NET.kind === 'pvp') return; BWO.mode = $('rmModeSel').value; rmSaveMode(); rmBuildRoster(false); syncRm(); };
+  $('rmMapSel').onchange = () => { if (NET.client && NET.kind === 'pvp') return; BWO.map[BWO.mode] = $('rmMapSel').value; try { localStorage.setItem('gdl_bwmap', JSON.stringify(BWO.map)); } catch (er) { } syncRm(); };
+  $('rmNumBtns').onclick = e => { if (NET.client && NET.kind === 'pvp') return; const b = e.target.closest('[data-rmn]'); if (!b) return; rmSetNum(b.dataset.rmn.split(',').map(Number)); rmBuildRoster(true); syncRm(); };
+  $('rmWeapBtns').onclick = e => { if (NET.client && NET.kind === 'pvp') return; const b = e.target.closest('[data-rmw]'); if (!b) return; bwOwnTo(+b.dataset.rmw); bwWeapDraw(); syncRm(); };
+  $('rmDiffBtns').onclick = e => { if (NET.client && NET.kind === 'pvp') return; const b = e.target.closest('[data-rmd]'); if (!b) return; BWO.diff = +b.dataset.rmd; try { localStorage.setItem('gdl_bwd', BWO.diff); } catch (er) { } syncRm(); };
   $('rmGearBtn').onclick = () => { bwPickS = ''; $('bwH').textContent = '自定义武器配装 · ' + BW_MODES[BWO.mode].n; $('bwScr').dataset.cat = ROOM.cat; $('bwScr').classList.remove('hide'); bwWeapDraw(); };
   $('rmPrev').onclick = () => { ROOM.page = Math.max(0, ROOM.page - 1); rmRender(); };
   $('rmNext').onclick = () => { ROOM.page++; rmRender(); };
   $('rmSwapBtn').onclick = () => {
     if (!bwTm(BWO.mode) || !ROOM.roster) return;
+    if (NET.client && NET.kind === 'pvp') { netSend({ t: 'rmSwap', to: NET.hostId }); return; }
+    if (typeof pvpHostSwap === 'function') { pvpHostSwap(NET.on ? NET.id : 0); return; }
     const me = ROOM.roster.find(s => s.me); if (!me) return;
     const nt = 1 - me.team, other = ROOM.roster.find(s => s.team === nt && !s.me);
     if (other) { const ot = me.team; me.team = nt; other.team = ot; } else me.team = nt;
     rmRender();
   };
-  $('rmShuffleBtn').onclick = () => { rmBuildRoster(false); rmRender(); };
+  $('rmShuffleBtn').onclick = () => { if (NET.client && NET.kind === 'pvp') return; rmBuildRoster(false); syncRm(); };
   $('rmFillBtn').onclick = () => {
-    if (!ROOM.roster) return;
-    const used = new Set(ROOM.roster.filter(s => !s.empty && !s.me).map(s => s.name));
-    for (const s of ROOM.roster) if (s.empty) { const nm = rmPickName(used); used.add(nm); s.name = nm; s.char = rmPickChar(); s.lv = randi(4, 38); s.ready = 1; s.empty = false; }
-    rmRender();
+    if (!ROOM.roster || (NET.client && NET.kind === 'pvp')) return;
+    const used = new Set(ROOM.roster.filter(s => s && !s.empty).map(s => s.name));
+    for (let i = 0; i < ROOM.roster.length; i++) {
+      const s = ROOM.roster[i];
+      if (s && s.empty) ROOM.roster[i] = typeof rmMakeBot === 'function' ? rmMakeBot(s.team, used) : Object.assign(s, { kind: 'bot', pid: -1, name: rmPickName(used), char: rmPickChar(), lv: randi(4, 38), ready: 1, empty: false });
+    }
+    syncRm();
   };
   $('rmRoster').onclick = e => {
-    const k = e.target.closest('[data-rmkick]'), a = e.target.closest('[data-rmadd]');
-    if (k) { const s = ROOM.roster[+k.dataset.rmkick]; if (s && !s.me) { s.empty = true; rmRender(); } return; }
+    const k = e.target.closest('[data-rmkick]'), a = e.target.closest('[data-rmadd]'), j = e.target.closest('[data-rmjump]');
+    const isClient = !!(NET.client && NET.kind === 'pvp');
+    if (k && !isClient) {
+      const idx = +k.dataset.rmkick, s = ROOM.roster[idx];
+      if (!s || s.me) return;
+      if (s.kind === 'human' && NET.host && typeof pvpKickPeer === 'function') { pvpKickPeer(s.pid); return; }
+      ROOM.roster[idx] = typeof rmMakeEmpty === 'function' ? rmMakeEmpty(s.team) : Object.assign(s, { kind: 'empty', empty: true });
+      syncRm(); return;
+    }
     if (a) {
-      const s = ROOM.roster[+a.dataset.rmadd]; if (!s || !s.empty) return;
-      const used = new Set(ROOM.roster.filter(x => !x.empty && !x.me).map(x => x.name));
-      const nm = rmPickName(used); s.name = nm; s.char = rmPickChar(); s.lv = randi(4, 38); s.ready = 1; s.empty = false;
-      rmRender();
+      const idx = +a.dataset.rmadd, s = ROOM.roster[idx]; if (!s || !s.empty) return;
+      const mySeat = ROOM.roster.find(x => x && x.me);
+      if (bwTm(BWO.mode) && mySeat && s.team !== mySeat.team) {
+        if (isClient) netSend({ t: 'rmSwap', to: NET.hostId, team: s.team, idx });
+        else if (typeof pvpHostSwap === 'function') pvpHostSwap(NET.on ? NET.id : 0, s.team, idx);
+        return;
+      }
+      if (isClient) return;
+      const used = new Set(ROOM.roster.filter(x => x && !x.empty).map(x => x.name));
+      ROOM.roster[idx] = typeof rmMakeBot === 'function' ? rmMakeBot(s.team, used) : Object.assign(s, { kind: 'bot', pid: -1, name: rmPickName(used), char: rmPickChar(), lv: randi(4, 38), ready: 1, empty: false });
+      syncRm(); return;
+    }
+    if (j) {
+      const idx = +j.dataset.rmjump, s = ROOM.roster[idx]; if (!s || s.kind === 'human') return;
+      if (isClient) netSend({ t: 'rmSwap', to: NET.hostId, team: s.team, idx });
+      else if (typeof pvpHostSwap === 'function') pvpHostSwap(NET.on ? NET.id : 0, s.team, idx);
     }
   };
   $('rmStartBtn').onclick = () => {
-    const active = ROOM.roster.filter(s => !s.empty);
+    if (NET.client && NET.kind === 'pvp') return;
+    const active = ROOM.roster.filter(s => s && !s.empty);
     if (active.length < 2) $('rmFillBtn').click();
     ROOM.stay = true;
     bwStart();
   };
   $('bwAgain').onclick = bwStart;
-  $('bwBack').onclick = () => $('quitBtn').click();
+  $('bwBack').onclick = () => {
+    if (NET.on && NET.kind === 'pvp' && typeof pvpReturnToRoom === 'function') {
+      pvpReturnToRoom();
+      closeMenus(true); G.running = false; G.dieTok = null; hideDeath();
+      if (G.brawl) bwLeave();
+      $('hud').classList.add('hide'); $('titleScr').classList.remove('hide');
+      return;
+    }
+    $('quitBtn').click();
+  };
 }
 // ---------- 更新日志：每次更新在最上面加一条，GAME_VER 跟着改 ----------
 const CHANGELOG = [
@@ -36530,11 +36803,11 @@ function renderSlots() {
 }
 // ---------- 联机（支持游戏外大厅开房等待 + 中途加入；房间码点对点 / 电脑版局域网 IP） ----------
 const NET_PORT = 38117, NET_VER = 13, NET_MAX = 4;
-const NET = { on: false, host: false, client: false, ready: false, lobby: false, lReady: false, lSave: null, lSlot: 0, lDiff: 0, lSaveDesc: '', lMembers: [], lChat: [], id: -1, hostId: -1, ws: null, peers: new Map(), eidc: 0, sendT: 0, roomT: 0, psave: 60, redirect: null, ips: [], hostName: '', connecting: false };
+const NET = { on: false, host: false, client: false, ready: false, lobby: false, kind: 'island', pub: true, pwd: '', pubSecret: '', joinPwd: '', lReady: false, lSave: null, lSlot: 0, lDiff: 0, lSaveDesc: '', lMembers: [], lChat: [], id: -1, hostId: -1, ws: null, peers: new Map(), eidc: 0, sendT: 0, roomT: 0, psave: 60, redirect: null, ips: [], hostName: '', connecting: false };
 const _swPos = new V3(), _swVel = new V3();
 function netSend(o) { if (NET.tx) { NET.tx(o); return; } if (NET.ws && NET.ws.readyState === 1) NET.ws.send(JSON.stringify(o)); }
 function netEv(t, d) { if (NET.on && NET.ready) netSend(Object.assign({ t }, d || {})); }
-function myName() { const n = ($('mpName') && $('mpName').value.trim()) || '玩家'; return n.slice(0, 10); }
+function myName() { const n = ($('mpName') && $('mpName').value.trim()) || (typeof localStorage !== 'undefined' && localStorage.getItem('gdl_name')) || '玩家'; return String(n).trim().slice(0, 10) || '玩家'; }
 function myCharSkin(ch) { const id = ch || curChar(); return typeof skNow === 'function' ? (skNow(id, 1) || '') : ''; }
 function myPeerWeapon() {
   let w = curWeapon();
@@ -36696,14 +36969,21 @@ function netOnMsg(m) {
     case 'left': {
       if (m.id === NET.hostId && NET.client) { netLost(NET.lobby ? '房主解散了房间' : '房主已经退出了房间'); return; }
       const p = NET.peers.get(m.id);
+      if (NET.kind === 'pvp' && typeof pvpOnPeerLeft === 'function') { pvpOnPeerLeft(m.id, p); return; }
       if (p && NET.ready) notify((p.name || '玩家') + ' 离开了游戏', '#ffd27a');
       removePeer(m.id); for (const C of CLONES) if (C.net === m.id) cloneEnd(C, 0);
       if (NET.host && NET.lobby) { if (p) mpChatSys((p.name || '玩家') + ' 离开了房间'); mpLobbyBroadcast(); }
+      if (NET.host && typeof pubSync === 'function') pubSync();
       if (NET.host && G.vote) { voteBroadcast(); voteCheck(); } return;
     }
     case 'deny': mpMsg(m.why || '房主拒绝了加入'); netClose(); return;
   }
-  if (NET.host) netHostMsg(m); else if (NET.client) netClientMsg(m);
+  if (NET.host) { if (NET.kind === 'pvp' && typeof pvpHostMsg === 'function') pvpHostMsg(m); else netHostMsg(m); }
+  else if (NET.client) {
+    if (NET.kind === 'pvp' || (m.t && (m.t.startsWith('rm') || m.t.startsWith('pvp') || m.t === 'bioEv' || m.t === 'duEv'))) {
+      NET.kind = 'pvp'; if (typeof pvpClientMsg === 'function') pvpClientMsg(m);
+    } else netClientMsg(m);
+  }
 }
 function mpLobbyMembers() {
   const L = [{ id: NET.id, name: myName(), host: 1, ready: 1, char: curChar(), lv: typeof acLv === 'function' ? acLv(CHS.xp).l : 1 }];
@@ -36716,6 +36996,7 @@ function mpLobbyBroadcast() {
   NET.lDiff = DIFFS.indexOf(G.diff); if (NET.lDiff < 0) NET.lDiff = 0;
   netSend({ t: 'lobby', hostName: myName(), code: NET.code, diff: NET.lDiff, saveDesc: NET.lSaveDesc, members: NET.lMembers });
   mpRoomRender();
+  if (typeof pubSync === 'function') pubSync();
 }
 function mpChatAdd(name, text, sys) {
   NET.lChat.push({ name: name || '', text: String(text || '').slice(0, 120), sys: !!sys });
@@ -36742,6 +37023,7 @@ function mpKick(id) {
 }
 function mpOpenTeamTab() {
   if ($('mpScr')) $('mpScr').classList.add('hide');
+  if ($('rmListScr')) $('rmListScr').classList.add('hide');
   if (typeof lobbyTab === 'function') {
     if (LOBBY.tab !== 'rescue') lobbyTab('rescue');
     if (typeof rescueTab === 'function' && LOBBY.rs !== 'island') rescueTab('island');
@@ -36749,21 +37031,23 @@ function mpOpenTeamTab() {
   }
 }
 function mpRoomEnterHost(sd) {
-  NET.on = true; NET.host = true; NET.lobby = true; NET.lStarting = false; NET.connecting = false;
+  NET.on = true; NET.host = true; NET.lobby = true; NET.kind = 'island'; NET.lStarting = false; NET.connecting = false;
   NET.lSave = sd || null; NET.lSlot = G.slot; NET.lDiff = Math.max(0, DIFFS.indexOf(G.diff)); NET.lTip = '';
   NET.lSaveDesc = sd ? ('联机存档 ' + G.slot + ' · ' + slotDesc(sd)) : ('新建联机大世界（存档 ' + G.slot + '）');
   NET.lChat = []; mpMsg('');
-  mpChatAdd('', '房间已创建（' + (NET.code ? '邀请码 ' + NET.code : '局域网 IP') + '），队友加入后点右下角「开始游戏」即可一起入岛', true);
+  mpChatAdd('', '房间已创建（' + (NET.code ? '邀请码 ' + NET.code + (NET.pub ? ' · 已公开到房间列表' : '') : '局域网 IP') + '），队友加入后点右下角「开始游戏」即可一起入岛', true);
   mpOpenTeamTab();
   mpLobbyBroadcast();
+  if (typeof pubStart === 'function') pubStart();
 }
 function netStartFromLobby() {
   if (!NET.host || !NET.lobby) return;
   const sd = NET.lSave; G.slot = NET.lSlot; G.nextBig = !sd;
   NET.lobby = false; NET.lStarting = false; NET.lTip = ''; netSend({ t: 'lobbyGo' });
   if ($('mpScr')) $('mpScr').classList.add('hide'); mpRoomRender();
+  if (typeof pubSync === 'function') pubSync();
   G.afterStart = () => {
-    NET.ready = true; netHud();
+    NET.ready = true; netHud(); if (typeof pubSync === 'function') pubSync();
     const w = buildSaveData(); w.shrA = G.shrines.map((s, i) => s.active ? i : -1).filter(i => i >= 0);
     for (const p of NET.peers.values()) { p.pos.set(WORLD.spawn.x, WORLD.spawn.y, WORLD.spawn.z); netSend({ t: 'welcome', to: p.id, world: w, hostName: myName() }); }
     banner(NET.code ? '房间码：' + NET.code : (sd ? '第 ' + G.day + ' 天' : '第 1 天'), NET.code ? '全员入岛！按 Esc 可随时查看房间码' : '全员入岛！按 Esc 可查看 IP');
@@ -36779,6 +37063,7 @@ function netHostMsg(m) {
   switch (m.t) {
     case 'hello': {
       if (m.v !== NET_VER) { netSend({ t: 'deny', to: from, why: '游戏版本不一样，请两边都换成最新的文件' }); return; }
+      if (NET.pwd && String(m.pwd || '') !== NET.pwd) { netSend({ t: 'deny', to: from, why: '房间密码不正确' }); return; }
       if (NET.peers.size >= NET_MAX - 1) { netSend({ t: 'deny', to: from, why: '房间满了（最多 ' + NET_MAX + ' 人）' }); return; }
       if (G.arena) { netSend({ t: 'deny', to: from, why: '房主正在海上打巨龙，打完再加入' }); return; }
       if (G.over) { netSend({ t: 'deny', to: from, why: '这一局刚结束，等他们进了无尽模式再加入' }); return; }
@@ -36792,7 +37077,8 @@ function netHostMsg(m) {
       p.pos.set(WORLD.spawn.x, WORLD.spawn.y, WORLD.spawn.z);
       const w = buildSaveData(); w.shrA = G.shrines.map((s, i) => s.active ? i : -1).filter(i => i >= 0);
       netSend({ t: 'welcome', to: from, world: w, hostName: myName() });
-      notify(p.name + ' 加入了游戏', '#9fe09f'); return;
+      notify(p.name + ' 加入了游戏', '#9fe09f');
+      if (typeof pubSync === 'function') pubSync(); return;
     }
     case 'lready': {
       const p = NET.peers.get(from); if (!p || !NET.lobby) return;
@@ -36927,6 +37213,7 @@ function applySnap(m) {
 }
 function netTick(dt) {
   if (!NET.on || !NET.ready) return;
+  if (NET.kind === 'pvp') { if (typeof pvpNetTick === 'function') pvpNetTick(dt); return; }
   NET.sendT -= dt;
   if (NET.sendT <= 0) {
     NET.sendT = .1;
@@ -36945,12 +37232,14 @@ function netTick(dt) {
   NET.roomT -= dt; if (NET.roomT <= 0) { NET.roomT = 1; netHud(); }
 }
 function netHud() {
-  const names = [myName() + '（你）'].concat([...NET.peers.values()].filter(p => p.has).map(p => p.name + (p.dead ? '（倒下）' : '')));
-  $('netHud').classList.toggle('hide', !NET.on); $('netHud').textContent = '联机 ' + names.length + ' 人：' + names.join('、');
+  const names = NET.kind === 'pvp'
+    ? [myName() + '（你）'].concat([...NET.peers.values()].map(p => p.name))
+    : [myName() + '（你）'].concat([...NET.peers.values()].filter(p => p.has).map(p => p.name + (p.dead ? '（倒下）' : '')));
+  $('netHud').classList.toggle('hide', !NET.on); $('netHud').classList.toggle('pvp', !!G.brawl); $('netHud').textContent = '联机 ' + names.length + ' 人：' + names.join('、');
   const room = $('netRoom');
-  if (NET.host && NET.code) room.innerHTML = '<b>你是房主</b>。房间码：<b style="font-size:20px;color:#9fe09f;letter-spacing:3px;user-select:text">' + NET.code + '</b>　朋友在「联机」里输入房间码就能加入。<br>在线：' + names.map(esc).join('、');
-  else if (NET.host) room.innerHTML = '<b>你是房主</b>。朋友跟你连同一个 WiFi 或热点，在「联机」里输入这个 IP：<br><span style="color:#9fe09f;user-select:text">' + (NET.nets && NET.nets.length ? NET.nets.map(n => '<b style="font-size:20px">' + esc(n.ip) + '</b> <span style="opacity:.7">' + esc(n.name) + '</span>').join('　') : NET.ips.length ? NET.ips.map(esc).join('　') : '没找到网络地址') + '</span>' + (NET.fw === false ? '<br><span style="color:#ffb0b0">防火墙没放行，朋友可能进不来：退回主界面重新建房，弹出确认框时点「是」</span>' : '') + '<br>在线：' + names.map(esc).join('、');
-  else if (NET.client) room.innerHTML = '已加入 <b>' + esc(NET.hostName) + '</b> 的房间。存档由房主保存，你的背包和装备会存在这台电脑上。<br>在线：' + names.map(esc).join('、');
+  if (NET.host && NET.code) room.innerHTML = '<b>你是房主</b>。房间码：<b style="font-size:20px;color:#9fe09f;letter-spacing:3px;user-select:text">' + NET.code + '</b>　' + (NET.pub ? '已公开到房间列表，朋友也能输入房间码加入。' : '朋友在「联机」里输入房间码就能加入。') + '<br>在线：' + names.map(esc).join('、');
+  else if (NET.host) room.innerHTML = '<b>你是房主</b>。朋友跟你连同一个 WiFi 或电脑热点，在「联机」里输入这个 IP：<br><span style="color:#9fe09f;user-select:text">' + (NET.nets && NET.nets.length ? NET.nets.map(n => '<b style="font-size:20px">' + esc(n.ip) + '</b> <span style="opacity:.7">' + esc(n.name) + '</span>').join('　') : NET.ips.length ? NET.ips.map(esc).join('　') : '没找到网络地址') + '</span>' + (NET.fw === false ? '<br><span style="color:#ffb0b0">防火墙没放行，朋友可能进不来：退回主界面重新建房，弹出确认框时点「是」</span>' : '') + '<br>在线：' + names.map(esc).join('、');
+  else if (NET.client) room.innerHTML = '已加入 <b>' + esc(NET.hostName) + '</b> 的房间。' + (NET.kind === 'pvp' ? '对战联机中。' : '存档由房主保存，你的背包和装备会存在这台电脑上。') + '<br>在线：' + names.map(esc).join('、');
   room.classList.toggle('hide', !NET.on);
 }
 // ---------- 联机通关后：想继续的人一起进无尽 ----------
@@ -36991,14 +37280,17 @@ function voteShow(st, msg) {
 function mpKey() { return 'gdl_mp_' + G.seed; }
 function saveMpPlayer() { if (!NET.client || !NET.ready || !G.running) return; try { const d = buildSaveData(); localStorage.setItem(mpKey(), JSON.stringify({ p: d.p, chests: d.chests })); } catch (e) { } }
 function readMpPlayer(seed) { try { return JSON.parse(localStorage.getItem('gdl_mp_' + seed) || 'null'); } catch (e) { return null; } }
-function mpMsg(t) { if ($('mpMsg')) $('mpMsg').textContent = t || ''; }
+function mpMsg(t) { if ($('mpMsg')) $('mpMsg').textContent = t || ''; if ($('rlMsg')) $('rlMsg').textContent = t || ''; }
 function netReset() {
   for (const id of [...NET.peers.keys()]) removePeer(id);
-  Object.assign(NET, { on: false, host: false, client: false, ready: false, lobby: false, lReady: false, lStarting: false, lTip: '', lSave: null, lSlot: 0, lMembers: [], lChat: [], id: -1, hostId: -1, redirect: null, connecting: false, onId: null, tx: null, conn: null, conns: null, code: '' });
+  const wasPvp = NET.kind === 'pvp';
+  Object.assign(NET, { on: false, host: false, client: false, ready: false, lobby: false, kind: 'island', pub: true, pwd: '', pubSecret: '', joinPwd: '', lReady: false, lStarting: false, lTip: '', lSave: null, lSlot: 0, lMembers: [], lChat: [], id: -1, hostId: -1, redirect: null, connecting: false, onId: null, tx: null, conn: null, conns: null, code: '' });
   $('netHud').classList.add('hide'); $('netRoom').classList.add('hide'); G.voteSt = null;
   mpRoomRender();
+  if (wasPvp && typeof rmRender === 'function' && ROOM && ROOM.inRoom) rmRender();
 }
 function netClose() {
+  if (typeof pubStop === 'function') pubStop(false);
   voteStop();
   const ws = NET.ws; NET.ws = null; const wasHost = NET.host, pr = NET.peerObj; NET.peerObj = null;
   const wasIp = wasHost && !pr;
@@ -37006,9 +37298,19 @@ function netClose() {
   if (wasIp && window.NETAPI) NETAPI.stop();
 }
 function netLost(why) {
-  const inGame = G.running && NET.ready;
-  if (NET.client) saveMpPlayer();
+  const inGame = G.running && NET.ready, wasPvp = NET.kind === 'pvp';
+  if (NET.client && !wasPvp) saveMpPlayer();
   netClose();
+  if (wasPvp) {
+    if (inGame) {
+      closeMenus(true); G.running = false; if (document.pointerLockElement) document.exitPointerLock();
+      if (G.brawl) { ROOM.stay = false; bwLeave(); }
+      $('hud').classList.add('hide'); $('titleScr').classList.remove('hide'); refreshContinue();
+    }
+    if (ROOM && ROOM.inRoom) { ROOM.inRoom = ROOM.stay = false; lobbyTab('battle'); }
+    if (why) { if ($('rmListScr') && !$('rmListScr').classList.contains('hide')) mpMsg(why); else { notify(why, '#ffb0b0'); mpMsg(why); } }
+    return;
+  }
   if (inGame) {
     closeMenus(true); G.running = false; if (document.pointerLockElement) document.exitPointerLock();
     $('hud').classList.add('hide'); $('titleScr').classList.remove('hide'); refreshContinue();
@@ -37038,28 +37340,31 @@ async function netWhy(ip, why) {
   if (!NETAPI.why) return; mpMsg('没连上，正在查原因…'); let r; try { r = await NETAPI.why(...ip.split(':')); } catch (e) { r = {}; } if (NET.connecting || NET.on) return;
   mpMsg(NET_WHY[r.r] || (r.r === 'other' ? '你们不在同一个网络：你的 IP 是 ' + r.my.join('、') + '，房主是 ' + ip + '。近距离请由房主电脑开「移动热点」让朋友连；远距离请双方装 Radmin VPN 组网，换网后让房主看最新 IP' : why));
 }
-function hostGame(sd) {
-  G.nextBig = !sd;
-  if (!window.NETAPI) { mpMsg('联机只能在电脑版里用（解压后双击 exe 打开的那个）'); return; }
-  AU.init(); NET.connecting = true; netFw().then(() => { mpMsg('正在建房…'); return NETAPI.host(NET_PORT); }).then(r => {
+function hostGame(sd, opts) {
+  const o = opts || {};
+  if (o.kind !== 'pvp') G.nextBig = !sd;
+  if (!window.NETAPI) { mpMsg('局域网 IP 建房只能在电脑版里用，网页版请用「房间码联机」'); return; }
+  AU.init(); NET.connecting = true; NET.kind = o.kind || 'island'; NET.pub = false; NET.pwd = String(o.pwd || '').trim().slice(0, 12);
+  netFw().then(() => { mpMsg('正在建房…'); return NETAPI.host(NET_PORT); }).then(r => {
     if (!r || !r.ok) NET.connecting = false; if (!r || !r.ok) { mpMsg('建房失败：' + ((r && r.err) || '未知错误') + '。可能是端口被占用，关掉其他开着的游戏窗口再试'); return; }
     NET.ips = r.ips || []; NET.nets = r.nets || [];
     netOpen('ws://127.0.0.1:' + NET_PORT, () => {
       if (NET.id !== NET.hostId) { netLost('这台电脑上已经有一个房间了'); return; }
-      mpRoomEnterHost(sd);
+      if (o.onOpen) o.onOpen(); else mpRoomEnterHost(sd);
     });
   });
 }
-function joinGame() {
+function joinGame(rawOverride, pwdOverride) {
   if (NET.connecting || NET.on) return;
-  const raw = $('mpIp').value.trim();
+  const raw = (rawOverride !== undefined ? String(rawOverride) : ($('mpIp') ? $('mpIp').value : '')).trim();
+  const pwd = (pwdOverride !== undefined ? String(pwdOverride) : ($('mpJoinPwd') ? $('mpJoinPwd').value : '')).trim().slice(0, 12);
   if (!raw) { mpMsg('先输入房间码或者房主的 IP'); return; }
   try { localStorage.setItem('gdl_ip', raw); localStorage.setItem('gdl_name', myName()); } catch (e) { }
-  if (!/[.:：]/.test(raw)) { joinRoom(raw); return; }
-  if (!window.NETAPI) { mpMsg('IP 直连只能在电脑版里用；网页版请用房间码'); return; }
-  let ip = $('mpIp').value.trim().replace(/^wss?:\/\//, '').replace(/\/.*$/, '').replace('：', ':');
+  if (!/[.:：]/.test(raw)) { joinRoom(raw, pwd); return; }
+  if (!window.NETAPI) { mpMsg('IP 直连只能在电脑版里用；网页版请用房间码或公开房间列表'); return; }
+  let ip = raw.replace(/^wss?:\/\//, '').replace(/\/.*$/, '').replace('：', ':');
   mpMsg('正在连接 ' + ip + ' …'); AU.init();
-  NET.tryIp = ip; NET.connecting = true; const [h, pt] = ip.split(':'); (NETAPI.dial ? NETAPI.dial(h, pt).catch(() => 0) : Promise.resolve(0)).then(p => netOpen(p ? 'ws://127.0.0.1:' + p : 'ws://' + h + ':' + (pt || NET_PORT), () => { NET.client = true; netSend({ t: 'hello', to: NET.hostId, name: myName(), char: curChar(), csk: myCharSkin(), lv: typeof acLv === 'function' ? acLv(CHS.xp).l : 1, v: NET_VER }); mpMsg('已连上，正在进入房主的联机房间…'); }));
+  NET.tryIp = ip; NET.joinPwd = pwd; NET.connecting = true; const [h, pt] = ip.split(':'); (NETAPI.dial ? NETAPI.dial(h, pt).catch(() => 0) : Promise.resolve(0)).then(p => netOpen(p ? 'ws://127.0.0.1:' + p : 'ws://' + h + ':' + (pt || NET_PORT), () => { NET.client = true; netSend({ t: 'hello', to: NET.hostId, name: myName(), char: curChar(), csk: myCharSkin(), lv: typeof acLv === 'function' ? acLv(CHS.xp).l : 1, pwd: NET.joinPwd || '', v: NET_VER }); mpMsg('已连上，正在进入房主的联机房间…'); }));
 }
 // ---------- 房间码联机（点对点，靠公共服务器牵线） ----------
 const ROOM_PREFIX = 'gudaotulong-';
@@ -37072,18 +37377,20 @@ function peerErrText(err) {
   if (t === 'browser-incompatible' || t === 'webrtc') return '这个窗口不支持点对点连接，请用电脑版';
   return '连接出错（' + (t || (err && err.message) || '未知') + '）';
 }
-function hostRoom(sd) {
-  G.nextBig = !sd;
+function hostRoom(sd, opts) {
+  const o = opts || {};
+  if (o.kind !== 'pvp') G.nextBig = !sd;
   if (typeof Peer === 'undefined') { mpMsg('房间码联机加载失败'); return; }
   mpMsg('正在创建房间…'); AU.init(); NET.connecting = true;
+  NET.kind = o.kind || 'island'; NET.pub = o.pub !== undefined ? !!o.pub : true; NET.pwd = String(o.pwd || '').trim().slice(0, 12);
   const code = genCode(); const peer = new Peer(ROOM_PREFIX + code, peerOpts()); NET.peerObj = peer;
   const conns = new Map(); let next = 1; NET.conns = conns;
   const sendRaw = (c, s) => { try { if (c.open) c.send(s); } catch (e) { } };
   peer.on('open', () => {
     if (NET.peerObj !== peer || NET.on) return;
     NET.code = code; NET.id = 0; NET.hostId = 0;
-    NET.tx = o => { o.from = 0; const s = JSON.stringify(o); if (typeof o.to === 'number') { const c = conns.get(o.to); if (c) sendRaw(c, s); } else for (const c of conns.values()) sendRaw(c, s); };
-    mpRoomEnterHost(sd);
+    NET.tx = o2 => { o2.from = 0; const s = JSON.stringify(o2); if (typeof o2.to === 'number') { const c = conns.get(o2.to); if (c) sendRaw(c, s); } else for (const c of conns.values()) sendRaw(c, s); };
+    if (o.onOpen) o.onOpen(); else mpRoomEnterHost(sd);
   });
   peer.on('connection', c => {
     const id = next++;
@@ -37092,31 +37399,31 @@ function hostRoom(sd) {
       let m; try { m = JSON.parse(typeof d === 'string' ? d : new TextDecoder().decode(d)); } catch (e) { return; }
       if (!m || typeof m !== 'object') return; m.from = id;
       if (typeof m.to === 'number' && m.to !== 0) { const t = conns.get(m.to); if (t) sendRaw(t, JSON.stringify(m)); return; }
-      if (m.to === undefined) { const s = JSON.stringify(m); for (const [k, o] of conns) if (k !== id) sendRaw(o, s); }
+      if (m.to === undefined) { const s = JSON.stringify(m); for (const [k, o2] of conns) if (k !== id) sendRaw(o2, s); }
       netOnMsg(m);
     });
-    const gone = () => { if (!conns.has(id)) return; conns.delete(id); const s = JSON.stringify({ t: 'left', id }); for (const o of conns.values()) sendRaw(o, s); netOnMsg({ t: 'left', id }); };
+    const gone = () => { if (!conns.has(id)) return; conns.delete(id); const s = JSON.stringify({ t: 'left', id }); for (const o2 of conns.values()) sendRaw(o2, s); netOnMsg({ t: 'left', id }); };
     c.on('close', gone); c.on('error', gone);
   });
   peer.on('error', err => {
     if (NET.peerObj !== peer) return;
-    if (err.type === 'unavailable-id' && !NET.on) { peer.destroy(); NET.peerObj = null; hostRoom(sd); return; }
-    if (!NET.on) { mpMsg('创建房间失败：' + peerErrText(err)); try { peer.destroy(); } catch (e) { } NET.peerObj = null; NET.connecting = false; }
+    if (err.type === 'unavailable-id' && !NET.on) { peer.destroy(); NET.peerObj = null; hostRoom(sd, o); return; }
+    if (!NET.on) { mpMsg('创建房间失败：' + peerErrText(err)); try { peer.destroy(); } catch (e) { } NET.peerObj = null; NET.connecting = false; if (o.onFail) o.onFail(peerErrText(err)); }
   });
   // 和牵线服务器断开不影响已经连上的朋友，但新朋友进不来，所以自动重连
   peer.on('disconnected', () => { if (NET.peerObj === peer && NET.on) setTimeout(() => { try { if (!peer.destroyed) peer.reconnect(); } catch (e) { } }, 2000); });
 }
-function joinRoom(code) {
+function joinRoom(code, pwd) {
   if (typeof Peer === 'undefined') { mpMsg('房间码联机加载失败'); return; }
   code = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length < 4) { mpMsg('房间码不对，应该是 5 位字母和数字'); return; }
-  mpMsg('正在找房间 ' + code + ' …'); AU.init(); NET.connecting = true;
+  mpMsg('正在找房间 ' + code + ' …'); AU.init(); NET.connecting = true; NET.joinPwd = String(pwd || '').trim().slice(0, 12);
   const peer = new Peer(peerOpts()); NET.peerObj = peer;
   const to = setTimeout(() => { if (NET.peerObj === peer && !NET.ready && !NET.lobby) netLost('房间码没问题的话，就是当前网络（校园网、宿舍 WiFi、手机热点）挡住了点对点直连。近距离请由房主电脑开「移动热点」让朋友连上再试；远距离请双方装 Radmin VPN / ZeroTier 组网后，再用房间码或局域网 IP 加入'); }, 20000);
   peer.on('open', () => {
     if (NET.peerObj !== peer) return;
     const c = peer.connect(ROOM_PREFIX + code, { reliable: true, serialization: 'raw' }); NET.conn = c; NET.code = code;
-    NET.onId = () => { NET.client = true; netSend({ t: 'hello', to: NET.hostId, name: myName(), char: curChar(), csk: myCharSkin(), lv: typeof acLv === 'function' ? acLv(CHS.xp).l : 1, v: NET_VER }); mpMsg('已连上，正在进入房主的联机房间…'); };
+    NET.onId = () => { NET.client = true; netSend({ t: 'hello', to: NET.hostId, name: myName(), char: curChar(), csk: myCharSkin(), lv: typeof acLv === 'function' ? acLv(CHS.xp).l : 1, pwd: NET.joinPwd || '', v: NET_VER }); mpMsg('已连上，正在进入房主的联机房间…'); };
     c.on('open', () => { NET.tx = o => { try { if (c.open) c.send(JSON.stringify(o)); } catch (e) { } }; });
     c.on('data', d => { let m; try { m = JSON.parse(typeof d === 'string' ? d : new TextDecoder().decode(d)); } catch (e) { return; } netOnMsg(m); });
     c.on('close', () => { clearTimeout(to); if (NET.conn === c) netLost(NET.ready || NET.lobby ? '和房主的连接断开了' : null); });
@@ -37124,7 +37431,7 @@ function joinRoom(code) {
   });
   peer.on('error', err => { if (NET.peerObj !== peer) return; if ((NET.ready || NET.lobby) && err.type !== 'peer-unavailable') return; clearTimeout(to); netLost(peerErrText(err)); });
 }
-window.addEventListener('pagehide', () => { if (NET.peerObj) try { NET.peerObj.destroy(); } catch (e) { } }); // 直接关窗口也告诉对面，不然要等半分钟才算掉线
+window.addEventListener('pagehide', () => { if (typeof pubStop === 'function') pubStop(true); if (NET.peerObj) try { NET.peerObj.destroy(); } catch (e) { } }); // 直接关窗口也告诉对面，不然要等半分钟才算掉线
 function joinWorld(m) {
   if (NET.ready || !NET.client) return;
   const w = m.world; NET.hostName = m.hostName || '房主'; NET.on = true; G.slot = 0;
@@ -37151,6 +37458,1025 @@ function refreshContinue() {
 }
 function slotDesc(d) { return (d.endless ? '无尽 · ' : '') + saveInfo(d); }
 let _slotDelArm = { i: 0, t: 0 };
+// ===================== 公开房间列表（Supabase 免费看板）+ 全模式对战联机（竞技 / 乱斗 / 生化） =====================
+// 1. 公开房间列表：房主每 12 秒上报一次轻量元数据（绝不上传明文密码），大厅实时拉取、免输码一键加入；老的房间码和局域网 IP 100% 保留。
+// 2. 对战联机架构：房主权威运行人机 AI、伤害、比分、战神、单挑、生化回合/感染/英雄，客户端 20Hz 上报本地移动与命中、15Hz 接收全员状态并平滑插值。
+const PUB_URL = 'https://kiisdrdwlljkorhbyoxl.supabase.co/rest/v1/rpc';
+const PUB_KEY = 'sb_publishable_z1_ubdOxKOE0YrqajdVGpQ_jKk3gCzE';
+const PVP_ZK = ['', 'run', 'leap', 'veil', 'spore', 'mom'];
+const PUB = { timer: null, rooms: [], filter: '', loading: false, pwdCode: '', bound: false };
+const PVP = { mapId: '', duelItems: null, sendT: 0, shotT: 0, snap: null, initPending: null, chat: [], myReady: false, starting: false };
+
+function pvpIsHost() { return !!(NET.on && NET.host && NET.kind === 'pvp' && G.brawl && BW); }
+function pvpIsClient() { return !!(NET.on && NET.client && NET.kind === 'pvp' && G.brawl && BW); }
+function pvpOn() { return !!(NET.on && NET.kind === 'pvp' && G.brawl && BW); }
+function pvpKindOf(mode) { const M = BW_MODES[mode]; if (!M) return 'sport'; return M.c === 0 ? 'brawl' : M.c === 2 ? 'bio' : 'sport'; }
+
+// ---------- 一、Supabase 公开房间列表 ----------
+function pubGenSecret() {
+  const A = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let s = ''; for (let i = 0; i < 24; i++) s += A[Math.floor(Math.random() * A.length)];
+  return s;
+}
+function pubRpc(fn, body, keepalive) {
+  return fetch(PUB_URL + '/' + fn, {
+    method: 'POST',
+    headers: { apikey: PUB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body || {}),
+    keepalive: !!keepalive,
+  }).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)));
+}
+function pubMeta() {
+  if (!NET.on || !NET.host || !NET.code || !NET.pub) return null;
+  if (NET.kind === 'pvp') {
+    const m = BWO.mode, M = BW_MODES[m] || { n: '对战' };
+    const hums = ROOM.roster ? ROOM.roster.filter(s => s && s.kind === 'human').length : (1 + NET.peers.size);
+    const cap = ROOM.roster ? ROOM.roster.length : bwTot(m);
+    const mm = typeof rmMapMeta === 'function' ? rmMapMeta(m) : { n: '' };
+    return {
+      p_code: NET.code,
+      p_secret: NET.pubSecret,
+      p_title: (ROOM.name || M.n).slice(0, 40),
+      p_host_name: myName(),
+      p_kind: pvpKindOf(m),
+      p_mode: m,
+      p_mode_label: M.n,
+      p_map_name: mm.n || '随机地图',
+      p_players: hums,
+      p_max_players: cap,
+      p_in_game: !NET.lobby,
+      p_has_pwd: !!NET.pwd,
+      p_ver: NET_VER,
+    };
+  }
+  return {
+    p_code: NET.code,
+    p_secret: NET.pubSecret,
+    p_title: myName() + ' 的神秘岛',
+    p_host_name: myName(),
+    p_kind: 'island',
+    p_mode: 'island',
+    p_mode_label: '神秘岛',
+    p_map_name: (G.diff ? G.diff.n : '普通') + ' · 大世界',
+    p_players: 1 + NET.peers.size,
+    p_max_players: NET_MAX,
+    p_in_game: !NET.lobby,
+    p_has_pwd: !!NET.pwd,
+    p_ver: NET_VER,
+  };
+}
+function pubSync() {
+  const d = pubMeta(); if (!d) return;
+  pubRpc('upsert_room', d).catch(() => { });
+}
+function pubStart() {
+  pubStop(false);
+  if (!NET.on || !NET.host || !NET.code || !NET.pub) return;
+  NET.pubSecret = pubGenSecret();
+  pubSync();
+  PUB.timer = setInterval(pubSync, 12000);
+}
+function pubStop(beacon) {
+  if (PUB.timer) { clearInterval(PUB.timer); PUB.timer = null; }
+  if (NET.host && NET.code && NET.pubSecret) {
+    const code = NET.code, secret = NET.pubSecret;
+    NET.pubSecret = '';
+    pubRpc('close_room', { p_code: code, p_secret: secret }, beacon).catch(() => { });
+  }
+}
+
+function rmListOpen(kind) {
+  if (typeof kind === 'string') PUB.filter = kind;
+  if ($('rlName')) $('rlName').value = myName();
+  if ($('rlMsg')) $('rlMsg').textContent = '';
+  if ($('rlPwdBar')) $('rlPwdBar').classList.add('hide');
+  PUB.pwdCode = '';
+  document.querySelectorAll('#rlTabs button').forEach(b => b.classList.toggle('on', b.dataset.rlk === PUB.filter));
+  if ($('mpScr')) $('mpScr').classList.add('hide');
+  if ($('crScr')) $('crScr').classList.add('hide');
+  if ($('rmListScr')) $('rmListScr').classList.remove('hide');
+  rmListRefresh();
+}
+function rmListRefresh() {
+  if (PUB.loading) return;
+  PUB.loading = true;
+  if ($('rlStat')) $('rlStat').textContent = '正在刷新在线房间…';
+  pubRpc('list_rooms', { p_kind: PUB.filter || '' }).then(rows => {
+    PUB.loading = false;
+    PUB.rooms = Array.isArray(rows) ? rows : [];
+    rmListRender();
+  }).catch(() => {
+    PUB.loading = false;
+    if ($('rlStat')) $('rlStat').textContent = '列表连接超时（仍可用下方房间码 / IP 直连）';
+    if ($('rlTable')) $('rlTable').innerHTML = '<div class="rlEmpty">暂时连不上公开房间看板，请点右上角「刷新列表」重试。<br>也可以直接在下方输入房主的 <b>5 位房间码</b> 或 <b>局域网 IP</b> 加入。</div>';
+  });
+}
+function rmListRender() {
+  const list = PUB.rooms || [];
+  if ($('rlStat')) $('rlStat').textContent = `当前 ${list.length} 个在线公开房`;
+  const box = $('rlTable'); if (!box) return;
+  if (!list.length) {
+    box.innerHTML = '<div class="rlEmpty">当前分类还没有公开房间。<br>你可以去大厅创建任意模式房间并勾选「公开房间」，朋友就能在这里一键点进去！</div>';
+    return;
+  }
+  const kindCls = k => k === 'island' ? 'island' : k === 'brawl' ? 'brawl' : k === 'bio' ? 'bio' : 'sport';
+  box.innerHTML = list.map(r => {
+    const full = r.players >= r.max_players;
+    const lock = r.has_pwd ? '🔒 ' : '';
+    const verWarn = r.ver && r.ver !== NET_VER ? ' <small style="color:#ff9a8a">(版本不同)</small>' : '';
+    return `<div class="rlRow">
+      <span class="rlBadge ${kindCls(r.kind)}">${esc(r.mode_label || r.kind)}</span>
+      <div class="rlTit"><b>${lock}${esc(r.title || '联机房间')}${verWarn}</b><small>房主：${esc(r.host_name || '玩家')} · 房间码 ${esc(r.code)}</small></div>
+      <div class="rlMap">${esc(r.map_name || '')}</div>
+      <div class="rlNum">${r.players} / ${r.max_players}</div>
+      <span class="rlSt ${r.in_game ? 'play' : 'wait'}">${r.in_game ? '游戏中' : '等待中'}</span>
+      <button class="pri" data-rljoin="${esc(r.code)}" data-rlpwd="${r.has_pwd ? '1' : '0'}"${full ? ' disabled' : ''}>${full ? '已满' : r.has_pwd ? '输密加入' : '一键加入'}</button>
+    </div>`;
+  }).join('');
+}
+function rmListBind() {
+  if (PUB.bound) return; PUB.bound = true;
+  if ($('rmListBtn')) $('rmListBtn').onclick = () => rmListOpen('');
+  if ($('crBrowseBtn')) $('crBrowseBtn').onclick = () => rmListOpen(pvpKindOf(BWO.mode));
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-rmlist]');
+    if (b) rmListOpen(b.dataset.rmlist || '');
+  });
+  if ($('rlClose')) $('rlClose').onclick = () => { if (NET.connecting && !NET.ready && !NET.lobby) netClose(); $('rmListScr').classList.add('hide'); };
+  if ($('rlRef')) $('rlRef').onclick = () => rmListRefresh();
+  if ($('rlTabs')) $('rlTabs').onclick = e => {
+    const b = e.target.closest('[data-rlk]'); if (!b) return;
+    PUB.filter = b.dataset.rlk || '';
+    document.querySelectorAll('#rlTabs button').forEach(x => x.classList.toggle('on', x === b));
+    rmListRefresh();
+  };
+  if ($('rlName')) {
+    $('rlName').oninput = () => {
+      const v = $('rlName').value.trim().slice(0, 10);
+      if ($('mpName') && v) $('mpName').value = v;
+      try { if (v) localStorage.setItem('gdl_name', v); } catch (e) { }
+    };
+    $('rlName').addEventListener('keydown', e => e.stopPropagation());
+  }
+  if ($('rlTable')) $('rlTable').onclick = e => {
+    const b = e.target.closest('[data-rljoin]'); if (!b || b.disabled) return;
+    const code = b.dataset.rljoin, needPwd = b.dataset.rlpwd === '1';
+    const nm = $('rlName') && $('rlName').value.trim().slice(0, 10);
+    if (nm) { if ($('mpName')) $('mpName').value = nm; try { localStorage.setItem('gdl_name', nm); } catch (er) { } }
+    if (needPwd) {
+      PUB.pwdCode = code;
+      $('rlPwdTip').textContent = `房间 ${code} 需要密码：`;
+      $('rlPwdIn').value = '';
+      $('rlPwdBar').classList.remove('hide');
+      $('rlPwdIn').focus();
+      return;
+    }
+    $('rlPwdBar').classList.add('hide');
+    joinRoom(code, '');
+  };
+  if ($('rlPwdGo')) $('rlPwdGo').onclick = () => {
+    if (!PUB.pwdCode) return;
+    const pwd = $('rlPwdIn').value.trim();
+    $('rlPwdBar').classList.add('hide');
+    joinRoom(PUB.pwdCode, pwd);
+  };
+  if ($('rlPwdNo')) $('rlPwdNo').onclick = () => { PUB.pwdCode = ''; $('rlPwdBar').classList.add('hide'); };
+  if ($('rlPwdIn')) $('rlPwdIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('rlPwdGo').click(); });
+  const manualGo = () => {
+    const nm = $('rlName') && $('rlName').value.trim().slice(0, 10);
+    if (nm) { if ($('mpName')) $('mpName').value = nm; try { localStorage.setItem('gdl_name', nm); } catch (er) { } }
+    joinGame($('rlCode').value, $('rlCodePwd').value);
+  };
+  if ($('rlCodeGo')) $('rlCodeGo').onclick = manualGo;
+  if ($('rlCode')) $('rlCode').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') manualGo(); });
+  if ($('rlCodePwd')) $('rlCodePwd').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') manualGo(); });
+}
+
+// ---------- 二、全模式对战联机房间（空位优先、自动挤掉人机、自由换队） ----------
+function rmMakeBot(team, used) {
+  const nm = rmPickName(used); used.add(nm);
+  return { team, kind: 'bot', pid: -1, host: 0, me: false, empty: false, name: nm, char: rmPickChar(), csk: '', lv: randi(4, 38), ready: 1 };
+}
+function rmMakeEmpty(team) {
+  return { team, kind: 'empty', pid: -1, host: 0, me: false, empty: true, name: '', char: 'soldier', csk: '', lv: 1, ready: 0 };
+}
+function rmMakeHuman(team, pid, host, name, char, csk, lv, ready) {
+  return { team, kind: 'human', pid, host: host ? 1 : 0, me: pid === NET.id, empty: false, name: name || '玩家', char: char || 'soldier', csk: csk || '', lv: lv || 1, ready: host ? 1 : (ready ? 1 : 0) };
+}
+function rmNormalizeSlots() {
+  if (!ROOM.roster) return;
+  const myPid = NET.on ? NET.id : 0;
+  for (const s of ROOM.roster) {
+    if (!s) continue;
+    if (!s.kind) s.kind = s.empty ? 'empty' : s.me ? 'human' : 'bot';
+    if (s.kind === 'human' && s.pid === undefined) s.pid = s.me ? myPid : -1;
+    s.empty = s.kind === 'empty';
+    s.me = s.kind === 'human' && s.pid === myPid;
+  }
+}
+function rmAssignHuman(pid, name, char, csk, lv, prefTeam) {
+  if (!ROOM.roster) rmBuildRoster(false);
+  rmNormalizeSlots();
+  // 已经在房间里：更新信息即可
+  const ex = ROOM.roster.find(s => s.kind === 'human' && s.pid === pid);
+  if (ex) { ex.name = name; ex.char = char; ex.csk = csk || ''; ex.lv = lv || 1; return ex; }
+  const isTm = bwTm(BWO.mode);
+  let targetTeam = 0;
+  if (isTm) {
+    if (prefTeam === 0 || prefTeam === 1) targetTeam = prefTeam;
+    else {
+      const h0 = ROOM.roster.filter(s => s.team === 0 && s.kind === 'human').length;
+      const h1 = ROOM.roster.filter(s => s.team === 1 && s.kind === 'human').length;
+      // 真人尽量自动平衡分边（也可以随时换队当队友或对手）
+      targetTeam = h1 < h0 ? 1 : h0 < h1 ? 0 : 1;
+    }
+  }
+  const order = isTm ? [targetTeam, 1 - targetTeam] : [0];
+  // 1. 有空位优先进空位
+  for (const t of order) {
+    const idx = ROOM.roster.findIndex(s => s.team === t && s.kind === 'empty');
+    if (idx >= 0) return ROOM.roster[idx] = rmMakeHuman(t, pid, 0, name, char, csk, lv, 0);
+  }
+  // 2. 满员自动挤掉一个人机（优先从该阵营末尾挤掉）
+  for (const t of order) {
+    let idx = -1;
+    for (let i = ROOM.roster.length - 1; i >= 0; i--) if (ROOM.roster[i].team === t && ROOM.roster[i].kind === 'bot') { idx = i; break; }
+    if (idx >= 0) return ROOM.roster[idx] = rmMakeHuman(t, pid, 0, name, char, csk, lv, 0);
+  }
+  return null; // 全是真人，满了
+}
+function pvpHostSwap(pid, wantTeam, wantIdx) {
+  if (!ROOM.roster || !bwTm(BWO.mode)) return false;
+  rmNormalizeSlots();
+  const curIdx = ROOM.roster.findIndex(s => s.kind === 'human' && s.pid === pid);
+  if (curIdx < 0) return false;
+  const me = ROOM.roster[curIdx];
+  const nt = (wantTeam === 0 || wantTeam === 1) ? wantTeam : (1 - me.team);
+  if (nt === me.team) return false;
+  // 指定格子如果是空位或人机，直接换过去
+  let tgtIdx = -1;
+  if (wantIdx >= 0 && ROOM.roster[wantIdx] && ROOM.roster[wantIdx].team === nt && ROOM.roster[wantIdx].kind !== 'human') tgtIdx = wantIdx;
+  if (tgtIdx < 0) tgtIdx = ROOM.roster.findIndex(s => s.team === nt && s.kind === 'empty');
+  if (tgtIdx < 0) {
+    for (let i = ROOM.roster.length - 1; i >= 0; i--) if (ROOM.roster[i].team === nt && ROOM.roster[i].kind === 'bot') { tgtIdx = i; break; }
+  }
+  if (tgtIdx < 0) {
+    if (pid === NET.id) notify('对方阵营真人已满，可调大房间人数或让对面换边', '#ffd27a');
+    else netSend({ t: 'rmChat', to: pid, text: '对方阵营真人已满，无法切换阵营', sys: 1 });
+    return false;
+  }
+  const other = ROOM.roster[tgtIdx];
+  const oldTeam = me.team;
+  me.team = nt;
+  other.team = oldTeam;
+  ROOM.roster[tgtIdx] = me;
+  ROOM.roster[curIdx] = other;
+  if (NET.host && NET.kind === 'pvp') pvpRoomBroadcast();
+  else rmRender();
+  return true;
+}
+function pvpChatAdd(name, text, sys) {
+  PVP.chat.push({ name: name || '', text: String(text || '').slice(0, 120), sys: !!sys });
+  if (PVP.chat.length > 40) PVP.chat.shift();
+  const box = $('rmChatLog'); if (!box) return;
+  box.innerHTML = PVP.chat.map(c => c.sys ? `<div class="sys">• ${esc(c.text)}</div>` : `<div><b>${esc(c.name)}:</b>${esc(c.text)}</div>`).join('');
+  box.scrollTop = box.scrollHeight;
+}
+function pvpChatSys(text) { pvpChatAdd('', text, true); if (NET.host && NET.kind === 'pvp') netSend({ t: 'rmChat', text, sys: 1 }); }
+function pvpChatSend() {
+  const inp = $('rmChatIn'); if (!inp || !NET.on || NET.kind !== 'pvp') return;
+  const text = inp.value.trim().slice(0, 80); if (!text) return;
+  inp.value = '';
+  if (NET.host) { pvpChatAdd(myName(), text, false); netSend({ t: 'rmChat', name: myName(), text }); }
+  else netSend({ t: 'rmChat', to: NET.hostId, text });
+}
+function pvpRoomEnterHost() {
+  NET.on = true; NET.host = true; NET.lobby = true; NET.kind = 'pvp'; NET.connecting = false;
+  PVP.chat = []; PVP.starting = false;
+  if (!ROOM.roster || ROOM.mode !== BWO.mode) rmBuildRoster(false);
+  rmNormalizeSlots();
+  // 确保房主自己的 pid=0, host=1, csk 同步
+  const me = ROOM.roster.find(s => s.kind === 'human' && (s.me || s.host));
+  if (me) { me.pid = 0; me.host = 1; me.me = true; me.name = myName(); me.char = curChar(); me.csk = myCharSkin(); me.lv = acLv(CHS.xp).l; me.ready = 1; }
+  if ($('crScr')) $('crScr').classList.add('hide');
+  if ($('rmListScr')) $('rmListScr').classList.add('hide');
+  ROOM.inRoom = true;
+  lobbyTab('room');
+  pvpChatAdd('', '联机房间已创建（' + (NET.code ? '房间码 ' + NET.code + (NET.pub ? ' · 已公开到大厅房间列表' : ' · 私密房间') : '局域网 IP') + '）。朋友加入时有空位优先进空位，满员自动挤掉人机，可自由切换阵营！', true);
+  pvpRoomBroadcast();
+  pubStart();
+}
+function pvpOpenOnline(useCode) {
+  if (NET.on || NET.connecting) return;
+  const opts = {
+    kind: 'pvp',
+    pub: !!ROOM.pub,
+    pwd: ROOM.pwd || '',
+    onOpen: pvpRoomEnterHost,
+    onFail: why => { notify('联机创建失败：' + why + '（已切回本地单人房间）', '#ffd27a'); rmRender(); },
+  };
+  if (useCode) hostRoom(null, opts); else hostGame(null, opts);
+}
+function pvpRoomBroadcast() {
+  if (!NET.host || NET.kind !== 'pvp') return;
+  rmNormalizeSlots();
+  const st = {
+    t: 'rmState',
+    hostName: myName(),
+    code: NET.code || '',
+    pub: !!NET.pub,
+    hasPwd: !!NET.pwd,
+    name: ROOM.name,
+    mode: BWO.mode,
+    map: BWO.map[BWO.mode] || '',
+    num: bwNum(BWO.mode),
+    own: Object.assign({}, BWO.own),
+    ownK: Object.assign({}, BWO.ownK),
+    diff: BWO.diff,
+    autoFill: !!ROOM.autoFill,
+    inGame: !NET.lobby,
+    roster: ROOM.roster.map(s => ({ team: s.team, kind: s.kind, pid: s.pid, host: s.host ? 1 : 0, name: s.name, char: s.char, csk: s.csk || '', lv: s.lv || 1, ready: s.ready ? 1 : 0 })),
+  };
+  netSend(st);
+  rmRender();
+  pubSync();
+}
+function pvpKickPeer(pid) {
+  if (!NET.host || NET.kind !== 'pvp' || pid === NET.id) return;
+  const p = NET.peers.get(pid);
+  netSend({ t: 'rmKick', to: pid });
+  pvpOnPeerLeft(pid, p, true);
+  if (NET.conns && NET.conns.has(pid)) { const c = NET.conns.get(pid); setTimeout(() => { try { c.close(); } catch (e) { } }, 150); }
+}
+function pvpOnPeerLeft(pid, p, kicked) {
+  NET.peers.delete(pid);
+  const nm = (p && p.name) || '玩家';
+  // 1. 房间座位替换回人机或空位
+  if (ROOM.roster) {
+    rmNormalizeSlots();
+    const idx = ROOM.roster.findIndex(s => s.kind === 'human' && s.pid === pid);
+    if (idx >= 0) {
+      const tm = ROOM.roster[idx].team;
+      if (ROOM.autoFill) {
+        const used = new Set(ROOM.roster.filter(x => x && x.kind !== 'empty').map(x => x.name));
+        ROOM.roster[idx] = rmMakeBot(tm, used);
+      } else ROOM.roster[idx] = rmMakeEmpty(tm);
+    }
+  }
+  // 2. 如果正在对局中，把他的角色平稳交给人机接管，不中断整局！
+  if (G.brawl && BW) {
+    const F = BW.F.find(f => f.netId === pid);
+    if (F) {
+      F.remote = false; F.netId = null; F.netWp = ''; F.netWsk = '';
+      F.name = nm + '(AI)'; F.ent.D.n = F.name;
+      notify(nm + ' 离开了游戏，已由人机接管', '#ffd27a');
+    }
+  }
+  if (NET.host && NET.lobby) {
+    pvpChatSys(nm + (kicked ? ' 被房主移出了房间' : ' 离开了房间'));
+    pvpRoomBroadcast();
+  } else if (NET.host) {
+    pubSync();
+  }
+}
+
+// ---------- 三、对战联机开局 / 同步 / 战斗 ----------
+function pvpStartFromRoom() {
+  if (!NET.host || NET.kind !== 'pvp') return;
+  if (!ROOM.roster || ROOM.mode !== BWO.mode) rmBuildRoster(false);
+  const active = ROOM.roster.filter(s => s && s.kind !== 'empty');
+  if (active.length < 2) { $('rmFillBtn').click(); }
+  rmNormalizeSlots();
+  // 锁定具体地图（哪怕选了随机地图，全员也必须进同一张图）
+  const pickedMap = bwMapPick();
+  PVP.mapId = pickedMap.id;
+  PVP.duelItems = BW_MODES[BWO.mode].duel ? duItems() : null;
+  NET.lobby = false; NET.ready = false; PVP.starting = true;
+  ROOM.stay = true;
+  const rosterSnap = ROOM.roster.filter(s => s && s.kind !== 'empty').map(s => ({
+    team: s.team, kind: s.kind, pid: s.pid, host: s.host ? 1 : 0, name: s.name, char: s.char, csk: s.csk || '', lv: s.lv || 1
+  }));
+  PVP.activeRoster = rosterSnap;
+  netSend({
+    t: 'pvpGo',
+    mode: BWO.mode,
+    mapId: PVP.mapId,
+    diff: BWO.diff,
+    own: Object.assign({}, BWO.own),
+    ownK: Object.assign({}, BWO.ownK),
+    num: bwNum(BWO.mode),
+    roster: rosterSnap,
+    duelItems: PVP.duelItems,
+  });
+  pubSync();
+  $('bwScr').classList.add('hide'); $('crScr').classList.add('hide'); $('bwEnd').classList.add('hide'); $('bwEnd').classList.remove('b2');
+  G.running = false; G.slot = 0; G.nextBig = false; G.afterStart = setupBrawlS; G.startRun(null);
+}
+function pvpHostAfterSetup() {
+  NET.ready = true; PVP.starting = false; PVP.sendT = 0;
+  // 广播初始阵型、出生点、战神、单挑/生化首回合状态
+  const init = {
+    t: 'pvpInit',
+    score: BW.score.slice(),
+    time: BW.time,
+    limit: BW.limit,
+    f: BW.F.map(F => [F.i, F.team, r2(F.P.pos.x), r2(F.P.pos.y), r2(F.P.pos.z), r2(F.P.yaw), Math.round(F.P.hp), Math.round(F.S.maxHp), F.god ? 1 : 0]),
+    bio: BW.bio ? { r: BW.bio.r, ph: BW.bio.ph, wins: BW.bio.wins.slice() } : null,
+    du: BW.duel ? { r: BW.duel.r, ph: BW.duel.ph, until: r2(BW.duel.until - G.t) } : null,
+  };
+  netSend(init);
+  pubSync();
+  netHud();
+}
+function pvpClientStart(m) {
+  NET.kind = 'pvp'; NET.lobby = false; NET.ready = false; PVP.starting = true;
+  BWO.mode = m.mode;
+  BWO.map[m.mode] = m.mapId;
+  BWO.diff = m.diff | 0;
+  if (m.own) Object.assign(BWO.own, m.own);
+  if (m.ownK) Object.assign(BWO.ownK, m.ownK);
+  if (m.num) BWO.num[m.mode] = m.num;
+  PVP.mapId = m.mapId;
+  PVP.duelItems = m.duelItems || null;
+  PVP.activeRoster = m.roster || [];
+  PVP.initPending = null;
+  ROOM.mode = m.mode; ROOM.cat = BW_MODES[m.mode].c; ROOM.stay = true;
+  if ($('rmListScr')) $('rmListScr').classList.add('hide');
+  if ($('mpScr')) $('mpScr').classList.add('hide');
+  $('bwScr').classList.add('hide'); $('crScr').classList.add('hide'); $('bwEnd').classList.add('hide'); $('bwEnd').classList.remove('b2');
+  G.running = false; G.slot = 0; G.nextBig = false; G.afterStart = setupBrawlS; G.startRun(null);
+}
+function pvpClientAfterSetup() {
+  NET.ready = true; PVP.starting = false; PVP.sendT = 0;
+  if (PVP.initPending) { const m = PVP.initPending; PVP.initPending = null; pvpClientApplyInit(m); }
+  netHud();
+}
+function pvpClientApplyInit(m) {
+  if (!BW) { PVP.initPending = m; return; }
+  BW.score = m.score ? m.score.slice() : [0, 0];
+  if (m.time !== undefined) BW.time = m.time;
+  if (m.limit !== undefined) BW.limit = m.limit;
+  for (const row of m.f || []) {
+    const [fi, tm, x, y, z, yaw, hp, max, god] = row;
+    const F = BW.F[fi]; if (!F) continue;
+    F.team = tm; F.P.pos.set(x, y, z); F.P.yaw = yaw; F.P.hp = hp; F.S.maxHp = max; F.ent.hp = hp; F.ent.max = max;
+    if (F.me) { P.pos.set(x, y, z); P.yaw = yaw; P.vel.set(0, 0, 0); P.hp = hp; P.dead = false; F.alive = F.ent.alive = true; hideDeath(); }
+    else { F.netTgt = { x, y, z, yaw, pitch: 0, cr: 0 }; F.ent.mesh.position.set(x, y, z); F.ent.mesh.rotation.set(0, yaw + Math.PI, 0); }
+    if (god && !F.god) bwSetGod(F, true);
+  }
+  bwFoes(); G.enemies = BW.me.foes;
+  if (BW.bio && m.bio) {
+    BW.bio.r = m.bio.r; BW.bio.ph = m.bio.ph; BW.bio.wins = m.bio.wins || [0, 0];
+    bioSay('第 ' + BW.bio.r + ' 回合', BIO.prep + ' 秒后有人变异，先找个地方守');
+  }
+  if (BW.duel && m.du) {
+    BW.duel.r = m.du.r; BW.duel.ph = m.du.ph; BW.duel.until = G.t + (m.du.until || 3);
+    P.stunU = BW.duel.until; P.invuln = BW.duel.until + .3;
+  }
+}
+
+// ---------- 主机与客户端消息路由 ----------
+function pvpHostMsg(m) {
+  const from = m.from;
+  switch (m.t) {
+    case 'hello': {
+      if (m.v !== NET_VER) { netSend({ t: 'deny', to: from, why: '游戏版本不一样，请两边都换成最新的文件' }); return; }
+      if (NET.pwd && String(m.pwd || '') !== NET.pwd) { netSend({ t: 'deny', to: from, why: '房间密码不正确' }); return; }
+      const nm = String(m.name || '玩家').slice(0, 10), ch = m.char && CHAR_BUILD[m.char] ? m.char : 'soldier', csk = m.csk || '', lv = m.lv || 1;
+      if (!NET.lobby) {
+        // 对局中支持中途顶替人机加入（1v1 单挑除外）
+        if (!G.brawl || !BW || BW.end || BW.duel) { netSend({ t: 'deny', to: from, why: '对局正在进行中，请等本局结束后再加入' }); return; }
+        const bot = BW.F.find(f => !f.me && !f.remote && !f.zk) || BW.F.find(f => !f.me && !f.remote);
+        if (!bot) { netSend({ t: 'deny', to: from, why: '房间真人已满' }); return; }
+        const p = ensurePeer(from, nm); p.char = ch; p.csk = csk; p.lv = lv;
+        bot.remote = true; bot.netId = from; bot.name = nm; bot.ent.D.n = nm; bot.char = ch; bot.netCsk = csk;
+        if (ROOM.roster && ROOM.roster[bot.i]) ROOM.roster[bot.i] = rmMakeHuman(bot.team, from, 0, nm, ch, csk, lv, 1);
+        const rosterSnap = BW.F.map(f => ({ team: f.team, kind: f.netId !== null ? 'human' : 'bot', pid: f.netId !== null ? f.netId : -1, host: f.me ? 1 : 0, name: f.me ? myName() : f.name, char: f.char, csk: f.netCsk || '', lv: 1 }));
+        netSend({ t: 'pvpGo', to: from, mode: BWO.mode, mapId: PVP.mapId, diff: BWO.diff, own: Object.assign({}, BWO.own), ownK: Object.assign({}, BWO.ownK), num: bwNum(BWO.mode), roster: rosterSnap, duelItems: PVP.duelItems });
+        setTimeout(() => { if (pvpIsHost()) { bwSpawn(bot, false); pvpHostAfterSetup(); } }, 600);
+        notify(nm + ' 中途加入了战局（顶替人机）', '#9fe09f');
+        pubSync();
+        return;
+      }
+      const seat = rmAssignHuman(from, nm, ch, csk, lv);
+      if (!seat) { netSend({ t: 'deny', to: from, why: '房间真人已满' }); return; }
+      const p = ensurePeer(from, nm); p.char = ch; p.csk = csk; p.lv = lv; p.lReady = false;
+      pvpChatSys(nm + ' 加入了房间' + (bwTm(BWO.mode) ? '（' + BW_TEAM[seat.team].n + '）' : ''));
+      pvpRoomBroadcast();
+      return;
+    }
+    case 'rmReady': {
+      if (!NET.lobby || !ROOM.roster) return;
+      const s = ROOM.roster.find(x => x.kind === 'human' && x.pid === from);
+      if (s) { s.ready = m.r ? 1 : 0; pvpRoomBroadcast(); }
+      return;
+    }
+    case 'rmSwap': {
+      if (!NET.lobby) return;
+      pvpHostSwap(from, m.team, m.idx);
+      return;
+    }
+    case 'rmChar': {
+      if (!NET.lobby || !ROOM.roster) return;
+      const s = ROOM.roster.find(x => x.kind === 'human' && x.pid === from);
+      if (s && m.char && CHAR_BUILD[m.char]) { s.char = m.char; s.csk = m.csk || ''; pvpRoomBroadcast(); }
+      return;
+    }
+    case 'rmChat': {
+      const p = NET.peers.get(from); if (!p) return;
+      const text = String(m.text || '').trim().slice(0, 80); if (!text) return;
+      pvpChatAdd(p.name, text, false); netSend({ t: 'rmChat', name: p.name, text });
+      return;
+    }
+    case 'pvpMe': {
+      if (!pvpIsHost()) return;
+      const F = BW.F.find(f => f.netId === from); if (!F || !F.alive) return;
+      F.netIn = { x: m.x, y: m.y, z: m.z, vx: m.vx || 0, vz: m.vz || 0, yaw: m.yaw || 0, pitch: m.pitch || 0, cr: m.cr || 0, air: !!m.air, wp: m.wp || '', wsk: m.wsk || '', rel: m.rel !== undefined ? m.rel : -1, sl: !!m.sl, t: G.t };
+      return;
+    }
+    case 'pvpHit': {
+      if (!pvpIsHost() || BW.end) return;
+      const A = BW.F.find(f => f.netId === from), V = BW.F[m.vi];
+      if (!A || !V || !A.alive || !V.alive || A.team === V.team) return;
+      if (BW.bio && BW.bio.ph !== 'play') return;
+      if (BW.duel && BW.duel.ph !== 'play') return;
+      const dmg = clamp(+m.d || 0, 0, Math.max(250000, V.S.maxHp * 3));
+      const pt = m.p ? new V3(m.p[0], m.p[1], m.p[2]) : V.ent.hbw[1].p.clone();
+      const prevCute = CUTE; if (m.m) CUTE = V.ent;
+      try {
+        asF(A, () => bwDamage(V.ent, dmg, { head: !!m.h, crit: m.c || 0, dot: !!m.dot, wn: String(m.wn || (A.zk ? '利爪' : '步枪')).slice(0, 16), point: pt }));
+      } finally { CUTE = prevCute; }
+      return;
+    }
+    case 'pvpShot': {
+      if (!pvpIsHost()) return;
+      const F = BW.F.find(f => f.netId === from); if (!F) return;
+      const out = Object.assign({}, m, { fi: F.i });
+      delete out.to; delete out.from;
+      pvpRenderShot(out);
+      for (const id of NET.peers.keys()) if (id !== from) netSend(Object.assign({ to: id }, out));
+      return;
+    }
+    case 'pvpFall': {
+      if (!pvpIsHost()) return;
+      const F = BW.F.find(f => f.netId === from);
+      if (F && F.alive) bwFall(F);
+      return;
+    }
+    case 'pvpTh': {
+      if (!pvpIsHost()) return;
+      const F = BW.F.find(f => f.netId === from);
+      if (!F || !F.alive || !TH_W[m.w]) return;
+      F.thW = m.w;
+      asF(F, () => thSpawn(F, m.k || 'nade', new V3(m.p[0], m.p[1], m.p[2]), new V3(m.v[0], m.v[1], m.v[2]), true));
+      for (const id of NET.peers.keys()) if (id !== from) netSend({ t: 'pvpTh', to: id, fi: F.i, k: m.k || 'nade', w: m.w, p: m.p, v: m.v });
+      return;
+    }
+    case 'bioAct': {
+      if (!pvpIsHost() || !BW.bio) return;
+      const F = BW.F.find(f => f.netId === from); if (!F) return;
+      if (m.k === 'pick' && ZKS.includes(m.zk)) {
+        F.nk = m.zk;
+        if (F.zk && F.zk !== 'mom' && F.zk !== m.zk && G.t < (F.P.zRise || 0) + .75 + BIO.pick) bzTurn(F, m.zk, 2);
+      } else if (m.k === 'hero' && F.hro === 1 && F.alive && !F.zk) {
+        heroTurn(F, 0);
+      } else if (m.k === 'claw' && F.zk && F.alive) {
+        F.P.zAt = G.t; F.P.zAd = ZK[F.zk].rate * .92; F.P.zs = -(F.P.zs || 1);
+      } else if (m.k === 'skill' && F.zk && F.alive) {
+        const to = m.to ? new V3(m.to[0], m.to[1], m.to[2]) : null;
+        if (m.yaw !== undefined) F.P.yaw = m.yaw;
+        if (m.pitch !== undefined) F.P.pitch = m.pitch;
+        asF(F, () => bzSkill(F, to || undefined));
+      }
+      return;
+    }
+  }
+}
+
+function pvpClientMsg(m) {
+  switch (m.t) {
+    case 'rmState': {
+      const first = !NET.lobby || NET.kind !== 'pvp';
+      NET.on = true; NET.lobby = true; NET.kind = 'pvp'; NET.connecting = false;
+      NET.hostName = m.hostName || '房主'; if (m.code) NET.code = m.code;
+      NET.pub = !!m.pub; NET.pwd = m.hasPwd ? '***' : '';
+      ROOM.name = m.name || '联机房间';
+      BWO.mode = m.mode; BWO.map[m.mode] = m.map || ''; BWO.diff = m.diff | 0;
+      if (m.num) BWO.num[m.mode] = m.num;
+      if (m.own) Object.assign(BWO.own, m.own);
+      if (m.ownK) Object.assign(BWO.ownK, m.ownK);
+      ROOM.autoFill = !!m.autoFill; ROOM.mode = m.mode; ROOM.cat = BW_MODES[m.mode].c;
+      ROOM.roster = (m.roster || []).map(s => Object.assign({}, s, { empty: s.kind === 'empty', me: s.kind === 'human' && s.pid === NET.id }));
+      const mySeat = ROOM.roster.find(s => s.me);
+      PVP.myReady = !!(mySeat && mySeat.ready);
+      mpMsg('');
+      if ($('rmListScr')) $('rmListScr').classList.add('hide');
+      if ($('mpScr')) $('mpScr').classList.add('hide');
+      if ($('crScr')) $('crScr').classList.add('hide');
+      if (first) { PVP.chat = []; pvpChatAdd('', '已加入 ' + NET.hostName + ' 的房间！你可以点「切换阵营」和房主当队友或对手，点「点击准备」等待开局', true); }
+      ROOM.inRoom = true;
+      lobbyTab('room');
+      rmRender();
+      return;
+    }
+    case 'rmChat': pvpChatAdd(m.name, m.text, !!m.sys); return;
+    case 'rmKick': netLost('你被房主移出了房间'); return;
+    case 'pvpGo': pvpClientStart(m); return;
+    case 'pvpInit': pvpClientApplyInit(m); return;
+    case 'pvpSnap': pvpClientApplySnap(m); return;
+    case 'pvpShot': pvpRenderShot(m); return;
+    case 'pvpTh': { if (pvpIsClient() && m.p && m.v) { const F = BW.F[m.fi]; if (F && !F.me && TH_W[m.w]) { F.thW = m.w; thSpawn(F, m.k || 'nade', new V3(m.p[0], m.p[1], m.p[2]), new V3(m.v[0], m.v[1], m.v[2]), true); } } return; }
+    case 'pvpHurt': pvpClientApplyHurt(m); return;
+    case 'pvpDead': pvpClientApplyDead(m); return;
+    case 'pvpSpawn': pvpClientApplySpawn(m); return;
+    case 'pvpGod': pvpClientApplyGod(m); return;
+    case 'pvpEnd': pvpClientApplyEnd(m); return;
+    case 'bioEv': pvpClientApplyBio(m); return;
+    case 'duEv': pvpClientApplyDuel(m); return;
+  }
+}
+
+// ---------- 四、帧同步（主机 15Hz 广播、客户端 20Hz 上报 & 平滑插值） ----------
+function pvpPackFlags(F) {
+  const zkI = F.zk ? Math.max(0, PVP_ZK.indexOf(F.zk)) : 0;
+  return (F.P.onGround ? 0 : 1) | (F.god ? 2 : 0) | ((F.hro & 3) << 2) | ((zkI & 7) << 4) | (G.t < (F.P.zU || 0) ? 128 : 0) | (F.out ? 256 : 0) | (G.t < (F.P.slU || 0) ? 512 : 0) | (F.alive ? 1024 : 0);
+}
+function pvpNetTick(dt) {
+  if (!BW || !G.brawl) return;
+  PVP.sendT -= dt;
+  if (NET.client) {
+    if (PVP.sendT <= 0) {
+      PVP.sendT = .05; // 20Hz
+      const w = curWeapon();
+      const rel = P.reloadW && G.t < P.reloadUntil ? r2(clamp(1 - (P.reloadUntil - G.t) / Math.max(.05, ((W[P.reloadW.id] && W[P.reloadW.id].reload) || 1.5) * (S.reloadMul || 1)), 0, 1)) : -1;
+      netSend({
+        t: 'pvpMe', to: NET.hostId,
+        x: r2(P.pos.x), y: r2(P.pos.y), z: r2(P.pos.z),
+        vx: r2(P.vel.x), vz: r2(P.vel.z),
+        yaw: r2(P.yaw), pitch: r2(P.pitch), cr: r2(P.cr || 0),
+        air: P.onGround ? 0 : 1,
+        wp: w ? w.id : '', wsk: w && typeof wskOf === 'function' ? (wskOf(w) || '') : '',
+        rel, sl: G.t < (P.slU || 0) ? 1 : 0,
+      });
+    }
+    return;
+  }
+  // Host: 15Hz 广播全员权威状态
+  if (PVP.sendT <= 0) {
+    PVP.sendT = .066;
+    const arr = [];
+    for (const F of BW.F) {
+      let wp = '', wsk = '';
+      if (F.me) { const w = curWeapon(); wp = w ? w.id : ''; wsk = w && typeof wskOf === 'function' ? (wskOf(w) || '') : ''; }
+      else if (F.remote) { wp = F.netWp || ''; wsk = F.netWsk || ''; }
+      else { const w = curWeaponOf(F); wp = w ? w.id : ''; wsk = ''; }
+      arr.push([
+        F.i, r2(F.P.pos.x), r2(F.P.pos.y), r2(F.P.pos.z), r2(F.P.yaw), r2(F.P.pitch), r2(F.cr || 0),
+        Math.round(F.P.hp), Math.round(F.S.maxHp || 100), Math.round(F.P.shield || 0),
+        wp, wsk, F.k | 0, F.d | 0, F.a | 0, Math.round(F.dmg || 0), Math.round(F.pt || 0), F.team | 0, pvpPackFlags(F)
+      ]);
+    }
+    netSend({
+      t: 'pvpSnap',
+      tm: r2(BW.time),
+      sc: [BW.score[0] | 0, BW.score[1] | 0],
+      bio: BW.bio ? [BW.bio.r, BW.bio.ph, BW.bio.wins[0], BW.bio.wins[1], BW.bio.evo || 0] : null,
+      du: BW.duel ? [BW.duel.r, BW.duel.ph, r2(Math.max(0, BW.duel.until - G.t))] : null,
+      f: arr,
+    });
+  }
+}
+
+// 房主帧内更新远程真人（不跑人机 AI，直接套用远程输入 + 被动回血 + 骨骼动作）
+function pvpHostRemoteStep(F, dt) {
+  const q = F.P, inp = F.netIn, k = Math.min(1, dt * 18);
+  if (inp) {
+    const dist = Math.hypot(inp.x - q.pos.x, inp.z - q.pos.z);
+    if (dist > 14) q.pos.set(inp.x, inp.y, inp.z);
+    else { q.pos.x = lerp(q.pos.x, inp.x, k); q.pos.y = lerp(q.pos.y, inp.y, k); q.pos.z = lerp(q.pos.z, inp.z, k); }
+    q.vel.set(inp.vx, 0, inp.vz);
+    q.yaw = q.yaw + angDiff(q.yaw, inp.yaw) * k;
+    q.pitch = lerp(q.pitch, inp.pitch, k);
+    F.cr = q.cr = lerp(F.cr || 0, inp.cr, k);
+    q.onGround = !inp.air;
+    if (inp.wp) F.netWp = inp.wp;
+    if (inp.wsk !== undefined) F.netWsk = inp.wsk;
+    q.slU = inp.sl ? G.t + .12 : 0;
+  }
+  // 乱斗脱战回血 / 僵尸站稳回血（保持和本地房主一致）
+  if (!G.sport && !F.zk && F.hro !== 2 && G.t - (q.lastHurt || -99) > 4 && q.hp < F.S.maxHp) {
+    q.hp = Math.min(F.S.maxHp, q.hp + F.S.maxHp * .05 * dt);
+  }
+  if (F.zk && F.alive && bzRest(q)) q.hp = Math.min(F.S.maxHp, q.hp + (F.S.regen || 0) * dt);
+  if (q.shield > 0 && G.t > (q.shieldUntil || 0)) q.shield = 0;
+  bwSync(F);
+  if (F.zk) bzAnim(F, dt); else bwAnim(F, dt);
+}
+
+// 客户端应用 15Hz 快照
+function pvpClientApplySnap(m) {
+  if (!pvpIsClient()) return;
+  BW.time = m.tm;
+  if (m.sc) { BW.score[0] = m.sc[0]; BW.score[1] = m.sc[1]; }
+  if (BW.bio && m.bio) { BW.bio.r = m.bio[0]; BW.bio.ph = m.bio[1]; BW.bio.wins[0] = m.bio[2]; BW.bio.wins[1] = m.bio[3]; BW.bio.evo = m.bio[4]; }
+  if (BW.duel && m.du) { BW.duel.r = m.du[0]; BW.duel.ph = m.du[1]; BW.duel.until = G.t + m.du[2]; }
+  let teamDirty = false;
+  for (const row of m.f || []) {
+    const [fi, x, y, z, yaw, pitch, cr, hp, max, sh, wp, wsk, k, d, a, dmg, pt, team, flags] = row;
+    const F = BW.F[fi]; if (!F) continue;
+    const air = !!(flags & 1), god = !!(flags & 2), hro = (flags >> 2) & 3, zk = PVP_ZK[(flags >> 4) & 7] || null, zU = !!(flags & 128), out = !!(flags & 256), sl = !!(flags & 512), alive = !!(flags & 1024);
+    F.k = k; F.d = d; F.a = a; F.dmg = dmg; F.pt = pt; F.out = out;
+    if (F.team !== team) { F.team = team; teamDirty = true; }
+    if (god !== !!F.god) bwSetGod(F, god);
+    // 生化状态兜底纠偏（万一丢事件）
+    if (BW.bio) {
+      if (zk && F.zk !== zk) bzTurn(F, zk, F.zk ? 2 : 0);
+      else if (!zk && F.zk) bzHuman(F);
+      if (hro === 2 && F.hro !== 2 && !F.zk && alive) heroTurn(F, 0);
+      else if (hro === 1 && F.hro === 0 && !F.zk) { F.hro = F.P.hro = 1; if (F.me) asF(BW.me, () => { updateHotbar(); AU.zs('heroUp'); }); }
+      else if (hro === 0 && F.hro === 1) F.hro = F.P.hro = 0;
+    }
+    F.S.maxHp = max; F.ent.max = max; F.ent.hp = hp;
+    if (F.me) {
+      P.hp = hp; P.shield = sh;
+      if (alive && P.dead) { P.dead = false; F.alive = F.ent.alive = true; hideDeath(); }
+      else if (!alive && !P.dead) { P.dead = true; F.alive = F.ent.alive = false; }
+      continue;
+    }
+    F.P.hp = hp; F.P.shield = sh; F.P.onGround = !air; F.P.zU = zU ? G.t + .2 : 0; F.P.slU = sl ? G.t + .15 : 0;
+    if (wp) F.netWp = wp;
+    if (wsk !== undefined) F.netWsk = wsk;
+    if (alive && !F.alive) { F.alive = F.ent.alive = true; F.P.dead = false; F.ent.mesh.visible = true; }
+    else if (!alive && F.alive) { F.alive = F.ent.alive = false; F.P.dead = true; F.deadT = 0; }
+    F.netTgt = { x, y, z, yaw, pitch, cr };
+  }
+  if (teamDirty) { bwFoes(); G.enemies = BW.me.foes; }
+}
+
+// 客户端每帧替代 brawlUpdate：自己跑本地操作，其余全部由房主快照平滑驱动
+function pvpClientUpdate(dt) {
+  const me = BW.me; bwSync(me);
+  if (G.t < me.ent.slowUntil) P.status.slow = me.ent.slowUntil;
+  me.P.ammo = 99999;
+  // 本地视野判定（供头顶名字显示 & 小地图敌方可见）
+  if (me.alive && G.t > me.think) {
+    me.think = G.t + .15;
+    for (const e of me.foes) if (e.alive) {
+      const d = e.pos.distanceTo(P.pos);
+      const v = (bLOS(G.camera.position, e.hbw[1].p) || bLOS(G.camera.position, e.hbw[2].p));
+      e.F.visMe = v;
+      if (v && d < (BW.snipe ? 118 : 70)) { e.F.seenBy = e.F.seenBy || []; e.F.seenBy[me.team] = G.t; }
+    }
+  }
+  // 狙击战掉下楼上报房主
+  if (BM.void && me.alive && P.pos.y < BM.y + BM.ry - 22 && G.t > (PVP.fallT || 0)) {
+    PVP.fallT = G.t + 1.5; netSend({ t: 'pvpFall', to: NET.hostId });
+  }
+  // 人物防重叠推开
+  if (me.alive) for (const o of BW.F) if (o !== me && o.alive) {
+    const dx = P.pos.x - o.P.pos.x, dz = P.pos.z - o.P.pos.z, d = Math.hypot(dx, dz);
+    if (d < .9 && d > 1e-3 && Math.abs(P.pos.y - o.P.pos.y) < 1.6) { P.pos.x += dx * (.9 - d) / d; P.pos.z += dz * (.9 - d) / d; BH = pTall(); bCollide(P.pos, .45); BH = BH0; }
+  }
+  // 平滑插值所有非本地参战者
+  const k = Math.min(1, dt * 16), invDt = 1 / Math.max(dt, 1e-3);
+  for (const F of BW.F) {
+    if (F.me) continue;
+    const q = F.P, tg = F.netTgt;
+    if (tg && F.alive) {
+      const ox = q.pos.x, oz = q.pos.z;
+      const dist = Math.hypot(tg.x - ox, tg.z - oz);
+      if (dist > 14) q.pos.set(tg.x, tg.y, tg.z);
+      else { q.pos.x = lerp(ox, tg.x, k); q.pos.y = lerp(q.pos.y, tg.y, k); q.pos.z = lerp(oz, tg.z, k); }
+      q.vel.set(clamp((q.pos.x - ox) * invDt, -20, 20), 0, clamp((q.pos.z - oz) * invDt, -20, 20));
+      q.yaw = q.yaw + angDiff(q.yaw, tg.yaw) * k;
+      q.pitch = lerp(q.pitch, tg.pitch, k);
+      F.cr = q.cr = lerp(F.cr || 0, tg.cr, k);
+    }
+    bwSync(F);
+    if (F.zk) bzAnim(F, dt); else bwAnim(F, dt);
+  }
+  thUpdate(dt);
+  if (BW.bio) {
+    if (BW.me.zk && BW.me.alive) asF(BW.me, () => bzTick(BW.me, dt));
+    bzSpores(dt); bzClouds(dt); bzFxUpdate(dt);
+    BW.bio.hudT -= dt; if (BW.bio.hudT <= 0) { BW.bio.hudT = .1; bioHud(); }
+  }
+  if (BW.duel) duHud();
+  BW.hudT -= dt; if (BW.hudT <= 0) { BW.hudT = .2; bwHud(); }
+}
+
+// ---------- 五、战斗、击杀、复活、生化、单挑事件同步 ----------
+function pvpClientHit(V, dmg, o) {
+  if (!V || !V.alive || V.team === BW.me.team) return;
+  if (BW.bio && BW.bio.ph !== 'play') return;
+  if (BW.duel && BW.duel.ph !== 'play') return;
+  // 本地立即给反馈，手感零延迟
+  const pt = o.point || _v1.set(V.ent.pos.x, V.ent.pos.y + V.ent.h, V.ent.pos.z);
+  dmgNum(pt, dmg, o.crit ? critKind(o.crit) : o.dot ? 'dot' : '', o.head);
+  V.ent.flash = .1;
+  netSend({
+    t: 'pvpHit', to: NET.hostId, vi: V.i,
+    d: Math.round(dmg * 10) / 10,
+    h: o.head ? 1 : 0, c: o.crit === true ? 1 : (o.crit | 0),
+    m: CUTE === V.ent ? 1 : 0, dot: o.dot ? 1 : 0,
+    wn: o.wn || (BW.me.zk ? '利爪' : (curWeapon() || { name: '武器' }).name),
+    p: [r2(pt.x), r2(pt.y), r2(pt.z)],
+  });
+}
+function pvpHostBroadcastHurt(V, appliedDmg, fr, o) {
+  if (!pvpIsHost() || !V || !V.remote) return;
+  netSend({
+    t: 'pvpHurt', to: V.netId,
+    hp: Math.max(0, Math.round(V.P.hp)), sh: Math.max(0, Math.round(V.P.shield || 0)),
+    d: Math.round(appliedDmg * 10) / 10,
+    f: fr ? [r2(fr.x), r2(fr.z)] : 0,
+    m: o && o.melee ? 1 : 0, zc: o && o.zc ? 1 : 0,
+    kb: V.ent.kb ? [r2(V.ent.kb.x), r2(V.ent.kb.z)] : 0,
+  });
+  if (V.ent.kb) V.ent.kb.set(0, 0, 0);
+}
+function pvpClientApplyHurt(m) {
+  if (!pvpIsClient() || P.dead) return;
+  P.hp = m.hp; P.shield = m.sh || 0; P.lastHurt = G.t;
+  if (m.f) showHitDir(m.f[0], m.f[1], Math.min(1, m.d / (S.maxHp * .15)));
+  if (m.d > 0) {
+    hfHurt(m.f ? { x: m.f[0], z: m.f[1] } : null, m.d / (S.maxHp * .12), m.zc ? 2 : m.m ? 1 : 0);
+    flashHurt(P.zk ? Math.min(0, m.d / (S.maxHp * .1) - .42) : Math.min(1, m.d / (S.maxHp * .12)));
+    if (G.t > (BW.grT || 0)) { BW.grT = G.t + (P.zk ? 1.6 : .45); AU.play('hurt', Math.min(1, m.d / (S.maxHp * .2))); }
+  }
+  if (m.kb && (m.kb[0] || m.kb[1])) { P.vel.x += m.kb[0] * .35; P.vel.z += m.kb[1] * .35; }
+}
+function pvpHostBroadcastKill(V, A, extra) {
+  if (!pvpIsHost()) return;
+  netSend(Object.assign({
+    t: 'pvpDead', vi: V.i, ai: A ? A.i : V.i,
+    wn: V.lastW || '武器', h: V.lastH ? 1 : 0, mel: V.lastM ? 1 : 0,
+    fell: V.fell ? 1 : 0, score: [BW.score[0], BW.score[1]],
+  }, extra || {}));
+}
+function pvpClientApplyDead(m) {
+  if (!pvpIsClient()) return;
+  const V = BW.F[m.vi], A = BW.F[m.ai] || V; if (!V) return;
+  if (m.score) { BW.score[0] = m.score[0]; BW.score[1] = m.score[1]; }
+  V.alive = V.ent.alive = false; V.P.dead = true; V.deadT = 0; V.P.hp = 0;
+  if (m.cut) V.out = 1;
+  spawnBurst(V.P.pos.x, V.P.pos.y + 1, V.P.pos.z, bwCol(V), 14, 5, .7);
+  if (V.me) AU.play('die');
+  const nm = F => `<b style="color:${F.me ? '#ffe27a' : bwCol(F)}">${F.god ? '★' : ''}${F.me ? '你' : esc(F.name)}</b>`;
+  const d = document.createElement('div');
+  if (BW.bio) {
+    d.innerHTML = nm(A) + `<span>${m.hum ? (m.hro ? '打倒了英雄' : '感染了') : esc(m.wn) + (m.cut ? ' 终结' : m.mel ? ' 刀倒' : '')}</span>` + (m.hum ? `<b style="color:${V.me ? '#ffe27a' : '#7ac0ff'}">${V.me ? '你' : esc(V.name)}</b>` : nm(V));
+  } else {
+    d.innerHTML = A === V ? nm(V) + `<span>${esc(m.wn)}</span>` : nm(A) + `<span>${esc(m.wn)}</span>` + nm(V);
+  }
+  if (A.me || V.me) d.className = 'mine';
+  const box = $('bwFeed'); box.appendChild(d); while (box.children.length > 5) box.removeChild(box.firstChild); setTimeout(() => d.remove(), 6000);
+  if (V.me) {
+    kfReset(); P.dead = true; P.hp = 0;
+    if (BW.bio) {
+      $('deathScr').querySelector('h1').textContent = m.hum ? '你被感染了' : m.cut ? '你被终结了' : '你倒下了';
+      $('deathTxt').innerHTML = m.hum ? `被 ${nm(A)} 感染了<br>马上变成僵尸，按 1~4 选形态` : m.cut ? `被 ${nm(A)} 用「${esc(m.wn)}」终结<br>这一回合不能复活` : `被 ${nm(A)} 用「${esc(m.wn)}」打倒<br>稍后重新爬出 · 按 1~4 选形态`;
+    } else {
+      if (BW.snipe) $('deathScr').querySelector('h1').textContent = m.fell ? '你掉下去了' : '你倒下了';
+      else $('deathScr').querySelector('h1').textContent = '你倒下了';
+      $('deathTxt').innerHTML = `${A === V ? '你倒下了' : m.fell ? '被 ' + nm(A) + ' 打下楼了' : `被 ${nm(A)} 用「${esc(m.wn)}」击倒`}<br>${BW.duel ? '比分 ' + BW.score[0] + ' : ' + BW.score[1] : '3 秒后复活'}`;
+    }
+    $('deathScr').classList.remove('hide');
+  }
+  if (A.me && A !== V) {
+    kfKill({ who: `<b style="color:${bwCol(V)};display:inline;font-size:inherit;letter-spacing:0">${esc(V.name)}</b>`, head: !!m.h, mel: !!m.mel, th: m.wn, inf: !!m.hum, cut: !!m.mel, fin: !!m.cut });
+    const s = $('bwKo'); s.innerHTML = kfOn() ? '' : `${m.hum ? '感染' : '击倒'} <b style="color:${bwCol(V)}">${esc(V.name)}</b>`; s.style.opacity = 1; clearTimeout(BW.koT); BW.koT = setTimeout(() => s.style.opacity = 0, 1600);
+    hfPunch(0, 0, 0, 0, 0, -.9); if (performance.now() - _hmT > 60) hitMarker(false, 0, 2);
+  }
+}
+function pvpHostBroadcastSpawn(F, first) {
+  if (!pvpIsHost() || !F) return;
+  netSend({ t: 'pvpSpawn', fi: F.i, x: r2(F.P.pos.x), y: r2(F.P.pos.y), z: r2(F.P.pos.z), yaw: r2(F.P.yaw), hp: Math.round(F.P.hp), max: Math.round(F.S.maxHp), team: F.team, first: first ? 1 : 0 });
+}
+function pvpClientApplySpawn(m) {
+  if (!pvpIsClient()) return;
+  const F = BW.F[m.fi]; if (!F) return;
+  F.team = m.team; F.alive = F.ent.alive = true; F.P.dead = false; F.P.hp = m.hp; F.S.maxHp = m.max; F.ent.hp = m.hp; F.ent.max = m.max;
+  if (F.me) {
+    kfReset(); P.pos.set(m.x, m.y, m.z); P.vel.set(0, 0, 0); P.yaw = m.yaw; P.pitch = 0; P.dead = false; P.crOn = false; P.cr = 0; P.status = { burn: 0, poison: 0, slow: 0, stamPot: 0 };
+    if (!m.first || !P.weapons.length) bwArm(BW.me);
+    resetCds(P); calcStats(); calcStats(); for (const w of P.weapons) w.mag = magCap(W[w.id]);
+    P.hp = m.hp || S.maxHp; P.stam = S.stamMax; P.invuln = G.t + 2;
+    clearHitDir(); hideDeath(); selectSlot(G.sport === 2 ? 3 : 1, true); refreshVM(true); updateHotbar();
+  } else {
+    F.P.pos.set(m.x, m.y, m.z); F.P.yaw = m.yaw; F.netTgt = { x: m.x, y: m.y, z: m.z, yaw: m.yaw, pitch: 0, cr: 0 };
+    F.ent.mesh.visible = true; F.ent.mesh.position.set(m.x, m.y, m.z); F.ent.mesh.rotation.set(0, m.yaw + Math.PI, 0); bwTint(F);
+  }
+}
+function pvpHostBroadcastGod(F, on) {
+  if (!pvpIsHost()) return;
+  netSend({ t: 'pvpGod', fi: F.i, on: on ? 1 : 0 });
+}
+function pvpClientApplyGod(m) {
+  if (!pvpIsClient()) return;
+  const F = BW.F[m.fi]; if (!F) return;
+  if (!!F.god !== !!m.on) bwSetGod(F, !!m.on);
+}
+function pvpBroadcastShot(ox, oy, oz, ex, ey, ez, col, cat, sw, sd, hv) {
+  if (!pvpOn()) return;
+  if (G.t < PVP.shotT && !sw) return;
+  PVP.shotT = G.t + .07;
+  const msg = { t: 'pvpShot', fi: BW.me.i, o: [r2(ox), r2(oy), r2(oz)], e: [r2(ex), r2(ey), r2(ez)], c: col || '#ffe9a0', k: cat || 'rifle', sw: sw ? 1 : 0, sd: sd || 1, hv: hv ? 1 : 0 };
+  if (NET.client) { msg.to = NET.hostId; netSend(msg); } else netSend(msg);
+}
+function pvpRenderShot(m) {
+  if (!BW || !G.brawl) return;
+  const F = BW.F[m.fi]; if (!F || F.me) return;
+  if (m.sw) { F.swT = G.t; F.swD = .34; F.swS = m.sd || 1; F.swH = m.hv || 0; return; }
+  F.kT = G.t;
+  if (m.o && m.e) tracer(new V3(m.o[0], m.o[1], m.o[2]), new V3(m.e[0], m.e[1], m.e[2]), m.c || '#ffe9a0', .022, .055);
+  const d = F.P.pos.distanceTo(G.camera.position);
+  if (d < 70) { const ok = AU.k; AU.k = Math.pow(clamp(1 - d / 70, 0, 1), 1.5) * .45; try { AU.play('shot', m.k || 'rifle'); } finally { AU.k = ok; } }
+}
+
+// 生化 & 单挑事件广播与接收
+function pvpHostBio(k, d) { if (pvpIsHost()) netSend(Object.assign({ t: 'bioEv', k }, d || {})); }
+function pvpClientApplyBio(m) {
+  if (!pvpIsClient() || !BW.bio) return;
+  const B = BW.bio;
+  if (m.k === 'round') {
+    kfRound(); clnClear(); B.r = m.r; B.ph = 'prep'; BW.time = m.time || BIO.prep; B.sp.forEach(s => G.scene.remove(s.m)); B.sp.length = 0; for (const c of B.cloud) c.until = 0;
+    for (const F of BW.F) bzHuman(F);
+    bwFoes(); G.enemies = BW.me.foes;
+    bioSay('第 ' + B.r + ' 回合', BIO.prep + ' 秒后有人变异，先找个地方守'); $('bwFeed').innerHTML = '';
+  } else if (m.k === 'out') {
+    B.ph = 'play'; BW.time = m.time || BIO.time; B.evo = 0;
+    for (const [fi, zk] of m.z || []) { const F = BW.F[fi]; if (F) bzTurn(F, zk, 0); }
+    AU.zs('alarm'); kfSay('out');
+    const M = BW.F[m.mom];
+    if (M && M.me) bioSay('你是生化母体！', '左键抓人 · 右键开护盾冲上去');
+    else if (BW.me.zk) bioSay('你变异了！', '跟着母体 ' + (M ? M.name : '') + ' 把人都抓光');
+    else bioSay('变异爆发！', '母体是 ' + (M ? M.name : '') + ' · 撑过 ' + BIO.time + ' 秒');
+  } else if (m.k === 'turn') {
+    const F = BW.F[m.fi]; if (!F) return;
+    if (m.p) F.P.pos.set(m.p[0], m.p[1], m.p[2]);
+    if (m.yaw !== undefined) F.P.yaw = m.yaw;
+    if (F.me && m.p) { P.pos.set(m.p[0], m.p[1], m.p[2]); P.yaw = m.yaw || P.yaw; }
+    bzTurn(F, m.zk, m.how | 0);
+  } else if (m.k === 'hero') {
+    const F = BW.F[m.fi]; if (F && F.hro !== 2) heroTurn(F, m.how | 0);
+  } else if (m.k === 'over') {
+    B.ph = 'over'; B.wins = m.wins || B.wins; BW.time = m.time || BIO.rest; $('deathScr').classList.add('hide');
+    AU.zs(m.z ? 'roar' : 'win'); kfSay(m.z ? 'lose' : 'win');
+    bioSay(m.z ? '僵尸赢了这一回合' : '人类守住了！', m.sub || '');
+  } else if (m.k === 'spore' && m.p && m.v) {
+    const F = BW.F[m.fi] || BW.F[0];
+    const p = new V3(m.p[0], m.p[1], m.p[2]), v = new V3(m.v[0], m.v[1], m.v[2]);
+    const g = new THREE.Group(), a = new THREE.Mesh(GEO.oct, hdrMat('#a8ff3a', 1.7)), b = new THREE.Mesh(BZG.ico, BZG.goo); a.scale.setScalar(.2); b.scale.setScalar(.34); g.add(a, b); g.position.copy(p); G.scene.add(g);
+    B.sp.push({ m: g, p, v, own: F, t: 0, netVis: 1 }); AU.zs('spit');
+  }
+}
+function pvpHostDuel(k, d) { if (pvpIsHost()) netSend(Object.assign({ t: 'duEv', k }, d || {})); }
+function pvpClientApplyDuel(m) {
+  if (!pvpIsClient() || !BW.duel) return;
+  const D = BW.duel;
+  if (m.k === 'round') {
+    D.r = m.r; D.ph = 'prep'; D.until = G.t + (m.prep || DUEL.prep); BW.time = m.time || DUEL.time;
+    kfRound(); $('bwFeed').innerHTML = ''; P.stunU = D.until; P.invuln = D.until + .3;
+  } else if (m.k === 'play') {
+    D.ph = 'play'; D.go = G.t;
+  } else if (m.k === 'over') {
+    D.ph = 'over'; D.until = G.t + (m.gap || DUEL.gap);
+    if (m.score) { BW.score[0] = m.score[0]; BW.score[1] = m.score[1]; }
+    const W2 = BW.F[m.wi]; if (W2) D.log.push({ w: W2, t: m.t || 0, hp: m.hp || 1, late: !!m.late });
+    banner(W2 && W2.me ? '第 ' + D.r + ' 局赢了' : '第 ' + D.r + ' 局输了', '比分 ' + BW.score[0] + ' : ' + BW.score[1]);
+  }
+}
+function pvpHostBroadcastEnd() {
+  if (!pvpIsHost()) return;
+  netSend({
+    t: 'pvpEnd',
+    score: [BW.score[0], BW.score[1]],
+    wins: BW.bio ? BW.bio.wins.slice() : null,
+    stats: BW.F.map(F => [F.i, F.k | 0, F.d | 0, F.a | 0, Math.round(F.dmg || 0), Math.round(F.pt || 0), F.gk | 0, r2(F.gd || 0), r2(F.godT || 0), F.inf | 0, F.cu | 0, F.sv | 0]),
+  });
+}
+function pvpClientApplyEnd(m) {
+  if (!pvpIsClient()) return;
+  if (m.score) { BW.score[0] = m.score[0]; BW.score[1] = m.score[1]; }
+  if (BW.bio && m.wins) BW.bio.wins = m.wins;
+  for (const row of m.stats || []) {
+    const F = BW.F[row[0]]; if (!F) continue;
+    [, F.k, F.d, F.a, F.dmg, F.pt, F.gk, F.gd, F.godT, F.inf, F.cu, F.sv] = row;
+  }
+  bwEnd();
+}
+function pvpReturnToRoom() {
+  if (!NET.on || NET.kind !== 'pvp') return false;
+  NET.lobby = true; NET.ready = false;
+  if (NET.host && ROOM.roster) {
+    for (const s of ROOM.roster) if (s.kind === 'human' && !s.host) s.ready = 0;
+    pvpRoomBroadcast();
+  }
+  if (NET.client) PVP.myReady = false;
+  ROOM.stay = true;
+  return true;
+}
 // ---------- 新游戏 ----------
 function freeScene(sc) { // 上一局的场景不要了：把占的显存还回去（以前不还，每重开一局多占几十兆）。公用的形状放掉也没事，下次画到会自动重新传
   if (!sc) return; const L = []; sc.traverse(o => L.push(o));
@@ -37941,7 +39267,7 @@ function loop() {
 function loopRun(dt) {
   G.t += dt; accTick(dt);
   dayUpdate(dt); playerUpdate(dt); combatUpdate(dt);
-  if (NET.client) clientEnemiesUpdate(dt); else { if (!G.brawl) netSpawner(dt); enemiesUpdate(dt); if (G.chal) chUpdate(dt); }
+  if (NET.client && !G.brawl) clientEnemiesUpdate(dt); else { if (!G.brawl) netSpawner(dt); enemiesUpdate(dt); if (G.chal) chUpdate(dt); }
   worldAnim(dt); netTick(dt);
   _iT -= dt; if (_iT <= 0) { _iT = .1; _inter = findInteract(); const h = interactPrompt(_inter); if ($('prompt')._h !== h) { $('prompt')._h = h; $('prompt').innerHTML = h; } }
   vmUpdate(dt); drawDawn(); animSkins(G.t); hudUpdate(dt); // 光束要等枪摆好了再画，不然跟枪口差一帧
@@ -37996,7 +39322,7 @@ function boot() {
   refreshContinue();
   $('labBtn').onclick = labGo; $('rangeBtn').onclick = () => { if (NET.on) return; G.slot = 0; G.nextBig = false; G.afterStart = setupRange; G.startRun(null); };
   $('rangeBody').addEventListener('input', e => { const t = e.target; if (!t.dataset.ri) return; const n = Math.max(0, Math.min(999, parseInt(t.value) || 0)); if (n) P.items[t.dataset.ri] = n; else delete P.items[t.dataset.ri]; calcStats(); P.hp = S.maxHp; const el = $('rStats'); if (el) el.innerHTML = rangeStatsHtml(); });
-  bwBind(); chBind();
+  bwBind(); chBind(); if (typeof rmListBind === 'function') rmListBind();
   $('logBtn1').onclick = () => openLog(false); $('logBtn2').onclick = () => openLog(true);
   // 更新后第一次打开游戏，自动弹出更新日志
   try { if (localStorage.getItem('gdl_seen_ver') !== GAME_VER) setTimeout(() => { if (!G.running) openLog(false); }, 400); } catch (e) { }
@@ -38036,12 +39362,15 @@ function boot() {
     const i = +$('mpSlot').value, sv = i ? readSlot(i) : null;
     if (!i) { mpMsg('5 个存档位都被单人存档占了：先在「开始游戏」里删掉一个'); return; }
     if (sv && !sv.big) { mpMsg('单人存档不能拿来联机，换一个联机存档或空位'); return; }
-    G.slot = i; useCode ? hostRoom(sv) : hostGame(sv);
+    const opts = { kind: 'island', pub: $('mpPub') ? $('mpPub').checked : true, pwd: $('mpPwd') ? $('mpPwd').value.trim().slice(0, 12) : '' };
+    G.slot = i; useCode ? hostRoom(sv, opts) : hostGame(sv, opts);
   };
   $('mpHostCode').onclick = () => mpHost(true);
   $('mpHostIp').onclick = () => mpHost(false);
   $('mpJoin').onclick = () => joinGame();
   $('mpIp').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') joinGame(); });
+  if ($('mpPwd')) $('mpPwd').addEventListener('keydown', e => e.stopPropagation());
+  if ($('mpJoinPwd')) $('mpJoinPwd').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') joinGame(); });
   $('mpName').addEventListener('keydown', e => e.stopPropagation());
   try { const ip = localStorage.getItem('gdl_ip'), nm = localStorage.getItem('gdl_name'); if (ip) $('mpIp').value = ip; if (nm) $('mpName').value = nm; } catch (e) { }
 
