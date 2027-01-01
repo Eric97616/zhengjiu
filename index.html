@@ -36535,42 +36535,103 @@ const _swPos = new V3(), _swVel = new V3();
 function netSend(o) { if (NET.tx) { NET.tx(o); return; } if (NET.ws && NET.ws.readyState === 1) NET.ws.send(JSON.stringify(o)); }
 function netEv(t, d) { if (NET.on && NET.ready) netSend(Object.assign({ t }, d || {})); }
 function myName() { const n = ($('mpName') && $('mpName').value.trim()) || '玩家'; return n.slice(0, 10); }
+function myCharSkin(ch) { const id = ch || curChar(); return typeof skNow === 'function' ? (skNow(id, 1) || '') : ''; }
+function myPeerWeapon() {
+  let w = curWeapon();
+  if (!w && P.weapons && P.weapons.length) {
+    for (const s of ['primary', 'secondary', 'melee']) {
+      const i = P.slots && P.slots[s];
+      if (i >= 0 && P.weapons[i] && W[P.weapons[i].id]) { w = W[P.weapons[i].id]; break; }
+    }
+    if (!w && W[P.weapons[0].id]) w = W[P.weapons[0].id];
+  }
+  return w || W.deagle || W.sword;
+}
+function myAppearance() {
+  const ch = curChar(), w = myPeerWeapon();
+  const rel = P.reloadW && G.t < P.reloadUntil ? r2(clamp(1 - (P.reloadUntil - G.t) / Math.max(.05, ((W[P.reloadW.id] && W[P.reloadW.id].reload) || 1.5) * (S.reloadMul || 1)), 0, 1)) : -1;
+  return { char: ch, csk: myCharSkin(ch), wp: w ? w.id : 'deagle', wsk: w && typeof wskOf === 'function' ? (wskOf(w) || '') : '', pitch: r2(P.pitch || 0), cr: r2(P.cr || 0), air: P.onGround ? 0 : 1, rel };
+}
 function r2(v) { return Math.round(v * 100) / 100; }
 function enemyByNid(n) { return G.enemies.find(e => e.nid === n); }
-// 其他玩家的模型
-const PEER_COLS = ['#3a7bd5', '#d5533a', '#3ad57b', '#c63ad5', '#d5b83a'];
+// 其他玩家的模型：用游戏本体真实的 3D 角色骨架 + 皮肤 + 手持武器（rigMake / rigArm / rigPose）
+const _peerPS = { dt: .016, vx: 0, vz: 0, walk: 0, air: 0, pitch: 0, low: .2, crouch: 0, kick: 0, rel: -1, sw: -1, side: 1, hv: 0, flinch: 0, fr: 1, dead: -1, dx: 0, dz: -1, stun: 0, stT: 0, slide: 0, cast: -1, tws: 0, lb: 0, out: 0, now: 0 };
 function nameSprite(txt) {
-  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const c = cv.getContext('2d');
-  c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(0, 8, 256, 48); c.font = 'bold 34px sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, 128, 33);
+  const cv = document.createElement('canvas'); cv.width = 320; cv.height = 64; const c = cv.getContext('2d');
+  c.font = 'bold 30px sans-serif'; const tw = Math.min(284, Math.max(96, c.measureText(txt).width + 34)), x0 = (320 - tw) / 2;
+  c.fillStyle = 'rgba(0,0,0,.52)'; c.fillRect(x0, 10, tw, 44);
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, 160, 33, 270);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false })); s.scale.set(2.4, .6, 1); s.position.y = 2.75; return s;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false })); s.scale.set(1.9, .38, 1); s.position.y = 2.3; return s;
+}
+function disposePeerTag(p) {
+  if (!p.tag) return;
+  if (p.tag.parent) p.tag.parent.remove(p.tag);
+  if (p.tag.material) { if (p.tag.material.map) p.tag.material.map.dispose(); p.tag.material.dispose(); }
+  p.tag = null; p.tagName = '';
+}
+function disposePeerAvatar(p) {
+  disposePeerTag(p);
+  if (p.av && p.av.parent) p.av.parent.remove(p.av);
+  if (p.rig) {
+    if (p.rig.mat && p.rig.mat.dispose) p.rig.mat.dispose();
+    if (p.rig.gm && p.rig.gm.dispose) p.rig.gm.dispose();
+  }
+  p.av = null; p.rig = null; p.avChar = ''; p.avCsk = ''; p.avWp = ''; p.avWsk = '';
 }
 function ensurePeer(id, name) {
   let p = NET.peers.get(id);
-  if (!p) { p = { id, name: name || '玩家', pos: new V3(), vel: new V3(), disp: new V3(), yaw: 0, dead: false, hp: 100, max: 100, has: false, av: null, tagName: '', anim: 0 }; NET.peers.set(id, p); }
+  if (!p) { p = { id, name: name || '玩家', pos: new V3(), vel: new V3(), disp: new V3(), yaw: 0, dispYaw: undefined, pitch: 0, dispPitch: 0, cr: 0, dispCr: 0, air: false, rel: -1, dead: false, deadT: -1, hp: 100, max: 100, has: false, char: 'soldier', csk: '', wp: 'deagle', wsk: '', av: null, rig: null, avChar: '', avCsk: '', avWp: '', avWsk: '', tag: null, tagName: '', anim: 0, lvx: 0, lvz: 0 }; NET.peers.set(id, p); }
   if (name) p.name = name;
   return p;
 }
 function peerAvatar(p) {
   if (!G.scene) return;
-  if (p.av && p.av.parent === G.scene) { if (p.tagName !== p.name + (p.dead ? '（倒下）' : '')) { p.av.remove(p.tag); p.tagName = p.name + (p.dead ? '（倒下）' : ''); p.tag = nameSprite(p.tagName); p.av.add(p.tag); } return; }
-  const r = humanoid({ skin: '#f0c8a0', cloth: PEER_COLS[p.id % PEER_COLS.length], hair: '#2a2420' });
-  p.av = r.g; p.avP = r.P; p.tagName = p.name; p.tag = nameSprite(p.name); p.av.add(p.tag);
-  // 手里拿把枪
-  const gun = new THREE.Group(); B(gun, lam('#2a2e36'), .1, .14, .7, 0, 0, .25); B(gun, lam('#2a2e36'), .08, .22, .1, 0, -.15, .05); gun.position.set(0, -.72, .1); r.P.armR.add(gun); r.P.armR.rotation.x = -1.3;
-  p.av.traverse(o => { o.castShadow = true; });
-  p.disp.copy(p.pos); p.av.position.copy(p.pos); G.scene.add(p.av);
+  const ch = p.char && CHAR_BUILD[p.char] ? p.char : 'soldier';
+  const ck = p.csk && typeof SK_C !== 'undefined' && SK_C[p.csk] && (!SK_C[p.csk].ch || SK_C[p.csk].ch === ch) ? p.csk : '';
+  const w = (p.wp && W[p.wp]) || W.deagle || W.sword;
+  const wk = p.wsk && typeof SK_W !== 'undefined' && SK_W[p.wsk] ? p.wsk : '';
+  const wantTag = p.name + (p.dead ? '（倒下）' : '');
+  if (!p.av || p.av.parent !== G.scene || p.avChar !== ch || p.avCsk !== ck) {
+    disposePeerAvatar(p);
+    const R = rigMake(ch, ck); R.m.rotation.order = 'YXZ';
+    p.rig = R; p.av = R.m; p.avChar = ch; p.avCsk = ck;
+    p.tagName = wantTag; p.tag = nameSprite(wantTag); p.av.add(p.tag);
+    p.disp.copy(p.pos); p.av.position.copy(p.pos); G.scene.add(p.av);
+  } else if (p.tagName !== wantTag) {
+    disposePeerTag(p); p.tagName = wantTag; p.tag = nameSprite(wantTag); p.av.add(p.tag);
+  }
+  if (p.rig && (p.avWp !== w.id || p.avWsk !== wk || !p.rig.t)) {
+    const oW = WSK, oC = CSK; WSK = wk; CSK = ck;
+    try { p.rig.w = null; rigArm(p.rig, w); } finally { WSK = oW; CSK = oC; }
+    p.avWp = w.id; p.avWsk = wk;
+  }
 }
-function removePeer(id) { const p = NET.peers.get(id); if (!p) return; if (p.av && p.av.parent) p.av.parent.remove(p.av); NET.peers.delete(id); }
+function removePeer(id) { const p = NET.peers.get(id); if (!p) return; disposePeerAvatar(p); NET.peers.delete(id); }
 function updateAvatars(dt) {
+  const k = Math.min(1, dt * 12), ky = Math.min(1, dt * 15), invDt = 1 / Math.max(dt, 1e-3), now = G.t;
   for (const p of NET.peers.values()) {
-    if (!p.has) continue; peerAvatar(p); if (!p.av) continue;
-    const ox = p.disp.x, oz = p.disp.z; p.disp.lerp(p.pos, Math.min(1, dt * 12));
-    p.av.position.copy(p.disp); p.av.rotation.y = p.yaw + Math.PI;
-    p.av.rotation.z = p.dead ? 1.4 : 0;
-    const sp = Math.hypot(p.disp.x - ox, p.disp.z - oz) / Math.max(dt, 1e-3);
-    p.anim += dt * Math.min(sp, 12) * 1.6; const s = Math.sin(p.anim) * Math.min(1, sp / 3) * .7;
-    if (p.avP.legL) { p.avP.legL.rotation.x = s; p.avP.legR.rotation.x = -s; p.avP.armL.rotation.x = -s * .8; }
+    if (!p.has) continue; peerAvatar(p); if (!p.av || !p.rig || !p.rig.t) continue;
+    const ox = p.disp.x, oz = p.disp.z; p.disp.lerp(p.pos, k);
+    p.dispYaw = p.dispYaw === undefined ? p.yaw : p.dispYaw + angDiff(p.dispYaw, p.yaw) * ky;
+    p.dispPitch = lerp(p.dispPitch || 0, p.pitch || 0, k);
+    p.dispCr = lerp(p.dispCr || 0, p.cr || 0, k);
+    p.av.position.copy(p.disp); p.av.rotation.set(0, p.dispYaw + Math.PI, 0);
+    if (p.dead) p.deadT = (p.deadT >= 0 ? p.deadT : 0) + dt; else p.deadT = -1;
+    const vxW = clamp((p.disp.x - ox) * invDt, -20, 20), vzW = clamp((p.disp.z - oz) * invDt, -20, 20);
+    const sp = Math.hypot(vxW, vzW);
+    if (!p.dead) p.anim += sp > .3 ? dt * Math.min(15, 3 + sp * 1.1) : 0;
+    const sn = Math.sin(p.av.rotation.y), cs = Math.cos(p.av.rotation.y);
+    const wx = vxW * cs - vzW * sn, wz = vxW * sn + vzW * cs;
+    p.lvx = lerp(p.lvx || 0, p.dead ? 0 : wx, k); p.lvz = lerp(p.lvz || 0, p.dead ? 0 : wz, k);
+    const s = _peerPS;
+    s.dt = dt; s.vx = p.lvx; s.vz = p.lvz; s.walk = p.anim; s.air = p.air && !p.dead ? 1 : 0;
+    s.pitch = p.dead ? 0 : p.dispPitch; s.low = sp > 7.5 ? .75 : .15; s.crouch = p.dispCr;
+    s.kick = 0; s.rel = p.dead ? -1 : (p.rel >= 0 ? p.rel : -1); s.sw = -1; s.side = 1; s.hv = 0;
+    s.flinch = 0; s.fr = 1; s.dead = p.deadT; s.dx = 0; s.dz = -1; s.stun = 0; s.stT = now;
+    s.slide = 0; s.cast = -1; s.tws = 0; s.lb = 0; s.out = 0; s.now = now;
+    rigPose(p.rig, s);
+    if (p.tag) p.tag.position.y = 2.35 - p.dispCr * .42 - (p.dead ? .95 : 0);
   }
 }
 // 房主：怪物按最近的玩家来追打
@@ -36722,7 +36783,7 @@ function netHostMsg(m) {
       if (G.arena) { netSend({ t: 'deny', to: from, why: '房主正在海上打巨龙，打完再加入' }); return; }
       if (G.over) { netSend({ t: 'deny', to: from, why: '这一局刚结束，等他们进了无尽模式再加入' }); return; }
       const p = ensurePeer(from, String(m.name || '玩家').slice(0, 10));
-      p.char = m.char || 'soldier'; p.lv = m.lv || 1; p.lReady = false;
+      p.char = m.char || 'soldier'; p.csk = m.csk || ''; p.lv = m.lv || 1; p.lReady = false;
       if (NET.lobby) {
         mpChatSys(p.name + ' 加入了房间');
         mpLobbyBroadcast(); return;
@@ -36750,7 +36811,12 @@ function netHostMsg(m) {
       const p = NET.peers.get(from); if (!p) return;
       const nx = m.x, ny = m.y, nz = m.z;
       if (p.has) p.vel.set((nx - p.pos.x) / .1, (ny - p.pos.y) / .1, (nz - p.pos.z) / .1).clampLength(0, 30);
-      p.pos.set(nx, ny, nz); p.yaw = m.yaw; p.dead = !!m.dead; p.out = !!m.out; p.hp = m.hp; p.max = m.max; if (!p.has) { p.has = true; p.disp.copy(p.pos); }
+      p.pos.set(nx, ny, nz); p.yaw = m.yaw; p.dead = !!m.dead; p.out = !!m.out; p.hp = m.hp; p.max = m.max;
+      if (m.char) p.char = m.char; if (m.csk !== undefined) p.csk = m.csk || '';
+      if (m.wp) p.wp = m.wp; if (m.wsk !== undefined) p.wsk = m.wsk || '';
+      if (m.pitch !== undefined) p.pitch = m.pitch; if (m.cr !== undefined) p.cr = m.cr;
+      if (m.air !== undefined) p.air = !!m.air; if (m.rel !== undefined) p.rel = m.rel;
+      if (!p.has) { p.has = true; p.disp.copy(p.pos); p.dispYaw = p.yaw; }
       return;
     }
     case 'evote': voteYes(from); return;
@@ -36847,10 +36913,15 @@ function applySnap(m) {
   }
   for (let i = G.enemies.length - 1; i >= 0; i--) { const e = G.enemies[i]; if (e.alive && !seen.has(e.nid)) removeEnemy(i); }
   const pseen = new Set();
-  for (const [id, name, x, y, z, yaw, dead, hp, max] of m.pl) {
+  for (const row of m.pl) {
+    const [id, name, x, y, z, yaw, dead, hp, max, ch, csk, wp, wsk, pitch, cr, air, rel] = row;
     if (id === NET.id) continue; pseen.add(id);
-    const p = ensurePeer(id, name); if (!p.has) { p.has = true; p.pos.set(x, y, z); p.disp.copy(p.pos); }
+    const p = ensurePeer(id, name); if (!p.has) { p.has = true; p.pos.set(x, y, z); p.disp.copy(p.pos); p.dispYaw = yaw; }
     p.pos.set(x, y, z); p.yaw = yaw; p.dead = !!dead; p.hp = hp; p.max = max;
+    if (ch) p.char = ch; if (csk !== undefined) p.csk = csk || '';
+    if (wp) p.wp = wp; if (wsk !== undefined) p.wsk = wsk || '';
+    if (pitch !== undefined) p.pitch = pitch; if (cr !== undefined) p.cr = cr;
+    if (air !== undefined) p.air = !!air; if (rel !== undefined) p.rel = rel;
   }
   for (const id of [...NET.peers.keys()]) if (!pseen.has(id)) removePeer(id);
 }
@@ -36859,12 +36930,13 @@ function netTick(dt) {
   NET.sendT -= dt;
   if (NET.sendT <= 0) {
     NET.sendT = .1;
-    if (NET.client) netSend({ t: 'me', to: NET.hostId, x: r2(P.pos.x), y: r2(P.pos.y), z: r2(P.pos.z), yaw: r2(P.yaw), dead: P.dead ? 1 : 0, out: P.out ? 1 : 0, hp: Math.round(P.hp), max: Math.round(S.maxHp) });
+    const ap = myAppearance();
+    if (NET.client) netSend({ t: 'me', to: NET.hostId, x: r2(P.pos.x), y: r2(P.pos.y), z: r2(P.pos.z), yaw: r2(P.yaw), dead: P.dead ? 1 : 0, out: P.out ? 1 : 0, hp: Math.round(P.hp), max: Math.round(S.maxHp), char: ap.char, csk: ap.csk, wp: ap.wp, wsk: ap.wsk, pitch: ap.pitch, cr: ap.cr, air: ap.air, rel: ap.rel });
     else {
       const en = [];
       for (const e of G.enemies) en.push([e.nid, e.type, r2(e.pos.x), r2(e.pos.y), r2(e.pos.z), r2(e.rotY), Math.round(e.hp), Math.round(e.max), e.alive ? 1 : 0, e.elite ? ELITE_MODS.indexOf(e.mod) : -1, e.el || 0, e.windup > 0 ? 1 : 0]);
-      const pl = [[NET.id, myName(), r2(P.pos.x), r2(P.pos.y), r2(P.pos.z), r2(P.yaw), P.dead ? 1 : 0, Math.round(P.hp), Math.round(S.maxHp)]];
-      for (const p of NET.peers.values()) if (p.has) pl.push([p.id, p.name, r2(p.pos.x), r2(p.pos.y), r2(p.pos.z), r2(p.yaw), p.dead ? 1 : 0, p.hp, p.max]);
+      const pl = [[NET.id, myName(), r2(P.pos.x), r2(P.pos.y), r2(P.pos.z), r2(P.yaw), P.dead ? 1 : 0, Math.round(P.hp), Math.round(S.maxHp), ap.char, ap.csk, ap.wp, ap.wsk, ap.pitch, ap.cr, ap.air, ap.rel]];
+      for (const p of NET.peers.values()) if (p.has) pl.push([p.id, p.name, r2(p.pos.x), r2(p.pos.y), r2(p.pos.z), r2(p.yaw), p.dead ? 1 : 0, p.hp, p.max, p.char || 'soldier', p.csk || '', p.wp || 'deagle', p.wsk || '', r2(p.pitch || 0), r2(p.cr || 0), p.air ? 1 : 0, p.rel >= 0 ? r2(p.rel) : -1]);
       netSend({ t: 'snap', tod: r2(G.tod), day: G.day, en, pl });
     }
   }
@@ -36987,7 +37059,7 @@ function joinGame() {
   if (!window.NETAPI) { mpMsg('IP 直连只能在电脑版里用；网页版请用房间码'); return; }
   let ip = $('mpIp').value.trim().replace(/^wss?:\/\//, '').replace(/\/.*$/, '').replace('：', ':');
   mpMsg('正在连接 ' + ip + ' …'); AU.init();
-  NET.tryIp = ip; NET.connecting = true; const [h, pt] = ip.split(':'); (NETAPI.dial ? NETAPI.dial(h, pt).catch(() => 0) : Promise.resolve(0)).then(p => netOpen(p ? 'ws://127.0.0.1:' + p : 'ws://' + h + ':' + (pt || NET_PORT), () => { NET.client = true; netSend({ t: 'hello', to: NET.hostId, name: myName(), char: curChar(), lv: typeof acLv === 'function' ? acLv(CHS.xp).l : 1, v: NET_VER }); mpMsg('已连上，正在进入房主的联机房间…'); }));
+  NET.tryIp = ip; NET.connecting = true; const [h, pt] = ip.split(':'); (NETAPI.dial ? NETAPI.dial(h, pt).catch(() => 0) : Promise.resolve(0)).then(p => netOpen(p ? 'ws://127.0.0.1:' + p : 'ws://' + h + ':' + (pt || NET_PORT), () => { NET.client = true; netSend({ t: 'hello', to: NET.hostId, name: myName(), char: curChar(), csk: myCharSkin(), lv: typeof acLv === 'function' ? acLv(CHS.xp).l : 1, v: NET_VER }); mpMsg('已连上，正在进入房主的联机房间…'); }));
 }
 // ---------- 房间码联机（点对点，靠公共服务器牵线） ----------
 const ROOM_PREFIX = 'gudaotulong-';
@@ -37044,7 +37116,7 @@ function joinRoom(code) {
   peer.on('open', () => {
     if (NET.peerObj !== peer) return;
     const c = peer.connect(ROOM_PREFIX + code, { reliable: true, serialization: 'raw' }); NET.conn = c; NET.code = code;
-    NET.onId = () => { NET.client = true; netSend({ t: 'hello', to: NET.hostId, name: myName(), char: curChar(), lv: typeof acLv === 'function' ? acLv(CHS.xp).l : 1, v: NET_VER }); mpMsg('已连上，正在进入房主的联机房间…'); };
+    NET.onId = () => { NET.client = true; netSend({ t: 'hello', to: NET.hostId, name: myName(), char: curChar(), csk: myCharSkin(), lv: typeof acLv === 'function' ? acLv(CHS.xp).l : 1, v: NET_VER }); mpMsg('已连上，正在进入房主的联机房间…'); };
     c.on('open', () => { NET.tx = o => { try { if (c.open) c.send(JSON.stringify(o)); } catch (e) { } }; });
     c.on('data', d => { let m; try { m = JSON.parse(typeof d === 'string' ? d : new TextDecoder().decode(d)); } catch (e) { return; } netOnMsg(m); });
     c.on('close', () => { clearTimeout(to); if (NET.conn === c) netLost(NET.ready || NET.lobby ? '和房主的连接断开了' : null); });
