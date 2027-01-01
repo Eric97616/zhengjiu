@@ -988,7 +988,7 @@ input[type=range]{width:180px;accent-color:var(--gold)}
     <div class="sec">加入朋友的房间</div>
     <div class="row"><input id="mpIp" class="mpIn" placeholder="输入房间码（5 位），或者房主的 IP"><button class="pri" id="mpJoin">加入房间</button></div>
     <div id="mpMsg" style="color:#ffd27a;font-size:13px;min-height:18px"></div>
-    <div id="mpNote" style="font-size:12px;color:#9fb0c0;line-height:1.7">最多 4 人。建房或加入后会自动切到「队伍信息」面板查看房间码/IP、小队成员和聊天，全员准备好后由房主点击右下角「开始游戏」一起进岛！已开局的房间也支持中途加入。<br><b>房间码</b>：不限网络，需能上外网；<b>局域网 IP</b>（电脑版）：适合同一 WiFi、手机热点或 Radmin VPN。</div>
+    <div id="mpNote" style="font-size:12px;color:#9fb0c0;line-height:1.7">最多 4 人，支持网页版与电脑版互通。建房或加入后切到「队伍信息」面板等待，全员准备好后由房主点「开始游戏」一起进岛（开局后也支持中途加入）。<br><b>近距离（最稳推荐）</b>：房主在电脑上打开「移动热点」让朋友连上，之后用<b>房间码</b>或<b>局域网 IP</b> 都能秒连低延迟。<br><b>远距离 / 异地</b>：普通家用宽带可直接用<b>房间码</b>；若校园网、宿舍 WiFi 或手机热点打不通，双方一起装 <b>Radmin VPN / ZeroTier</b> 等组网软件加入同一网络后，<b>房间码</b>（电脑/网页通用）和<b>局域网 IP</b>（电脑版最稳，填软件里的虚拟 IP）都可以直接连。</div>
   </div>
 </div></div>
 <div id="netHud" class="hide"></div>
@@ -37032,11 +37032,11 @@ async function netFw() {
 const NET_WHY = {
   refused: '找到房主的电脑了，但房间还没开：等房主点「用 IP 建房」进到岛上再加入',
   wall: '找到房主的电脑了，但被它的防火墙挡住了：让房主退回主界面，重新点「用 IP 建房」，Windows 弹出确认框时点「是」',
-  alone: '跟房主在同一个网络，但是看不见那台电脑。先核对 IP；没错的话就是这个网络不让电脑互相连（宿舍、学校的 WiFi 常这样），两台电脑都连同一个手机热点再试',
+  alone: '跟房主在同一个网络，但当前网络禁止设备互连（校园网、宿舍 WiFi 常这样）。近距离请由房主电脑开「移动热点」让朋友连上再试；远距离请双方装 Radmin VPN / ZeroTier 组网后再用虚拟 IP 或房间码',
 };
 async function netWhy(ip, why) {
   if (!NETAPI.why) return; mpMsg('没连上，正在查原因…'); let r; try { r = await NETAPI.why(...ip.split(':')); } catch (e) { r = {}; } if (NET.connecting || NET.on) return;
-  mpMsg(NET_WHY[r.r] || (r.r === 'other' ? '你们不在同一个网络：你的 IP 是 ' + r.my.join('、') + '，房主是 ' + ip + '。两台电脑连同一个 WiFi 或热点；换过网络的话 IP 会变，让房主按 Esc 看现在的' : why));
+  mpMsg(NET_WHY[r.r] || (r.r === 'other' ? '你们不在同一个网络：你的 IP 是 ' + r.my.join('、') + '，房主是 ' + ip + '。近距离请由房主电脑开「移动热点」让朋友连；远距离请双方装 Radmin VPN 组网，换网后让房主看最新 IP' : why));
 }
 function hostGame(sd) {
   G.nextBig = !sd;
@@ -37068,7 +37068,7 @@ function genCode() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; fo
 function peerErrText(err) {
   const t = err && err.type;
   if (t === 'peer-unavailable') return '找不到这个房间：检查房间码，确认房主已经建好房间并且还开着游戏';
-  if (t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'socket-closed') return '连不上房间服务器，可能是网络限制了。可以改用 IP 直连（同一个 WiFi、手机热点或 Radmin VPN）';
+  if (t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'socket-closed') return '连不上房间服务器，可能是网络限制了。近距离请由房主电脑开「移动热点」后用 IP 直连；远距离请双方装 Radmin VPN 组网后用 IP 直连';
   if (t === 'browser-incompatible' || t === 'webrtc') return '这个窗口不支持点对点连接，请用电脑版';
   return '连接出错（' + (t || (err && err.message) || '未知') + '）';
 }
@@ -37112,7 +37112,7 @@ function joinRoom(code) {
   if (code.length < 4) { mpMsg('房间码不对，应该是 5 位字母和数字'); return; }
   mpMsg('正在找房间 ' + code + ' …'); AU.init(); NET.connecting = true;
   const peer = new Peer(peerOpts()); NET.peerObj = peer;
-  const to = setTimeout(() => { if (NET.peerObj === peer && !NET.ready && !NET.lobby) netLost('房间码没问题的话，就是两台电脑之间打不通，宿舍、学校的 WiFi 常这样。两台电脑都连同一个手机热点再试，或者改用 IP'); }, 20000);
+  const to = setTimeout(() => { if (NET.peerObj === peer && !NET.ready && !NET.lobby) netLost('房间码没问题的话，就是当前网络（校园网、宿舍 WiFi、手机热点）挡住了点对点直连。近距离请由房主电脑开「移动热点」让朋友连上再试；远距离请双方装 Radmin VPN / ZeroTier 组网后，再用房间码或局域网 IP 加入'); }, 20000);
   peer.on('open', () => {
     if (NET.peerObj !== peer) return;
     const c = peer.connect(ROOM_PREFIX + code, { reliable: true, serialization: 'raw' }); NET.conn = c; NET.code = code;
